@@ -101,10 +101,10 @@ export function Hero() {
                 role="tab"
                 aria-selected={i === m}
                 onClick={() => setM(i)}
-                className={`min-h-11 cursor-pointer rounded-[10px] border px-3 text-sm transition-colors sm:-mb-px sm:rounded-none sm:border-0 sm:border-b-2 ${
+                className={`min-h-11 cursor-pointer rounded-[10px] border px-3 text-sm transition-colors sm:rounded-none sm:border-0 ${
                   i === m
-                    ? "border-primary bg-primary/15 text-foreground sm:bg-transparent"
-                    : "border-border text-muted-foreground hover:text-foreground sm:border-transparent"
+                    ? "border-primary bg-primary/15 text-foreground sm:bg-transparent sm:shadow-[inset_0_-2px_0_var(--color-primary)]"
+                    : "border-border text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {x.label}
