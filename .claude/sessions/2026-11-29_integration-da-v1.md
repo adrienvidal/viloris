@@ -3,9 +3,9 @@
 ## Reprise
 
 ```
-✅ Fait      Nouvelle DA intégrée dans dev, puis passe de finition après revue (fini les cartes SaaS)
-⛔ Bloqué    Chiffres réels, accords Serre et Pyrène, captures de l'atelier, photo (Adrien)
-🎯 Priorité  Adrien relit l'aperçu de dev, puis mise en prod sur son accord
+✅ Fait      V1 en dev rejetée ; contenu refait sur maquette nue (titre A), page habillée dans la DA
+⛔ Bloqué    Second chiffre, accords Pyrène et Demeteria, prix IA et site, captures atelier (Adrien)
+🎯 Priorité  Adrien valide la maquette habillée section par section, puis on recode depuis dev
 ```
 
 ## Réalisé
@@ -31,10 +31,26 @@
   imbriquées dans Réalisations, L'atelier en tons chauds, fondu du haut de page, barre de
   défilement thémée, CTA réduits (processus et fondateur retirés), phrase en double retirée dans
   la section fondateur.
+- **V1 rejetée par Adrien** : « quasi identique à l'ancien en plus moche ». Cause : seules 4 sections
+  avaient une maquette, le reste était l'ancien site restylé. `dev` contient encore cette V1, la prod
+  n'a pas bougé.
+- **Repris depuis le squelette** : message central « outil sur-mesure », Serre nommé (acquis), voix
+  « nous ». Maquette nue des 9 sections (rôle, contenu, titre, phrase clé) :
+  https://claude.ai/artifact/Ucwckcc42L4r48CibjUuE3 . Deux repasses utilisateur appliquées (logos
+  cliquables vers les cas, prix d'entrée affichés, rendez-vous nommé « audit gratuit » partout,
+  titre des réalisations qui couvre les 3 cas, « 2 à 3 jours » à 3 endroits seulement). Titre A
+  retenu : « Un outil fait pour votre façon de travailler. »
+- **Maquette habillée** dans la DA du 28/11, avec les vraies captures Serre (données fictives) :
+  https://claude.ai/artifact/PDsLpWFbwXqdjXqLM7LTmG
 - Archivée : 2026-11-24_methode-textes-et-da (ses points sont faits ou repris dans la session du
   28/11).
 
 ## Reste à faire
+
+- [ ] Adrien : valider la maquette habillée section par section.
+- [ ] Ensuite seulement : recoder depuis `dev` (remplacer la V1 rejetée), section par section.
+- [ ] Adrien : prix d'entrée des agents IA et du site web ; confirmer les prix d'octobre (dès 3 500,
+  800 et 140 € HT par mois).
 
 - [ ] Adrien : relire l'aperçu de `dev` (sur ordinateur et sur mobile), puis donner son accord pour
   la mise en prod (`gh pr create --base main --head dev`).
@@ -62,6 +78,10 @@
 - Chiffres réels, accords Serre et Pyrène, captures, photo : tout vient d'Adrien.
 
 ## Décisions
+
+- Message central : un outil sur-mesure, « Un outil fait pour votre façon de travailler » (29/11).
+- Serre est cité nommément, captures en données fictives (confirmé le 29/11).
+- Aucune section ne se code sans maquette validée.
 
 - **V1 = changement de look seul** : textes actuels du site, sans réécriture.
 - **Chiffres du haut de page** inventés pour la V1, avec la mention « Chiffres d'illustration, en
