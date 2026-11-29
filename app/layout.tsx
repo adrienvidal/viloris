@@ -9,14 +9,14 @@ import { Analytics } from "@vercel/analytics/next";
 const inter = localFont({
   src: "./fonts/inter-latin.woff2",
   weight: "100 900",
-  variable: "--font-sans",
+  variable: "--font-inter",
   display: "swap",
 });
 
 const spaceGrotesk = localFont({
   src: "./fonts/space-grotesk-latin.woff2",
   weight: "300 700",
-  variable: "--font-display",
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 

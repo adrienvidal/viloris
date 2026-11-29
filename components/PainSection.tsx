@@ -53,7 +53,7 @@ export function PainSection() {
         <div className="mt-14 flex justify-center">
           <button
             onClick={openModal}
-            className="group inline-flex items-center gap-2 rounded-full cta-btn px-6 py-3.5 text-sm font-medium text-primary-foreground"
+            className="group inline-flex items-center gap-2 rounded-[10px] cta-btn px-6 py-3.5 text-sm text-primary-foreground"
           >
             {PAIN_SECTION.cta}
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
