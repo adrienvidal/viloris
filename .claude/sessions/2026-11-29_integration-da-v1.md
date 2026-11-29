@@ -3,9 +3,9 @@
 ## Reprise
 
 ```
-✅ Fait      Page refaite de zéro sur le modèle de vtensor.ai, maquette complète en ligne
-⛔ Bloqué    Citations et accords clients, faits sécurité, photos métier, prix à confirmer (Adrien)
-🎯 Priorité  Adrien valide la maquette vtensor section par section, puis on recode depuis dev
+✅ Fait      Maquettes validées ; accueil et page « CRM cabinets comptables » codés dans dev
+⛔ Bloqué    Accès IA pour l'assistant (Adrien), photos, citations, faits sécurité, prix à confirmer
+🎯 Priorité  Lot 3 : l'assistant Viloris dès que l'accès IA est là, puis la confidentialité
 ```
 
 ## Réalisé
@@ -48,10 +48,28 @@
   témoignages en carrousel, outil sur téléphone, 4 étapes, tarifs avec estimation par briques,
   sécurité, 10 questions, fondateur, audit. Maquette : https://claude.ai/artifact/GpdPDYUrwq3mmTNfasd4Dv
   (étapes intermédiaires : https://claude.ai/artifact/BZQgQtaHQYBsizuQMefHHn).
+- **Canevas Claude Design** (https://claude.ai/artifact/8xxNpiubXDF7v21cKMmSNN) : vtensor en
+  référence, prod, maquette vtensor, accueil corrigé (ordinateur et téléphone), page « CRM pour
+  cabinets comptables » (ordinateur et téléphone), assistant Viloris ouvert (ordinateur et
+  téléphone). Validé par Adrien (« go pour les maquettes »).
+- **Lot 1 en dev** (PR #30) : accueil refait d'après la maquette (titre qui tourne, 4 métiers,
+  journée type, 7 briques, Serre, outil sur téléphone, 4 étapes, tarifs avec estimation, sécurité,
+  10 questions, fondateur avec avatar, audit). La V1 rejetée est remplacée.
+- **Lot 2 en dev** (PR #31) : page /cabinets-comptables, lien dans la navigation, sitemap.
 - Archivée : 2026-11-24_methode-textes-et-da (ses points sont faits ou repris dans la session du
   28/11).
 
 ## Reste à faire
+
+- [ ] Adrien : accès IA pour l'assistant, au choix une clé API Anthropic ou un compte AWS
+  (Bedrock à Francfort, recommandé pour tenir « hébergé en Europe »).
+- [ ] Lot 3 : l'assistant Viloris (bouton rond avec la tête de l'avatar, une bulle une seule fois,
+  prix d'appel puis renvoi vers l'audit, formulaire prérempli, 30 jours de conservation).
+- [ ] Lot 4 : mettre à jour la politique de confidentialité (assistant, 30 jours, pas
+  d'entraînement, hébergement), relecture par un professionnel conseillée.
+- [ ] Adrien, avant la prod : 4 photos métier, citation de Clément Serre, faits de sécurité,
+  prix d'octobre et règle d'estimation, « suivi sans engagement », prix de l'assistant
+  (proposé : dès 1 500 € HT + 90 € HT / mois), réponses FAQ de la page cabinet.
 
 - [ ] Adrien : valider la maquette vtensor section par section.
 - [ ] Adrien : photos par métier (4), faits sécurité réels (hébergement, sauvegardes, export, IA),
@@ -87,6 +105,15 @@
 - Chiffres réels, accords Serre et Pyrène, captures, photo : tout vient d'Adrien.
 
 ## Décisions
+
+- Accueil pour toutes les PME, page dédiée pour le CRM cabinet comptable (produit le plus abouti,
+  cible des posts LinkedIn).
+- Avatar sobre : seulement en assistant (« L'assistant Viloris ») et à côté de la photo du
+  fondateur. Poses pro dans viloris-studio, `marques/viloris/usine/etalon/assets/img/poses/`.
+- L'assistant donne les prix d'appel, renvoie vers l'audit au-delà ; il devient une brique vendue.
+- Conversations gardées 30 jours puis supprimées, pas d'entraînement, IA en Europe de préférence.
+- Cartes du haut de page sans nom de client (comme vtensor) ; noms fictifs seulement dans la
+  journée type, annoncée comme exemple.
 
 - Message central : un outil sur-mesure, « Un outil fait pour votre façon de travailler » (29/11).
 - Serre est cité nommément, captures en données fictives (confirmé le 29/11).
