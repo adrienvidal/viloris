@@ -3,13 +3,18 @@
 ## Reprise
 
 ```
-✅ Fait      Maquettes validées ; accueil et page « CRM cabinets comptables » codés dans dev
-⛔ Bloqué    Accès IA pour l'assistant (Adrien), photos, citations, faits sécurité, prix à confirmer
-🎯 Priorité  Lot 3 : l'assistant Viloris dès que l'accès IA est là, puis la confidentialité
+✅ Fait      Refonte dans dev ; relecture lancée, titre du haut de page corrigé (PR #35)
+⛔ Bloqué    Photos, citations, faits sécurité, prix à confirmer (Adrien)
+🎯 Priorité  Fusionner la PR #35, puis finir la relecture de dev à partir de la journée type
 ```
 
 ## Réalisé
 
+- **Soir, relecture de la refonte avec Adrien** : l'assistant est mis de côté, la refonte passe
+  d'abord. Relecture de dev section par section, en local. Haut de page relu : « qui » restait
+  seul sur sa ligne. Titre réduit, « Un outil sur-mesure qui » sur une ligne et la fin bleue
+  dessous, plus d'air avant les cartes. Vérifié de 320 à 2 560 px. PR #35 ouverte vers dev,
+  pas encore fusionnée.
 - **Feu vert d'Adrien** pour tout enchaîner jusqu'à une V1 : fusion autonome de chaque lot dans
   `dev` (build vert + vérification visuelle), mise en prod sur son seul accord.
 - **Lot 1, fondations** (PR #21) : police des titres corrigée (Space Grotesk ne se chargeait pas :
@@ -64,6 +69,11 @@
 
 ## Reste à faire
 
+- [ ] Adrien : accord pour fusionner la PR #35 (titre du haut de page) dans dev.
+- [ ] Reprendre la relecture de dev à la journée type, puis les briques, Serre, l'outil sur
+  téléphone, les étapes, les tarifs, la sécurité, la FAQ, le fondateur, l'audit, puis la page
+  cabinets. Corrections groupées dans une branche, une PR à la fin.
+- [ ] L'assistant (Lot 3) attend : Adrien veut finir la refonte d'abord (décision du 29/11 au soir).
 - [ ] Adrien : accès IA pour l'assistant, au choix une clé API Anthropic ou un compte AWS
   (Bedrock à Francfort, recommandé pour tenir « hébergé en Europe »).
 - [ ] Lot 3 : l'assistant Viloris, seul objectif de la prochaine session. Cadrage arrêté :
@@ -81,11 +91,11 @@
   prix d'octobre et règle d'estimation, « suivi sans engagement », prix de l'assistant
   (proposé : dès 1 500 € HT + 90 € HT / mois), réponses FAQ de la page cabinet.
 
-- [ ] Adrien : valider la maquette vtensor section par section.
+- [x] Adrien : valider la maquette vtensor section par section (« go pour les maquettes »).
 - [ ] Adrien : photos par métier (4), faits sécurité réels (hébergement, sauvegardes, export, IA),
   règle de l'estimation des tarifs, engagement du suivi mensuel, téléphone à afficher ou non,
   accord de Serre pour le compte de démo.
-- [ ] Ensuite seulement : recoder depuis `dev` (remplacer la V1 rejetée), section par section.
+- [x] Ensuite seulement : recoder depuis `dev` (remplacer la V1 rejetée), section par section.
 - [ ] Adrien : prix d'entrée des agents IA et du site web ; confirmer les prix d'octobre (dès 3 500,
   800 et 140 € HT par mois).
 
@@ -116,6 +126,7 @@
 
 ## Décisions
 
+- 29/11 au soir : refonte d'abord, l'assistant viendra plus tard.
 - Accueil pour toutes les PME, page dédiée pour le CRM cabinet comptable (produit le plus abouti,
   cible des posts LinkedIn).
 - Avatar sobre : seulement en assistant (« L'assistant Viloris ») et à côté de la photo du
