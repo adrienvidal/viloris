@@ -30,18 +30,13 @@ export function RealisationsSection() {
       className="relative border-t border-border/60 bg-surface/20 py-24 md:py-32"
     >
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="max-w-3xl"
-        >
-          <div className="text-xs uppercase tracking-[0.2em] text-primary">
+        <motion.div className="max-w-3xl">
+          <div className="text-[13px] uppercase tracking-[0.08em] text-muted-foreground">
             {REALISATIONS_SECTION.label}
           </div>
           <h2 className="mt-4 font-display text-4xl font-semibold leading-tight md:text-6xl text-balance">
-            {REALISATIONS_SECTION.title}
+            {REALISATIONS_SECTION.title}{" "}
+            <span className="text-primary">{REALISATIONS_SECTION.title_accent}</span>
           </h2>
           <p className="mt-5 text-base text-muted-foreground leading-relaxed max-w-xl">
             {REALISATIONS_SECTION.subtitle}
@@ -54,11 +49,7 @@ export function RealisationsSection() {
             return (
               <motion.article
                 key={p.name}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: i * 0.1 }}
-                className="group relative overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-surface to-background p-7 md:p-10"
+                className="group relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-surface to-background p-7 md:p-10"
               >
                 <div className="grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-center">
                   <div>
@@ -85,8 +76,8 @@ export function RealisationsSection() {
 
                     {/* Mobile: metric visible inline, details collapsible */}
                     <div className="mt-6 md:hidden">
-                      <div className="rounded-3xl border border-primary/30 bg-primary/5 p-6 text-center">
-                        <div className="font-display text-5xl font-semibold text-primary">
+                      <div className="rounded-2xl border border-primary/30 bg-primary/5 p-6 text-center">
+                        <div className="font-display text-5xl font-semibold text-warm">
                           {p.metric.value}
                         </div>
                         <div className="mt-1.5 text-sm text-muted-foreground">{p.metric.label}</div>
@@ -96,7 +87,7 @@ export function RealisationsSection() {
                     {/* Problem/solution toggle on mobile */}
                     <button
                       onClick={() => toggleProject(i)}
-                      className="mt-5 flex items-center gap-1.5 text-sm text-primary font-medium md:hidden cursor-pointer"
+                      className="mt-3 flex min-h-11 items-center gap-1.5 text-sm text-primary font-medium md:hidden cursor-pointer"
                     >
                       {isExpanded ? "Masquer le détail" : "Voir le problème & la solution"}
                       <ChevronDown
@@ -158,8 +149,8 @@ export function RealisationsSection() {
                   </div>
 
                   <div className="relative hidden md:block">
-                    <div className="rounded-3xl border border-primary/30 bg-primary/5 p-8 text-center">
-                      <div className="font-display text-6xl font-semibold text-primary md:text-7xl">
+                    <div className="rounded-2xl border border-primary/30 bg-primary/5 p-8 text-center">
+                      <div className="font-display text-6xl font-semibold text-warm md:text-7xl">
                         {p.metric.value}
                       </div>
                       <div className="mt-2 text-sm text-muted-foreground">{p.metric.label}</div>
@@ -171,13 +162,7 @@ export function RealisationsSection() {
           })}
 
           {SHOW_UPCOMING_PROJECT && (
-            <motion.article
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="relative overflow-hidden rounded-3xl border border-dashed border-border bg-surface/30 p-7 md:p-10"
-            >
+            <motion.article className="relative overflow-hidden rounded-2xl border border-dashed border-border bg-surface/30 p-7 md:p-10">
               <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <div className="flex items-start gap-4">
                   <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary">

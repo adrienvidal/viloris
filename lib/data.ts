@@ -82,7 +82,8 @@ export const PAIN_LINES = [
 
 export const SERVICES_SECTION = {
   label: "Services",
-  title: "Ce que je fais pour vous",
+  title: "Ce que je fais",
+  title_accent: "pour vous",
   intro:
     "Je conçois des systèmes digitaux complets : site haute performance, agents IA et automatisations, pour que votre business attire, qualifie et convertit en automatique.",
 };
@@ -134,7 +135,8 @@ export const SERVICES_LIAISON =
 
 export const REALISATIONS_SECTION = {
   label: "Systèmes types",
-  title: "Ce que nous pouvons construire pour vous",
+  title: "Ce que nous pouvons construire",
+  title_accent: "pour vous",
   subtitle:
     "Des exemples de ce que nous construisons. Chaque mission part de votre réalité, pas d'un catalogue.",
   note: "Votre situation ne ressemble à aucun de ces cas ? C'est souvent le signe qu'elle mérite une solution sur-mesure.",
@@ -209,7 +211,8 @@ export const ATELIER_TOOLS: {
 
 export const PROCESS_SECTION = {
   label: "Processus",
-  title: "6 étapes. Zéro mauvaise surprise.",
+  title: "6 étapes.",
+  title_accent: "Zéro mauvaise surprise.",
   beyond_title: "Et après la livraison ?",
   beyond_description:
     "Nous ne disparaissons pas une fois le projet terminé. Si vous voulez continuer à optimiser, ajouter des automatisations ou scaler sans recruter, un accompagnement mensuel est possible.",
@@ -264,13 +267,22 @@ export const FOUNDER_SECTION = {
     author: "Marine Delbeck",
     role: "Lead développeur front-end — Chanel",
   },
+  clients_tagline:
+    "12 ans à construire des interfaces exigeantes pour des grandes marques. Cette rigueur, je l'applique aujourd'hui aux PME qui veulent le même niveau d'exécution, sans les délais d'une agence.",
+  clients: [
+    { name: "Chanel", logo: "/clients/chanel.webp" },
+    { name: "Fnac-Darty", logo: "/clients/fnacdarty.webp" },
+    { name: "Prisma Media", logo: "/clients/prismamedia.webp" },
+    { name: "Yves Rocher", logo: "/clients/yvesrocher.webp" },
+  ],
 };
 
 export const CLIENTS = ["Chanel", "Fnac", "Darty", "Prisma Media", "Yves Rocher"];
 
 export const FAQ_SECTION = {
   label: "FAQ",
-  title: "Vos questions, nos réponses",
+  title: "Vos questions,",
+  title_accent: "nos réponses",
 };
 
 export const FAQ = [

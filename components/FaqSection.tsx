@@ -11,20 +11,16 @@ export function FaqSection() {
   return (
     <section id="faq" className="relative py-24 md:py-32">
       <div className="mx-auto max-w-4xl px-5 md:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center"
-        >
-          <div className="text-xs uppercase tracking-[0.2em] text-primary">{FAQ_SECTION.label}</div>
+        <motion.div className="text-center">
+          <div className="text-[13px] uppercase tracking-[0.08em] text-muted-foreground">
+            {FAQ_SECTION.label}
+          </div>
           <h2 className="mt-4 font-display text-4xl font-semibold leading-tight md:text-5xl text-balance">
-            {FAQ_SECTION.title}
+            {FAQ_SECTION.title} <span className="text-primary">{FAQ_SECTION.title_accent}</span>
           </h2>
         </motion.div>
 
-        <div className="mt-14 divide-y divide-border rounded-3xl border border-border bg-surface/40">
+        <div className="mt-14 divide-y divide-border rounded-2xl border border-border bg-surface/40">
           {FAQ.map((item, i) => {
             const isOpen = open === i;
             return (

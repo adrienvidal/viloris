@@ -83,7 +83,7 @@ function BeforeAfter() {
       ref={stageRef}
       role="img"
       aria-label={BA.label}
-      className="relative h-[360px] md:h-[500px] [--av:0] [--live:0]"
+      className="relative h-[320px] sm:h-[400px] md:h-[500px] [--av:0] [--live:0]"
     >
       <div
         data-mess="sheet"
@@ -116,7 +116,7 @@ function BeforeAfter() {
         {BA.postit}
       </div>
 
-      <div className="absolute left-0 top-[36%] w-[88%] sm:left-[6%] sm:w-[70%] overflow-hidden rounded-xl border border-[#2b3036] bg-[#16191d] shadow-[0_40px_80px_-24px_rgba(0,0,0,.8),0_0_70px_-12px_rgba(96,167,214,.25)]">
+      <div className="absolute left-0 top-[30%] w-[94%] sm:top-[36%] sm:left-[6%] sm:w-[70%] overflow-hidden rounded-xl border border-[#2b3036] bg-[#16191d] shadow-[0_40px_80px_-24px_rgba(0,0,0,.8),0_0_70px_-12px_rgba(96,167,214,.25)]">
         <div className="flex h-7 items-center justify-between border-b border-[#2b3036] bg-[#1d2126] px-3.5 text-xs">
           <span className="font-medium">{BA.tool.title}</span>
           <small className="text-[11px] text-[#9fd6bb] opacity-[var(--live)] transition-opacity duration-300">
@@ -155,7 +155,7 @@ function BeforeAfter() {
         height={640}
         priority
         sizes="140px"
-        className="absolute bottom-0 right-[-2%] h-[40%] w-auto opacity-[var(--av)] [transform:translateY(calc((1-var(--av))*20px))] transition-[opacity,transform] duration-300"
+        className="absolute bottom-0 right-[-2%] hidden h-[40%] sm:block w-auto opacity-[var(--av)] [transform:translateY(calc((1-var(--av))*20px))] transition-[opacity,transform] duration-300"
       />
     </div>
   );
@@ -194,7 +194,7 @@ export function Hero() {
               </div>
             ))}
           </div>
-          <p className="mb-7 text-[11px] text-muted-foreground/70">{HERO.figures_note}</p>
+          <p className="mb-7 text-[11px] text-muted-foreground">{HERO.figures_note}</p>
 
           <button
             onClick={openModal}

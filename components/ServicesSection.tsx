@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Bot, Globe, Wrench, Check, LucideIcon } from "lucide-react";
 import { SERVICES_SECTION, SERVICES, SERVICES_LIAISON } from "@/lib/data";
 
@@ -10,35 +9,26 @@ export function ServicesSection() {
   return (
     <section id="services" className="relative py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="max-w-3xl"
-        >
-          <div className="text-xs uppercase tracking-[0.2em] text-primary">
+        <div className="max-w-3xl">
+          <div className="text-[13px] uppercase tracking-[0.08em] text-muted-foreground">
             {SERVICES_SECTION.label}
           </div>
           <h2 className="mt-4 font-display text-4xl font-semibold leading-tight md:text-6xl text-balance">
-            {SERVICES_SECTION.title}
+            {SERVICES_SECTION.title}{" "}
+            <span className="text-primary">{SERVICES_SECTION.title_accent}</span>
           </h2>
           <p className="mt-4 text-lg text-muted-foreground leading-relaxed text-balance">
             {SERVICES_SECTION.intro}
           </p>
-        </motion.div>
+        </div>
 
         <div className="mt-16 grid gap-5 lg:grid-cols-3">
           {SERVICES.map((service, i) => {
             const Icon = ICONS[service.icon];
             return (
-              <motion.div
+              <div
                 key={service.icon}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="group flex flex-col rounded-3xl border border-border bg-surface/40 p-7 transition-colors hover:border-primary/40 hover:bg-surface/70"
+                className="group flex flex-col rounded-2xl border border-border bg-surface/40 p-7 transition-colors hover:border-primary/40 hover:bg-surface/70"
               >
                 <span className="self-start rounded-full bg-primary px-3 py-1 text-xs font-medium text-primary-foreground">
                   {service.badge}
@@ -64,20 +54,12 @@ export function ServicesSection() {
                     </li>
                   ))}
                 </ul>
-              </motion.div>
+              </div>
             );
           })}
         </div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="mt-10 text-center text-sm italic text-muted-foreground/60"
-        >
-          {SERVICES_LIAISON}
-        </motion.p>
+        <p className="mt-10 text-center text-sm italic text-muted-foreground">{SERVICES_LIAISON}</p>
       </div>
     </section>
   );
