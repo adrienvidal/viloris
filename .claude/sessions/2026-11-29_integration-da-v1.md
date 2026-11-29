@@ -1,0 +1,63 @@
+# 2026-11-29 — Intégration de la DA, première version en dev
+
+## Reprise
+
+```
+✅ Fait      Nouvelle DA intégrée dans dev en 4 lots, police et accessibilité corrigées
+⛔ Bloqué    Chiffres réels, accords Serre et Pyrène, captures de l'atelier, photo (Adrien)
+🎯 Priorité  Adrien relit l'aperçu de dev, puis mise en prod sur son accord
+```
+
+## Réalisé
+
+- **Feu vert d'Adrien** pour tout enchaîner jusqu'à une V1 : fusion autonome de chaque lot dans
+  `dev` (build vert + vérification visuelle), mise en prod sur son seul accord.
+- **Lot 1, fondations** (PR #21) : police des titres corrigée (Space Grotesk ne se chargeait pas :
+  les variables de `next/font/local` portaient le même nom que celles du thème), noir chaud,
+  touche orange, bouton bleu plat à texte sombre (contraste), focus visible partout.
+- **Lot 2, haut de page** (PR #22) : « avant → après » au défilement (désordre qui se range dans
+  l'outil « Suivi des devis », exemple fictif), deux chiffres d'illustration signalés en petit,
+  avatar qui salue (caché sur mobile), nav Réalisations / Services / L'atelier / FAQ.
+- **Lot 3, constat et atelier** (PR #23) : constat en lignes qui s'allument au défilement, section
+  L'atelier avec des esquisses des quatre outils, nouvel ordre des sections, barre des logos
+  d'outils retirée avec sa dépendance.
+- **Lot 4, harmonisation** (PR #24) : sections immobiles, mot clé de chaque titre en bleu, chiffres
+  des réalisations en orange, logos des grandes marques dans la section fondateur, cibles tactiles
+  agrandies, modale accessible (étiquettes reliées, focus gardé puis rendu au bouton).
+- **Blockers levés** : bug de police et accessibilité, ouverts depuis le 24/11.
+- Archivée : 2026-11-24_methode-textes-et-da (ses points sont faits ou repris dans la session du
+  28/11).
+
+## Reste à faire
+
+- [ ] Adrien : relire l'aperçu de `dev` (sur ordinateur et sur mobile), puis donner son accord pour
+  la mise en prod (`gh pr create --base main --head dev`).
+- [ ] Adrien : les deux chiffres réels du haut de page. Ceux en ligne sont inventés (« 3 h gagnées
+  par jour », « 2 sem. pour une première automatisation ») et signalés en petit : à remplacer, ou
+  mention à garder, avant la prod.
+- [ ] Adrien : chiffres Demeteria, accords Serre et Pyrène (Réalisations montre encore les
+  « systèmes types » du site actuel).
+- [ ] Captures réelles de l'atelier, à mettre à la place des esquisses.
+- [ ] Textes section par section, validés un par un : phrase de bascule du constat (absente de la
+  V1, le bouton suit directement les lignes), texte de L'atelier, titre de Réalisations, voix
+  « nous ».
+- [ ] Vraie photo d'Adrien pour la section fondateur.
+- [ ] Le reste de la liste du 28/11 (Next 16, vidéo Serre, ntfy, variables Gmail en Preview,
+  Dependabot) est inchangé.
+
+## Blockers
+
+- Chiffres réels, accords Serre et Pyrène, captures, photo : tout vient d'Adrien.
+
+## Décisions
+
+- **V1 = changement de look seul** : textes actuels du site, sans réécriture.
+- **Chiffres du haut de page** inventés pour la V1, avec la mention « Chiffres d'illustration, en
+  attente des chiffres réels. »
+- **L'atelier** affiché sans captures, avec des esquisses d'écran.
+- **Logos des grandes marques** déplacés dans la section fondateur. Pas de bande de logos clients
+  sous le haut de page tant que les accords ne sont pas obtenus.
+- **Orange** réservé au mot fort du haut de page et aux chiffres. **Bleu** pour le mot clé de
+  chaque titre et le bouton.
+- Le constat reprend en lignes les deux premières douleurs, plus la phrase sur la visibilité tirée
+  de la troisième.
