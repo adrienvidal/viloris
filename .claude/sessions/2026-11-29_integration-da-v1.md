@@ -3,7 +3,7 @@
 ## Reprise
 
 ```
-✅ Fait      Nouvelle DA intégrée dans dev en 4 lots, police et accessibilité corrigées
+✅ Fait      Nouvelle DA intégrée dans dev, puis passe de finition après revue (fini les cartes SaaS)
 ⛔ Bloqué    Chiffres réels, accords Serre et Pyrène, captures de l'atelier, photo (Adrien)
 🎯 Priorité  Adrien relit l'aperçu de dev, puis mise en prod sur son accord
 ```
@@ -25,6 +25,12 @@
   des réalisations en orange, logos des grandes marques dans la section fondateur, cibles tactiles
   agrandies, modale accessible (étiquettes reliées, focus gardé puis rendu au bouton).
 - **Blockers levés** : bug de police et accessibilité, ouverts depuis le 24/11.
+- **Passe de finition** (PR #26), après une revue indépendante comparée à Morningside (6/10
+  avant) : Services et Processus en colonnes et lignes à séparateurs au lieu de grilles de cartes,
+  un seul style de titre de section, étiquettes au-dessus des titres retirées, plus de cartes
+  imbriquées dans Réalisations, L'atelier en tons chauds, fondu du haut de page, barre de
+  défilement thémée, CTA réduits (processus et fondateur retirés), phrase en double retirée dans
+  la section fondateur.
 - Archivée : 2026-11-24_methode-textes-et-da (ses points sont faits ou repris dans la session du
   28/11).
 
@@ -41,6 +47,12 @@
 - [ ] Textes section par section, validés un par un : phrase de bascule du constat (absente de la
   V1, le bouton suit directement les lignes), texte de L'atelier, titre de Réalisations, voix
   « nous ».
+- [ ] Adrien : trancher trois remarques de texte relevées par la revue : « Ce que je fais » et
+  « qu'Adrien a construits » cassent la voix « nous » ; « pour que votre business… convertit »
+  devrait être « convertisse » ; noms de services en majuscules à l'anglaise (« Site Web Haute
+  Performance »).
+- [ ] Adrien : logos des grandes marques sous le haut de page (conseil de la revue, comme
+  Morningside) ou dans la section fondateur (décision du squelette, gardée pour l'instant).
 - [ ] Vraie photo d'Adrien pour la section fondateur.
 - [ ] Le reste de la liste du 28/11 (Next 16, vidéo Serre, ntfy, variables Gmail en Preview,
   Dependabot) est inchangé.
