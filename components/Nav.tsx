@@ -41,8 +41,9 @@ export function Nav() {
 
         <button
           aria-label="Menu"
+          aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
-          className="md:hidden p-2 -mr-2 text-foreground"
+          className="md:hidden grid h-11 w-11 place-items-center -mr-2 text-foreground"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>

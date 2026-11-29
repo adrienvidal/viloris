@@ -16,13 +16,13 @@ export const META = {
 };
 
 export const NAV = {
-  cta: "Audit gratuit",
+  cta: "Réserver mon audit gratuit",
 };
 
 export const NAV_LINKS = [
-  { label: "Services", href: "#services" },
   { label: "Réalisations", href: "#realisations" },
-  { label: "Processus", href: "#processus" },
+  { label: "Services", href: "#services" },
+  { label: "L'atelier", href: "#atelier" },
   { label: "FAQ", href: "#faq" },
 ];
 
@@ -31,31 +31,36 @@ export const HERO = {
   headline: "Travaillez moins.",
   headline_accent: "Produisez plus.",
   description:
-    "Nous aidons les entreprises à scaler sans recruter: en construisant l'infrastructure IA et web qui travaille à leur place.",
+    "Nous aidons les entreprises à scaler sans recruter : en construisant l'infrastructure IA et web qui travaille à leur place.",
   cta_primary: "Réserver mon audit gratuit",
-  cta_secondary: "Voir mes réalisations",
   gdpr: "RGPD · données hébergées en Europe",
-  workflow: {
-    filename: "lead_qualification",
-    steps: [
-      { label: "Lead reçu via formulaire", time: "09:42:01" },
-      { label: "Agent IA analyse le profil", time: "09:42:02" },
-      { label: "Score de qualification : 87/100", time: "09:42:03" },
-      { label: "CRM mis à jour automatiquement", time: "09:42:04" },
-      { label: "Email de bienvenue envoyé", time: "09:42:04" },
-      { label: "Notification Slack → vous", time: "09:42:05" },
-    ],
-    footer: "6 actions · 0 intervention humaine",
-    caption: "Exemple d'automatisation déployée en 2 semaines",
-  },
-  clients_tagline:
-    "12 ans à construire des interfaces exigeantes pour des grandes marques. Cette rigueur, je l'applique aujourd'hui aux PME qui veulent le même niveau d'exécution, sans les délais d'une agence.",
-  clients: [
-    { name: "Chanel", logo: "/clients/chanel.webp" },
-    { name: "Fnac-Darty", logo: "/clients/fnacdarty.webp" },
-    { name: "Prisma Media", logo: "/clients/prismamedia.webp" },
-    { name: "Yves Rocher", logo: "/clients/yvesrocher.webp" },
+  // Chiffres d'illustration en attendant les chiffres réels d'Adrien
+  figures: [
+    { value: "3 h", label: "gagnées par jour en moyenne" },
+    { value: "2 sem.", label: "pour une première automatisation" },
   ],
+  figures_note: "Chiffres d'illustration, en attente des chiffres réels.",
+  before_after: {
+    label: "Avant, après : le désordre devient un outil",
+    sheet: "Devis_v3_FINAL(2).xlsx",
+    mails: [
+      { subject: "Re: Re: TR: relance devis", body: "Vous avez bien reçu mon mail de mardi ?" },
+      { subject: "Facture en attente (3)", body: "À ressaisir dans le CRM" },
+    ],
+    postit: "À relancer ??",
+    tool: {
+      title: "Suivi des devis",
+      live: "● automatique",
+      rows: [
+        { name: "Devis Martin SARL", detail: "relancé auto.", status: "Envoyé", done: false },
+        { name: "Devis Atelier Roux", detail: "signé", status: "Gagné", done: true },
+        { name: "Facture n° 214", detail: "saisie CRM", status: "À jour", done: true },
+      ],
+      footer: "Exemple fictif",
+      result: "0 ressaisie",
+    },
+    avatar_alt: "L'avatar d'Adrien qui salue",
+  },
 };
 
 export const TOOLS_BAR = {

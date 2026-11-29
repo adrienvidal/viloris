@@ -1,234 +1,216 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { ArrowRight, Shield, Star, CheckCircle2, Loader2, Zap } from "lucide-react";
-import { HERO, SHOW_REALISATIONS } from "@/lib/data";
+import { useEffect, useRef } from "react";
+import { ArrowRight, Shield } from "lucide-react";
+import { HERO } from "@/lib/data";
 import { useContactModal } from "@/lib/contact-modal-context";
 
-const WORKFLOW_STEPS = HERO.workflow.steps;
-const REVEAL_DELAY = 400;
-const PROCESS_DURATION = 650;
-const STEP_GAP = 950;
+const BA = HERO.before_after;
+const clamp = (v: number) => Math.min(1, Math.max(0, v));
 
-function WorkflowCard() {
-  const prefersReducedMotion = useReducedMotion();
-  type StepState = "hidden" | "processing" | "done";
-  const [stepStates, setStepStates] = useState<StepState[]>(() =>
-    prefersReducedMotion ? WORKFLOW_STEPS.map(() => "done") : WORKFLOW_STEPS.map(() => "hidden"),
-  );
-  const [showFooter, setShowFooter] = useState(!!prefersReducedMotion);
-  const [cycleKey, setCycleKey] = useState(0);
+// Où chaque morceau du désordre file en se rangeant dans l'outil : décalage x, y, rotation de départ
+const MESS = {
+  sheet: { dx: 40, dy: 150, r: -9 },
+  mail0: { dx: -120, dy: 190, r: 7 },
+  mail1: { dx: -110, dy: 150, r: -5 },
+  postit: { dx: 70, dy: 40, r: 5 },
+};
+
+/**
+ * Avant → après : au défilement, le tableur, les e-mails et le post-it glissent dans un outil propre.
+ * Immobile (état final) si le visiteur demande moins d'animations.
+ */
+function BeforeAfter() {
+  const stageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (prefersReducedMotion) return;
+    const stage = stageRef.current;
+    if (!stage) return;
+    const mess = [...stage.querySelectorAll<HTMLElement>("[data-mess]")];
+    const rows = [...stage.querySelectorAll<HTMLElement>("[data-row]")];
 
-    setStepStates(WORKFLOW_STEPS.map(() => "hidden"));
-    setShowFooter(false);
+    const render = (p: number) => {
+      const k = clamp(p / 0.55);
+      mess.forEach((el) => {
+        const m = MESS[el.dataset.mess as keyof typeof MESS];
+        el.style.transform = `translate(${m.dx * k}px,${m.dy * k}px) rotate(${m.r * (1 - k)}deg) scale(${1 - 0.5 * k})`;
+        el.style.opacity = (0.85 * (1 - k)).toFixed(2);
+      });
+      rows.forEach((row, i) => row.toggleAttribute("data-off", p < 0.35 + i * 0.12));
+      stage.style.setProperty("--live", p > 0.72 ? "1" : "0");
+      stage.style.setProperty("--av", p > 0.8 ? "1" : "0");
+    };
 
-    const timers: ReturnType<typeof setTimeout>[] = [];
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      render(1);
+      return;
+    }
 
-    WORKFLOW_STEPS.forEach((_, i) => {
-      timers.push(
-        setTimeout(
-          () => setStepStates((p) => p.map((s, j) => (j === i ? "processing" : s))),
-          REVEAL_DELAY + i * STEP_GAP,
-        ),
-      );
-      timers.push(
-        setTimeout(
-          () => setStepStates((p) => p.map((s, j) => (j === i ? "done" : s))),
-          REVEAL_DELAY + i * STEP_GAP + PROCESS_DURATION,
-        ),
-      );
-    });
+    // Sur grand écran le visuel est visible dès l'arrivée : il se range sur les 260 premiers pixels.
+    // Sur mobile il est sous le titre : il se range en entrant dans l'écran.
+    const startsVisible = stage.getBoundingClientRect().bottom <= innerHeight;
+    const progress = () => {
+      if (startsVisible) return clamp(scrollY / 260);
+      const r = stage.getBoundingClientRect();
+      return clamp((innerHeight - r.top - r.height * 0.3) / (innerHeight * 0.45));
+    };
 
-    const allDoneAt = REVEAL_DELAY + (WORKFLOW_STEPS.length - 1) * STEP_GAP + PROCESS_DURATION;
-    timers.push(setTimeout(() => setShowFooter(true), allDoneAt + 300));
-    timers.push(setTimeout(() => setCycleKey((k) => k + 1), allDoneAt + 5000));
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        render(progress());
+        ticking = false;
+      });
+    };
+    render(progress());
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    return () => {
+      removeEventListener("scroll", onScroll);
+      removeEventListener("resize", onScroll);
+    };
+  }, []);
 
-    return () => timers.forEach(clearTimeout);
-  }, [cycleKey, prefersReducedMotion]);
+  const messBase = "absolute z-10 will-change-transform";
+  const mailCls =
+    "w-[46%] rounded-lg border border-[#35302b] bg-[#1b1918] px-3 py-2.5 text-xs leading-snug text-muted-foreground";
 
   return (
-    <div className="rounded-3xl border border-border bg-gradient-to-br from-surface to-background shadow-2xl overflow-hidden">
-      <div className="flex items-center justify-between px-4 py-3 border-b border-border/50 bg-background/30">
-        <div className="flex items-center gap-3">
-          <div className="flex gap-1.5">
-            <div className="h-2.5 w-2.5 rounded-full bg-red-400/60" />
-            <div className="h-2.5 w-2.5 rounded-full bg-yellow-400/60" />
-            <div className="h-2.5 w-2.5 rounded-full bg-green-400/60" />
-          </div>
-          <span className="font-mono text-[11px] text-muted-foreground">
-            {HERO.workflow.filename}
-          </span>
+    <div
+      ref={stageRef}
+      role="img"
+      aria-label={BA.label}
+      className="relative h-[360px] md:h-[500px] [--av:0] [--live:0]"
+    >
+      <div
+        data-mess="sheet"
+        className={`${messBase} left-0 top-[4%] w-[52%] overflow-hidden rounded-lg border border-[#33352f] bg-[#1a1c1a]`}
+      >
+        <div className="flex h-6 items-center bg-[#1f2a20] pl-2.5 text-[11px] text-muted-foreground">
+          {BA.sheet}
         </div>
-        <div className="flex items-center gap-1.5">
-          <motion.span
-            animate={{ opacity: [1, 0.2] }}
-            transition={{ repeat: Infinity, duration: 1.4, ease: "easeInOut" }}
-            className="block h-1.5 w-1.5 rounded-full bg-green-400"
-          />
-          <span className="font-mono text-[10px] tracking-widest text-green-400">LIVE</span>
+        <div className="grid grid-cols-4 gap-px bg-[#33352f] p-px">
+          {[0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0].map((red, i) => (
+            <span key={i} className={`h-5 ${red ? "bg-[#3a2420]" : "bg-[#1a1c1a]"}`} />
+          ))}
         </div>
       </div>
-
-      <div className="p-5 min-h-[256px] flex flex-col gap-2.5">
-        {stepStates.map((state, i) =>
-          state === "hidden" ? null : (
-            <motion.div
-              key={`${cycleKey}-step-${i}`}
-              initial={{ opacity: 0, x: -8 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-              className="flex items-center gap-2.5"
-            >
-              <div className="w-3.5 shrink-0 flex items-center justify-center">
-                {state === "processing" ? (
-                  <Loader2 className="h-3.5 w-3.5 text-primary animate-spin" />
-                ) : (
-                  <motion.div
-                    initial={{ scale: 0.5, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                  >
-                    <CheckCircle2 className="h-3.5 w-3.5 text-primary" />
-                  </motion.div>
-                )}
-              </div>
-              <span className="font-mono text-[10px] text-muted-foreground/50 tabular-nums w-[4.5rem] shrink-0">
-                {WORKFLOW_STEPS[i].time}
-              </span>
-              <span
-                className={`font-mono text-[11px] leading-relaxed ${
-                  state === "processing" ? "text-foreground" : "text-foreground/65"
-                }`}
-              >
-                {WORKFLOW_STEPS[i].label}
-                {state === "processing" && (
-                  <motion.span
-                    animate={{ opacity: [1, 0] }}
-                    transition={{ repeat: Infinity, duration: 0.6 }}
-                    className="inline-block ml-0.5 w-[5px] h-[11px] bg-foreground/60 align-middle rounded-[1px]"
-                  />
-                )}
-              </span>
-            </motion.div>
-          ),
-        )}
+      {BA.mails.map((m, i) => (
+        <div
+          key={m.subject}
+          data-mess={`mail${i}`}
+          className={`${messBase} ${mailCls} ${i === 0 ? "right-0 top-0" : "right-[4%] top-[20%]"}`}
+        >
+          <b className="text-[#d8d1c9]">{m.subject}</b>
+          <br />
+          {m.body}
+        </div>
+      ))}
+      <div
+        data-mess="postit"
+        className={`${messBase} left-[6%] top-[42%] rounded bg-[#3b3220] px-3 py-2 text-[13px] font-medium text-[#e9d9a8]`}
+      >
+        {BA.postit}
       </div>
 
-      <AnimatePresence>
-        {showFooter && (
-          <motion.div
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.35 }}
-            className="border-t border-border/50 px-5 py-3 flex items-center gap-2"
+      <div className="absolute left-0 top-[36%] w-[88%] sm:left-[6%] sm:w-[70%] overflow-hidden rounded-xl border border-[#2b3036] bg-[#16191d] shadow-[0_40px_80px_-24px_rgba(0,0,0,.8),0_0_70px_-12px_rgba(96,167,214,.25)]">
+        <div className="flex h-7 items-center justify-between border-b border-[#2b3036] bg-[#1d2126] px-3.5 text-xs">
+          <span className="font-medium">{BA.tool.title}</span>
+          <small className="text-[11px] text-[#9fd6bb] opacity-[var(--live)] transition-opacity duration-300">
+            {BA.tool.live}
+          </small>
+        </div>
+        {BA.tool.rows.map((row) => (
+          <div
+            key={row.name}
+            data-row
+            className="grid grid-cols-[1.6fr_1fr_auto] items-center gap-2.5 border-b border-[#22262b] px-3.5 py-2.5 text-xs sm:px-4 sm:text-[13px] transition-[opacity,transform] duration-300 data-[off]:-translate-x-2 data-[off]:opacity-10"
           >
-            <Zap className="h-3 w-3 text-primary shrink-0" />
-            <span className="font-mono text-[11px] text-muted-foreground">
-              {HERO.workflow.footer}
+            <span>{row.name}</span>
+            <span className="text-muted-foreground">{row.detail}</span>
+            <span
+              className={`rounded-full px-2 py-0.5 text-[11px] ${
+                row.done ? "bg-[#7fc3a2]/20 text-[#9fd6bb]" : "bg-primary/20 text-[#8cc3e6]"
+              }`}
+            >
+              {row.status}
             </span>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        ))}
+        <div className="flex justify-between px-4 py-2.5 text-xs text-muted-foreground">
+          <span>{BA.tool.footer}</span>
+          <b className="tabular-nums text-warm opacity-[var(--live)] transition-opacity duration-300">
+            {BA.tool.result}
+          </b>
+        </div>
+      </div>
+
+      <Image
+        src="/avatar-salut.webp"
+        alt={BA.avatar_alt}
+        width={425}
+        height={640}
+        priority
+        sizes="140px"
+        className="absolute bottom-0 right-[-2%] h-[40%] w-auto opacity-[var(--av)] [transform:translateY(calc((1-var(--av))*20px))] transition-[opacity,transform] duration-300"
+      />
     </div>
   );
 }
 
 export function Hero() {
   const { openModal } = useContactModal();
-  const prefersReducedMotion = useReducedMotion();
   return (
-    <section id="top" className="relative overflow-hidden pt-32 pb-20 md:pt-44 md:pb-32">
-      <div
-        className="pointer-events-none absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full bg-[oklch(0.86_0.10_200/0.18)] blur-[120px]"
-        style={{ willChange: "filter", contain: "layout paint" }}
-      />
-      <div
-        className="pointer-events-none absolute top-20 right-0 h-[400px] w-[400px] rounded-full bg-[oklch(0.78_0.13_240/0.18)] blur-[100px]"
-        style={{ willChange: "filter", contain: "layout paint" }}
-      />
-      <div className="absolute inset-0 grain opacity-40" />
-
-      <div className="relative mx-auto grid max-w-7xl gap-16 px-5 md:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.28em] text-foreground/80">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-mint)]" />
+    <section
+      id="top"
+      className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24 bg-[radial-gradient(60%_70%_at_80%_30%,rgba(240,144,79,.10),transparent_70%),radial-gradient(50%_60%_at_10%_90%,rgba(96,167,214,.07),transparent_70%)]"
+    >
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 md:px-8 lg:grid-cols-[1.05fr_1fr]">
+        <div>
+          <span className="inline-block rounded-full border border-border px-3 py-1 text-[13px] text-muted-foreground">
             {HERO.badge}
-          </div>
+          </span>
 
-          <h1 className="mt-6 font-display text-5xl font-bold leading-[0.95] tracking-tight text-balance md:text-7xl lg:text-[5rem]">
-            {HERO.headline}
+          <h1 className="mt-5 mb-6 font-display text-[clamp(2.4rem,5.2vw,4.4rem)] font-semibold leading-none tracking-tight">
+            <span className="whitespace-nowrap">{HERO.headline}</span>
             <br />
-            <span className="gradient-text">{HERO.headline_accent}</span>
+            <span className="whitespace-nowrap text-warm">{HERO.headline_accent}</span>
           </h1>
 
-          <p className="mt-6 max-w-xl text-lg text-foreground/75 leading-relaxed text-balance">
+          <p className="mb-7 max-w-[46ch] text-lg text-muted-foreground text-balance">
             {HERO.description}
           </p>
 
-          <div className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
-            <Shield className="h-4 w-4 text-primary shrink-0" />
+          <div className="mb-2 flex gap-10">
+            {HERO.figures.map((f) => (
+              <div key={f.label}>
+                <b className="block font-display text-4xl leading-none tabular-nums text-warm">
+                  {f.value}
+                </b>
+                <span className="text-[13px] text-muted-foreground">{f.label}</span>
+              </div>
+            ))}
+          </div>
+          <p className="mb-7 text-[11px] text-muted-foreground/70">{HERO.figures_note}</p>
+
+          <button
+            onClick={openModal}
+            className="group inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-[10px] cta-btn px-6 py-3.5 text-[15px]"
+          >
+            {HERO.cta_primary}
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          </button>
+
+          <div className="mt-4 flex items-center gap-2 text-[13px] text-muted-foreground">
+            <Shield className="h-3.5 w-3.5 shrink-0" />
             {HERO.gdpr}
           </div>
+        </div>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <button
-              onClick={openModal}
-              className="group inline-flex items-center gap-2 rounded-[10px] cta-btn px-6 py-3.5 text-sm text-primary-foreground cursor-pointer"
-            >
-              {HERO.cta_primary}
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </button>
-            {SHOW_REALISATIONS && (
-              <a
-                href="#realisations"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground/70 hover:text-foreground transition-colors"
-              >
-                {HERO.cta_secondary}
-                <ArrowRight className="h-3.5 w-3.5" />
-              </a>
-            )}
-          </div>
-
-          <div className="mt-10 border-t border-border/30 pt-8">
-            <p className="mb-5 text-sm text-foreground/60">{HERO.clients_tagline}</p>
-            <div className="grid grid-cols-2 justify-items-center gap-x-6 gap-y-6 sm:flex sm:flex-wrap sm:justify-start sm:items-center sm:gap-10">
-              {HERO.clients.map((client) => (
-                <Image
-                  key={client.name}
-                  src={client.logo}
-                  alt={client.name}
-                  width={120}
-                  height={40}
-                  priority
-                  sizes="(max-width: 640px) 50vw, 120px"
-                  className="h-10 w-auto object-contain opacity-65 [filter:brightness(0)_invert(1)]"
-                />
-              ))}
-            </div>
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 30, scale: 0.97 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="relative"
-        >
-          <WorkflowCard />
-          <p className="mt-3 text-center text-xs text-muted-foreground/50 italic">
-            {HERO.workflow.caption}
-          </p>
-        </motion.div>
+        <BeforeAfter />
       </div>
     </section>
   );
