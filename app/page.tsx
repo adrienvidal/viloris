@@ -7,9 +7,6 @@ import { JsonLd } from "@/components/JsonLd";
 import { META, SHOW_REALISATIONS, SITE_URL } from "@/lib/data";
 
 // Below-fold sections — lazy-loaded to reduce initial JS bundle
-const ToolsBar = dynamic(() =>
-  import("@/components/ToolsBar").then((m) => ({ default: m.ToolsBar })),
-);
 const PainSection = dynamic(() =>
   import("@/components/PainSection").then((m) => ({ default: m.PainSection })),
 );
@@ -21,6 +18,9 @@ const RealisationsSection = dynamic(() =>
 );
 const ProcessSection = dynamic(() =>
   import("@/components/ProcessSection").then((m) => ({ default: m.ProcessSection })),
+);
+const AtelierSection = dynamic(() =>
+  import("@/components/AtelierSection").then((m) => ({ default: m.AtelierSection })),
 );
 const FounderSection = dynamic(() =>
   import("@/components/FounderSection").then((m) => ({ default: m.FounderSection })),
@@ -69,11 +69,11 @@ export default function Home() {
       <JsonLd />
       <Nav />
       <Hero />
-      <ToolsBar />
       <PainSection />
-      <ServicesSection />
       {SHOW_REALISATIONS && <RealisationsSection />}
+      <ServicesSection />
       <ProcessSection />
+      <AtelierSection />
       <FounderSection />
       <FaqSection />
       <CtaFinal />

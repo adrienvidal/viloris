@@ -63,50 +63,21 @@ export const HERO = {
   },
 };
 
-export const TOOLS_BAR = {
-  label: "Les outils que j'utilise au quotidien",
-};
-
-export const TOOLS: { label: string; icon?: string }[] = [
-  { label: "N8n", icon: "SiN8n" },
-  { label: "Make", icon: "SiMake" },
-  { label: "Zapier", icon: "SiZapier" },
-  { label: "LangChain", icon: "SiLangchain" },
-  { label: "Hugging Face", icon: "SiHuggingface" },
-  { label: "Python", icon: "SiPython" },
-  { label: "Anthropic", icon: "SiAnthropic" },
-  { label: "Next.js", icon: "SiNextdotjs" },
-  { label: "Supabase", icon: "SiSupabase" },
-  { label: "PostgreSQL", icon: "SiPostgresql" },
-  { label: "Stripe", icon: "SiStripe" },
-  { label: "Airtable", icon: "SiAirtable" },
-  { label: "Notion", icon: "SiNotion" },
-  { label: "Linear", icon: "SiLinear" },
-  { label: "Vercel", icon: "SiVercel" },
-  { label: "GitHub", icon: "SiGithub" },
-  { label: "Tailwind", icon: "SiTailwindcss" },
-];
-
 export const PAIN_SECTION = {
   label: "Diagnostic",
-  title: "Votre business tourne. Vos systèmes, non.",
+  title: "Votre business tourne.",
+  title_accent: "Vos systèmes, non.",
   subtitle: "Vous avancez, mais vous portez tout à bout de bras.",
   cta: "Construire mon infrastructure digitale",
 };
 
-export const PAINS = [
-  {
-    title: "Temps perdu",
-    body: "Relances manuelles, devis à recopier, suivis qui tombent à l'eau. Sans vous, rien ne tourne. Votre croissance est plafonnée par votre propre disponibilité.",
-  },
-  {
-    title: "Vos outils ne se parlent pas",
-    body: "CRM, agenda, formulaires, Google Sheets : chaque brique est isolée. Résultat : vous saisissez deux fois les mêmes infos et vous pilotez à l'instinct.",
-  },
-  {
-    title: "Trafic & Acquisition",
-    body: "Votre offre est solide, mais votre visibilité repose sur le réseau et le hasard. Pas de machine d'acquisition, pas de croissance prévisible.",
-  },
+// Lignes qui s'allument une à une au défilement ; la dernière clôt le constat
+export const PAIN_LINES = [
+  "Relances manuelles, devis à recopier, suivis qui tombent à l'eau.",
+  "CRM, agenda, formulaires, Google Sheets : chaque brique est isolée.",
+  "Vous saisissez deux fois les mêmes infos et vous pilotez à l'instinct.",
+  "Votre visibilité repose sur le réseau et le hasard.",
+  "Sans vous, rien ne tourne.",
 ];
 
 export const SERVICES_SECTION = {
@@ -217,6 +188,24 @@ export const UPCOMING_PROJECT = {
   status: "En développement",
   description: "Agent téléphonique 24/7 · en cours de build",
 };
+
+export const ATELIER_SECTION = {
+  label: "L'atelier",
+  title: "L'",
+  title_accent: "atelier",
+  subtitle: "Les outils qu'Adrien a construits pour lui et ses proches.",
+};
+
+export const ATELIER_TOOLS: {
+  name: string;
+  caption: string;
+  layout: "cockpit" | "studio" | "jobs" | "book";
+}[] = [
+  { name: "Cockpit", caption: "pilotage, argent et clients", layout: "cockpit" },
+  { name: "Viloris Studio", caption: "création de contenus", layout: "studio" },
+  { name: "Job Finder", caption: "recherche d'emploi", layout: "jobs" },
+  { name: "Bookvox", caption: "publication d'un écrivain", layout: "book" },
+];
 
 export const PROCESS_SECTION = {
   label: "Processus",
