@@ -26,13 +26,13 @@ export function Footer() {
           <p className="text-xs font-semibold uppercase tracking-widest text-foreground/60">
             Contact
           </p>
-          <ul className="flex flex-col gap-3">
+          <ul className="flex flex-col gap-1">
             {FOOTER.contact.map((item) => (
               <li key={item.label}>
                 <a
                   href={item.href}
                   {...(item.icon !== "email" && { target: "_blank", rel: "noreferrer" })}
-                  className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  className="inline-flex min-h-10 items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
                 >
                   {item.icon === "linkedin" && (
                     <svg
@@ -70,12 +70,12 @@ export function Footer() {
           <p className="text-xs font-semibold uppercase tracking-widest text-foreground/60">
             Ressources
           </p>
-          <ul className="flex flex-col gap-3">
+          <ul className="flex flex-col gap-1">
             {FOOTER.ressources.map((item) => (
               <li key={item.label}>
                 <a
                   href={item.href}
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  className="inline-flex min-h-10 items-center text-sm text-muted-foreground hover:text-foreground transition-colors"
                 >
                   {item.label}
                 </a>
@@ -88,12 +88,12 @@ export function Footer() {
           <p className="text-xs font-semibold uppercase tracking-widest text-foreground/60">
             Légal
           </p>
-          <ul className="flex flex-col gap-3">
+          <ul className="flex flex-col gap-1">
             {FOOTER.legal.map((item) => (
               <li key={item.label}>
                 <a
                   href={item.href}
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  className="inline-flex min-h-10 items-center text-sm text-muted-foreground hover:text-foreground transition-colors"
                 >
                   {item.label}
                 </a>

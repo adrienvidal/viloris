@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { FOUNDER_SECTION } from "@/lib/data";
@@ -11,15 +10,9 @@ export function FounderSection() {
   return (
     <section className="relative border-t border-border/60 bg-surface/20 py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center"
-        >
+        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
-            <div className="text-xs uppercase tracking-[0.2em] text-primary">
+            <div className="text-[13px] uppercase tracking-[0.08em] text-muted-foreground">
               {FOUNDER_SECTION.label}
             </div>
 
@@ -62,6 +55,24 @@ export function FounderSection() {
                 {paragraph}
               </p>
             ))}
+            <div className="border-t border-border pt-6">
+              <p className="mb-5 text-sm text-muted-foreground">
+                {FOUNDER_SECTION.clients_tagline}
+              </p>
+              <div className="grid grid-cols-2 justify-items-start gap-6 sm:flex sm:flex-wrap sm:items-center sm:gap-10">
+                {FOUNDER_SECTION.clients.map((client) => (
+                  <Image
+                    key={client.name}
+                    src={client.logo}
+                    alt={client.name}
+                    width={120}
+                    height={40}
+                    sizes="120px"
+                    className="h-9 w-auto object-contain opacity-60 [filter:brightness(0)_invert(1)]"
+                  />
+                ))}
+              </div>
+            </div>
             <button
               onClick={openModal}
               className="group mt-4 inline-flex items-center gap-2 rounded-[10px] cta-btn px-6 py-3.5 text-sm text-primary-foreground cursor-pointer"
@@ -85,7 +96,7 @@ export function FounderSection() {
               </footer>
             </blockquote>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

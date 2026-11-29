@@ -36,9 +36,12 @@ export function ContactModal() {
   const [status, setStatus] = useState<Status>("idle");
 
   const firstInputRef = useRef<HTMLInputElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (isOpen) {
+      openerRef.current = document.activeElement as HTMLElement | null;
       const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
       document.body.style.overflow = "hidden";
       if (scrollbarWidth > 0) {
@@ -48,6 +51,8 @@ export function ContactModal() {
     } else {
       document.body.style.overflow = "";
       document.body.style.paddingRight = "";
+      openerRef.current?.focus();
+      openerRef.current = null;
     }
     return () => {
       document.body.style.overflow = "";
@@ -58,6 +63,22 @@ export function ContactModal() {
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeModal();
+      // Garde le focus clavier dans la modale
+      if (e.key === "Tab" && panelRef.current) {
+        const focusables = panelRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input, textarea, [tabindex]:not([tabindex="-1"])',
+        );
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
@@ -101,7 +122,7 @@ export function ContactModal() {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/50 outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/15 transition";
+    "w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/15 transition";
 
   const fallbackLinkClass =
     "rounded-full border border-border bg-background px-3.5 py-1.5 font-medium text-foreground transition hover:border-primary/60 hover:text-primary";
@@ -127,6 +148,7 @@ export function ContactModal() {
             initial="hidden"
             animate="visible"
             exit="exit"
+            ref={panelRef}
             className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-border bg-background shadow-2xl"
             role="dialog"
             aria-modal="true"
@@ -134,7 +156,7 @@ export function ContactModal() {
           >
             <button
               onClick={handleClose}
-              className="absolute top-4 right-4 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-border text-muted-foreground transition hover:bg-surface hover:text-foreground"
+              className="absolute top-4 right-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-border text-muted-foreground transition hover:bg-surface hover:text-foreground"
               aria-label="Fermer"
             >
               <X className="h-4 w-4" />
@@ -191,11 +213,15 @@ export function ContactModal() {
                   <form onSubmit={handleSubmit} className="px-6 pb-8 pt-4 flex flex-col gap-4">
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <div className="flex flex-col gap-1.5">
-                        <label className="text-xs font-medium text-muted-foreground">
+                        <label
+                          htmlFor="cf-name"
+                          className="text-xs font-medium text-muted-foreground"
+                        >
                           {CONTACT_FORM.fields.name.label} <span className="text-primary">*</span>
                         </label>
                         <input
                           ref={firstInputRef}
+                          id="cf-name"
                           type="text"
                           required
                           value={name}
@@ -205,10 +231,14 @@ export function ContactModal() {
                         />
                       </div>
                       <div className="flex flex-col gap-1.5">
-                        <label className="text-xs font-medium text-muted-foreground">
+                        <label
+                          htmlFor="cf-email"
+                          className="text-xs font-medium text-muted-foreground"
+                        >
                           {CONTACT_FORM.fields.email.label} <span className="text-primary">*</span>
                         </label>
                         <input
+                          id="cf-email"
                           type="email"
                           required
                           value={email}
@@ -220,11 +250,15 @@ export function ContactModal() {
                     </div>
 
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-xs font-medium text-muted-foreground">
+                      <label
+                        htmlFor="cf-company"
+                        className="text-xs font-medium text-muted-foreground"
+                      >
                         {CONTACT_FORM.fields.company.label}
                       </label>
                       <input
                         type="text"
+                        id="cf-company"
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
                         placeholder={CONTACT_FORM.fields.company.placeholder}
@@ -233,10 +267,14 @@ export function ContactModal() {
                     </div>
 
                     <div className="flex flex-col gap-2">
-                      <label className="text-xs font-medium text-muted-foreground">
+                      <span id="cf-services" className="text-xs font-medium text-muted-foreground">
                         {CONTACT_FORM.fields.services.label}
-                      </label>
-                      <div className="flex flex-wrap gap-2">
+                      </span>
+                      <div
+                        role="group"
+                        aria-labelledby="cf-services"
+                        className="flex flex-wrap gap-2"
+                      >
                         {CONTACT_FORM.services.map((service) => {
                           const active = selectedServices.includes(service);
                           return (
@@ -244,7 +282,8 @@ export function ContactModal() {
                               key={service}
                               type="button"
                               onClick={() => toggleService(service)}
-                              className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+                              aria-pressed={active}
+                              className={`rounded-full border px-3.5 py-2.5 text-xs font-medium transition ${
                                 active
                                   ? "border-primary bg-primary/15 text-primary"
                                   : "border-border bg-surface text-muted-foreground hover:border-primary/40 hover:text-foreground"
@@ -258,12 +297,16 @@ export function ContactModal() {
                     </div>
 
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-xs font-medium text-muted-foreground">
+                      <label
+                        htmlFor="cf-message"
+                        className="text-xs font-medium text-muted-foreground"
+                      >
                         {CONTACT_FORM.fields.message.label} <span className="text-primary">*</span>
                       </label>
                       <textarea
                         required
                         rows={4}
+                        id="cf-message"
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
                         placeholder={CONTACT_FORM.fields.message.placeholder}
@@ -272,7 +315,10 @@ export function ContactModal() {
                     </div>
 
                     {status === "error" && (
-                      <div className="rounded-xl border border-border bg-surface px-4 py-3 text-xs text-muted-foreground">
+                      <div
+                        role="alert"
+                        className="rounded-xl border border-border bg-surface px-4 py-3 text-xs text-muted-foreground"
+                      >
                         <p>{CONTACT_FORM.error.message}</p>
                         <div className="mt-2.5 flex flex-wrap gap-2">
                           <a
@@ -312,7 +358,7 @@ export function ContactModal() {
                       )}
                     </button>
 
-                    <div className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground/60">
+                    <div className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
                       <Shield className="h-3 w-3" />
                       {CONTACT_FORM.gdpr}
                     </div>
