@@ -24,9 +24,13 @@ export function Nav() {
           />
         </a>
 
-        <nav className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
+        <nav className="hidden lg:flex items-center gap-6 text-sm text-muted-foreground">
           {NAV_LINKS.map((l) => (
-            <a key={l.href} href={l.href} className="hover:text-foreground transition-colors">
+            <a
+              key={l.href}
+              href={l.href}
+              className={`transition-colors hover:text-foreground ${"highlight" in l ? "text-primary" : ""}`}
+            >
               {l.label}
             </a>
           ))}
@@ -43,21 +47,21 @@ export function Nav() {
           aria-label="Menu"
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
-          className="md:hidden grid h-11 w-11 place-items-center -mr-2 text-foreground"
+          className="lg:hidden grid h-11 w-11 place-items-center -mr-2 text-foreground"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
       {open && (
-        <div className="md:hidden border-t border-border/40 bg-background px-5 py-6 animate-fade-in">
+        <div className="lg:hidden border-t border-border/40 bg-background px-5 py-6 animate-fade-in">
           <div className="flex flex-col gap-5 text-base">
             {NAV_LINKS.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="text-muted-foreground hover:text-foreground"
+                className={`hover:text-foreground ${"highlight" in l ? "text-primary" : "text-muted-foreground"}`}
               >
                 {l.label}
               </a>

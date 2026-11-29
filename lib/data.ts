@@ -18,12 +18,12 @@ export const NAV = {
 };
 
 export const NAV_LINKS = [
-  { label: "L'outil", href: "#outil" },
-  { label: "Comment ça marche", href: "#methode" },
-  { label: "Réalisations", href: "#realisation" },
-  { label: "Tarifs", href: "#tarifs" },
-  { label: "Sécurité", href: "#securite" },
-  { label: "Questions", href: "#questions" },
+  { label: "L'outil", href: "/#outil" },
+  { label: "Comment ça marche", href: "/#methode" },
+  { label: "Réalisations", href: "/#realisation" },
+  { label: "Tarifs", href: "/#tarifs" },
+  { label: "Questions", href: "/#questions" },
+  { label: "Cabinets comptables", href: "/cabinets-comptables", highlight: true },
 ];
 
 export const CTA_LABEL = "Réserver mon audit gratuit · 30 min";
@@ -642,6 +642,137 @@ export const AUDIT = {
     "Les deux ou trois automatisations qui vous rendraient le plus de temps.",
     "Un ordre de prix, par écrit, sans engagement.",
   ],
+};
+
+// Page dédiée au CRM pour cabinets comptables, validée sur la maquette du 29/11/2026
+export const CABINET = {
+  meta: {
+    title: "CRM pour cabinets comptables · Viloris",
+    description:
+      "Dossiers, échéances fiscales, pièces, lettres de mission et relances au même endroit. Un CRM prêt à l'emploi, adapté à votre cabinet, dès 3 500 € HT.",
+  },
+  kicker: "Pour les cabinets d'expertise comptable",
+  title: "Le CRM qui ne laisse passer",
+  title_accent: "aucune échéance.",
+  description:
+    "Dossiers, échéances fiscales, pièces, lettres de mission et relances au même endroit. Construit avec un vrai cabinet, adapté au vôtre, et vos évolutions en ligne en 2 à 3 jours.",
+  reassure: ["Dès 3 500 € HT", "Prêt à l'emploi, adapté à vous", "Vos logiciels restent en place"],
+  hero_image: {
+    src: "/realisations/serre-matrice-tva.png",
+    alt: "Matrice des échéances TVA de l'année, dossier par dossier (données fictives)",
+    caption: "Les échéances TVA de l'année, dossier par dossier. Capture réelle, données fictives.",
+  },
+  serre: {
+    title: "Déjà en service",
+    title_accent: "au Cabinet Serre.",
+    // Citation à recueillir auprès de Clément Serre : affichée quand elle est renseignée
+    quote: "",
+    shots: [
+      {
+        src: "/realisations/serre-dossiers.png",
+        alt: "Liste des dossiers clients (données fictives)",
+        caption: "Tous les dossiers, avec leur régime et leur lettre de mission",
+      },
+      {
+        src: "/realisations/serre-matrice-tva.png",
+        alt: "Matrice des échéances (données fictives)",
+        caption: "TVA, IS, CVAE, CFE : chaque échéance et son statut",
+      },
+      {
+        src: "/realisations/serre-fiche-dossier.png",
+        alt: "Fiche d'un dossier client (données fictives)",
+        caption: "La fiche d'un dossier, ses échéances et son historique",
+      },
+    ],
+  },
+  journee: {
+    title: "Une journée au cabinet,",
+    title_accent: "avec lui.",
+    intro: "Exemple : un cabinet de six collaborateurs.",
+  },
+  fonctions: {
+    title: "Ce qu'il fait",
+    title_accent: "pour votre cabinet.",
+    intro:
+      "La base existe et a fait ses preuves. Nous l'adaptons à votre façon de travailler, puis elle évolue avec vous.",
+    items: [
+      {
+        title: "Dossiers clients",
+        text: "Régime, mission, collaborateur, pièces et historique sur une seule fiche.",
+      },
+      {
+        title: "Échéances fiscales",
+        text: "TVA, IS, CVAE, CFE : la matrice de l'année, avec le statut de chaque déclaration.",
+      },
+      {
+        title: "Pièces et relances",
+        text: "Les pièces manquantes relancées au bon moment, arrêtées dès que le client répond.",
+      },
+      {
+        title: "Lettres de mission",
+        text: "Préparées, envoyées en signature, suivies jusqu'au retour.",
+      },
+      {
+        title: "Tri des mails par l'IA",
+        text: "Chaque mail rattaché au bon dossier, l'urgent remonté en tête.",
+      },
+      {
+        title: "Nouveaux clients",
+        text: "Le dossier se crée depuis le SIREN, la liste des pièces part toute seule.",
+      },
+    ],
+  },
+  prix: {
+    title: "Un prix clair,",
+    title_accent: "fixé avant de commencer.",
+    intro:
+      "Le prix définitif est fixé dans la proposition, sous 48 h après l'audit, puis il ne bouge plus.",
+    offer: "Le CRM cabinet, prêt à l'emploi",
+    price: "3 500 €",
+    suivi: { label: "Suivi mensuel, évolutions en 2 à 3 jours", price: "dès 140 € HT / mois" },
+    // « Reprise de vos dossiers existants » à confirmer avec Adrien avant de l'ajouter
+    included: ["Adapté à vos process", "Formation de l'équipe", "Hébergé en Europe"],
+  },
+  faq: {
+    title: "Les questions",
+    title_accent: "des cabinets.",
+    items: [
+      {
+        q: "Fonctionne-t-il avec notre logiciel de production ?",
+        a: "Il se branche sur vos logiciels plutôt que de les remplacer. Nous vérifions le vôtre pendant l'audit.",
+      },
+      {
+        q: "Combien de collaborateurs peuvent l'utiliser ?",
+        a: "Toute l'équipe : chacun a son accès et voit les dossiers qui le concernent.",
+      },
+      {
+        q: "Et le secret professionnel ?",
+        a: "Chaque collaborateur ne voit que son périmètre, les données sont hébergées en Europe et ne servent jamais à entraîner une IA.",
+      },
+      {
+        q: "Combien de temps avant de démarrer ?",
+        a: "La base existe déjà : nous l'adaptons à votre cabinet par étapes, avec une démonstration à chacune. Le calendrier est dans la proposition.",
+      },
+      {
+        q: "Et si on veut changer quelque chose ensuite ?",
+        a: "Avec le suivi mensuel, dès 140 € HT par mois, chaque évolution demandée est en ligne en 2 à 3 jours.",
+      },
+    ],
+  },
+  audit: {
+    title: "Parlons de",
+    title_accent: "votre cabinet.",
+    intro: "En 30 minutes, nous regardons ensemble :",
+    points: [
+      "Vos échéances, vos relances et vos ressaisies, et le temps qu'elles prennent.",
+      "Ce que le CRM ferait chez vous, concrètement.",
+      "Un ordre de prix, par écrit, sans engagement.",
+    ],
+    other: {
+      text: "Vous n'êtes pas un cabinet ?",
+      link: "Voir ce que nous construisons pour les PME →",
+    },
+  },
 };
 
 export const CONTACT_FORM = {
