@@ -1,14 +1,11 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { FOUNDER_SECTION } from "@/lib/data";
-import { useContactModal } from "@/lib/contact-modal-context";
 
 export function FounderSection() {
-  const { openModal } = useContactModal();
   return (
-    <section className="relative border-t border-border/60 bg-surface/20 py-24 md:py-32">
+    <section className="relative border-t border-border/60 bg-surface/20 py-24 md:py-28">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
@@ -34,7 +31,7 @@ export function FounderSection() {
             </div>
 
             {/* Testimonial visible sur desktop uniquement dans la colonne gauche */}
-            <blockquote className="mt-8 hidden lg:block border-l-2 border-primary/60 pl-4">
+            <blockquote className="mt-8 hidden lg:block border-l border-border pl-5">
               <p className="text-sm leading-relaxed text-foreground/80 italic">
                 &ldquo;{FOUNDER_SECTION.testimonial.quote}&rdquo;
               </p>
@@ -56,9 +53,6 @@ export function FounderSection() {
               </p>
             ))}
             <div className="border-t border-border pt-6">
-              <p className="mb-5 text-sm text-muted-foreground">
-                {FOUNDER_SECTION.clients_tagline}
-              </p>
               <div className="grid grid-cols-2 justify-items-start gap-6 sm:flex sm:flex-wrap sm:items-center sm:gap-10">
                 {FOUNDER_SECTION.clients.map((client) => (
                   <Image
@@ -73,16 +67,9 @@ export function FounderSection() {
                 ))}
               </div>
             </div>
-            <button
-              onClick={openModal}
-              className="group mt-4 inline-flex items-center gap-2 rounded-[10px] cta-btn px-6 py-3.5 text-sm text-primary-foreground cursor-pointer"
-            >
-              Réserver mon audit gratuit
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </button>
 
             {/* Testimonial visible sur mobile uniquement, après la bio */}
-            <blockquote className="lg:hidden border-l-2 border-primary/60 pl-4 pt-2">
+            <blockquote className="lg:hidden border-l border-border pl-5 pt-2">
               <p className="text-sm leading-relaxed text-foreground/80 italic">
                 &ldquo;{FOUNDER_SECTION.testimonial.quote}&rdquo;
               </p>
