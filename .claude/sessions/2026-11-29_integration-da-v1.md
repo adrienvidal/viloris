@@ -56,6 +56,9 @@
   journée type, 7 briques, Serre, outil sur téléphone, 4 étapes, tarifs avec estimation, sécurité,
   10 questions, fondateur avec avatar, audit). La V1 rejetée est remplacée.
 - **Lot 2 en dev** (PR #31) : page /cabinets-comptables, lien dans la navigation, sitemap.
+- Correctif (PR #33) : onglet métier actif souligné sans bordure épaisse (détecteur de design).
+- Bilan de méthode : la page a été redessinée 5 fois faute de cadrage (message, cible, preuve).
+  Leçon : contenu et parcours d'abord, écran ensuite. Session close pour repartir à contexte neuf.
 - Archivée : 2026-11-24_methode-textes-et-da (ses points sont faits ou repris dans la session du
   28/11).
 
@@ -63,8 +66,15 @@
 
 - [ ] Adrien : accès IA pour l'assistant, au choix une clé API Anthropic ou un compte AWS
   (Bedrock à Francfort, recommandé pour tenir « hébergé en Europe »).
-- [ ] Lot 3 : l'assistant Viloris (bouton rond avec la tête de l'avatar, une bulle une seule fois,
-  prix d'appel puis renvoi vers l'audit, formulaire prérempli, 30 jours de conservation).
+- [ ] Lot 3 : l'assistant Viloris, seul objectif de la prochaine session. Cadrage arrêté :
+  - Parcours : bouton rond (tête de l'avatar, une bulle une seule fois) → assistant (4 questions
+    suggérées, champ libre, réponses tirées de `lib/data.ts`) → « Préparer ma demande d'audit »
+    → formulaire de contact prérempli avec l'échange.
+  - No-gos : pas d'historique visible ni de compte, pas de tableau de bord des conversations
+    (un mail quand une conversation mène à une demande), pas de voix, pas de prise de rendez-vous
+    directe (formulaire puis Calendly gardé).
+  - Limites : 20 messages par visiteur et par jour, petit modèle rapide ; réponses limitées au
+    contenu du site, sinon « je ne sais pas » et l'audit ; 30 jours de conservation.
 - [ ] Lot 4 : mettre à jour la politique de confidentialité (assistant, 30 jours, pas
   d'entraînement, hébergement), relecture par un professionnel conseillée.
 - [ ] Adrien, avant la prod : 4 photos métier, citation de Clément Serre, faits de sécurité,
