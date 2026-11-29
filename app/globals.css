@@ -71,6 +71,11 @@
     border-color: var(--color-border);
   }
 
+  html {
+    color-scheme: dark;
+    scrollbar-color: var(--color-border) var(--color-background);
+  }
+
   html,
   body {
     background-color: var(--color-background);
@@ -90,6 +95,11 @@
   :focus-visible {
     outline: 2px solid var(--color-foreground);
     outline-offset: 3px;
+  }
+
+  input,
+  textarea {
+    caret-color: var(--color-primary);
   }
 
   ::selection {
@@ -120,6 +130,15 @@
 @layer utilities {
   .animate-marquee {
     animation: marquee 30s linear infinite;
+  }
+  /* Un seul style de titre de section, partout */
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 4.4vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
   }
   .text-balance {
     text-wrap: balance;

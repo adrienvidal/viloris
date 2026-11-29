@@ -9,13 +9,10 @@ export function FaqSection() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="relative py-24 md:py-32">
+    <section id="faq" className="relative py-24 md:py-28">
       <div className="mx-auto max-w-4xl px-5 md:px-8">
         <motion.div className="text-center">
-          <div className="text-[13px] uppercase tracking-[0.08em] text-muted-foreground">
-            {FAQ_SECTION.label}
-          </div>
-          <h2 className="mt-4 font-display text-4xl font-semibold leading-tight md:text-5xl text-balance">
+          <h2 className="section-title">
             {FAQ_SECTION.title} <span className="text-primary">{FAQ_SECTION.title_accent}</span>
           </h2>
         </motion.div>

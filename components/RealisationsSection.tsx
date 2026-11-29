@@ -27,14 +27,11 @@ export function RealisationsSection() {
   return (
     <section
       id="realisations"
-      className="relative border-t border-border/60 bg-surface/20 py-24 md:py-32"
+      className="relative border-t border-border/60 bg-surface/20 py-24 md:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <motion.div className="max-w-3xl">
-          <div className="text-[13px] uppercase tracking-[0.08em] text-muted-foreground">
-            {REALISATIONS_SECTION.label}
-          </div>
-          <h2 className="mt-4 font-display text-4xl font-semibold leading-tight md:text-6xl text-balance">
+          <h2 className="section-title">
             {REALISATIONS_SECTION.title}{" "}
             <span className="text-primary">{REALISATIONS_SECTION.title_accent}</span>
           </h2>
@@ -49,26 +46,24 @@ export function RealisationsSection() {
             return (
               <motion.article
                 key={p.name}
-                className="group relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-surface to-background p-7 md:p-10"
+                className="group relative overflow-hidden rounded-2xl border border-border bg-surface/40 p-7 md:p-10"
               >
                 <div className="grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-center">
                   <div>
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="rounded-full border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 text-[13px] text-amber-400">
+                      <span className="rounded-full border border-warm/40 bg-warm/10 px-2.5 py-1 text-[13px] text-warm">
                         {REALISATIONS_SECTION.demo_badge}
                       </span>
                       {p.tags.map((t) => (
                         <span
                           key={t}
-                          className="rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 text-[13px] text-primary"
+                          className="rounded-full border border-border px-2.5 py-1 text-[13px] text-muted-foreground"
                         >
                           {t}
                         </span>
                       ))}
                     </div>
-                    <h3 className="mt-4 font-display text-3xl font-semibold md:text-4xl">
-                      {p.name}
-                    </h3>
+                    <h3 className="mt-4 font-display text-3xl font-medium md:text-4xl">{p.name}</h3>
                     <p className="mt-1 text-sm text-muted-foreground">{p.subtitle}</p>
                     <p className="mt-5 text-base text-foreground/90 leading-relaxed">
                       {p.description}
@@ -76,8 +71,8 @@ export function RealisationsSection() {
 
                     {/* Mobile: metric visible inline, details collapsible */}
                     <div className="mt-6 md:hidden">
-                      <div className="rounded-2xl border border-primary/30 bg-primary/5 p-6 text-center">
-                        <div className="font-display text-5xl font-semibold text-warm">
+                      <div className="border-t border-border pt-6">
+                        <div className="font-display text-5xl font-medium tabular-nums text-warm">
                           {p.metric.value}
                         </div>
                         <div className="mt-1.5 text-sm text-muted-foreground">{p.metric.label}</div>
@@ -106,7 +101,7 @@ export function RealisationsSection() {
                           className="overflow-hidden md:hidden"
                         >
                           <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                            <div className="rounded-2xl border border-border bg-background/60 p-4">
+                            <div className="border-t border-border pt-4">
                               <div className="text-xs uppercase tracking-wider text-muted-foreground">
                                 {REALISATIONS_SECTION.problem_label}
                               </div>
@@ -114,7 +109,7 @@ export function RealisationsSection() {
                                 {p.problem}
                               </p>
                             </div>
-                            <div className="rounded-2xl border border-border bg-background/60 p-4">
+                            <div className="border-t border-border pt-4">
                               <div className="text-xs uppercase tracking-wider text-primary">
                                 {REALISATIONS_SECTION.solution_label}
                               </div>
@@ -129,7 +124,7 @@ export function RealisationsSection() {
 
                     {/* Always visible on desktop */}
                     <div className="mt-6 hidden md:grid gap-4 sm:grid-cols-2">
-                      <div className="rounded-2xl border border-border bg-background/60 p-4">
+                      <div className="border-t border-border pt-4">
                         <div className="text-xs uppercase tracking-wider text-muted-foreground">
                           {REALISATIONS_SECTION.problem_label}
                         </div>
@@ -137,7 +132,7 @@ export function RealisationsSection() {
                           {p.problem}
                         </p>
                       </div>
-                      <div className="rounded-2xl border border-border bg-background/60 p-4">
+                      <div className="border-t border-border pt-4">
                         <div className="text-xs uppercase tracking-wider text-primary">
                           {REALISATIONS_SECTION.solution_label}
                         </div>
@@ -149,8 +144,8 @@ export function RealisationsSection() {
                   </div>
 
                   <div className="relative hidden md:block">
-                    <div className="rounded-2xl border border-primary/30 bg-primary/5 p-8 text-center">
-                      <div className="font-display text-6xl font-semibold text-warm md:text-7xl">
+                    <div className="border-l border-border pl-10">
+                      <div className="font-display text-6xl font-medium tabular-nums text-warm md:text-7xl">
                         {p.metric.value}
                       </div>
                       <div className="mt-2 text-sm text-muted-foreground">{p.metric.label}</div>

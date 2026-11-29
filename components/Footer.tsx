@@ -9,11 +9,11 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-5 md:px-8 py-14 grid grid-cols-1 gap-10 md:grid-cols-[2fr_1fr_1fr_1fr]">
         <div className="flex flex-col gap-4">
           <Image
-            src="/favicon-viloris.webp"
+            src="/logo-viloris-dark.webp"
             alt="Viloris"
-            width={800}
-            height={800}
-            className="h-10 w-10"
+            width={827}
+            height={117}
+            className="h-6 w-auto self-start"
           />
           <p className="text-sm text-muted-foreground leading-relaxed">
             {FOOTER.address.street}

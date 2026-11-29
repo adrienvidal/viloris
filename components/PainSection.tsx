@@ -45,18 +45,15 @@ export function PainSection() {
   }, []);
 
   return (
-    <section id="diagnostic" className="relative py-24 md:py-32">
+    <section id="diagnostic" className="relative py-24 md:py-28">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="text-[13px] uppercase tracking-[0.08em] text-muted-foreground">
-          {PAIN_SECTION.label}
-        </div>
-        <h2 className="mt-4 max-w-[18ch] font-display text-[clamp(2rem,4.4vw,3.5rem)] font-semibold leading-[1.08] text-balance">
+        <h2 className="section-title max-w-[18ch]">
           {PAIN_SECTION.title} <span className="text-primary">{PAIN_SECTION.title_accent}</span>
         </h2>
         <p className="mt-5 text-lg text-muted-foreground">{PAIN_SECTION.subtitle}</p>
 
         <div ref={listRef} className="mx-auto mt-16 grid max-w-3xl gap-10 text-center md:mt-24">
-          {PAIN_LINES.map((line) => (
+          {PAIN_LINES.slice(0, -1).map((line) => (
             <p
               key={line}
               className="font-display text-[clamp(1.375rem,2.8vw,2.125rem)] leading-tight transition-opacity duration-200"
@@ -65,6 +62,9 @@ export function PainSection() {
             </p>
           ))}
         </div>
+        <p className="mt-20 text-center font-display text-[clamp(2rem,4vw,3rem)] font-medium leading-tight md:mt-24">
+          {PAIN_LINES[PAIN_LINES.length - 1]}
+        </p>
 
         <div className="mt-16 flex justify-center md:mt-20">
           <button

@@ -164,17 +164,18 @@ function BeforeAfter() {
 export function Hero() {
   const { openModal } = useContactModal();
   return (
-    <section
-      id="top"
-      className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24 bg-[radial-gradient(60%_70%_at_80%_30%,rgba(240,144,79,.10),transparent_70%),radial-gradient(50%_60%_at_10%_90%,rgba(96,167,214,.07),transparent_70%)]"
-    >
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 md:px-8 lg:grid-cols-[1.05fr_1fr]">
+    <section id="top" className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black_70%,transparent)] bg-[radial-gradient(60%_70%_at_80%_30%,rgba(240,144,79,.10),transparent_70%),radial-gradient(50%_60%_at_10%_90%,rgba(96,167,214,.07),transparent_70%)]"
+      />
+      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 md:px-8 lg:grid-cols-[1.05fr_1fr]">
         <div>
           <span className="inline-block rounded-full border border-border px-3 py-1 text-[13px] text-muted-foreground">
             {HERO.badge}
           </span>
 
-          <h1 className="mt-5 mb-6 font-display text-[clamp(2.4rem,5.2vw,4.4rem)] font-semibold leading-none tracking-tight">
+          <h1 className="mt-5 mb-6 font-display text-[clamp(2.75rem,6vw,5rem)] font-semibold leading-[0.98] tracking-[-0.03em]">
             <span className="whitespace-nowrap">{HERO.headline}</span>
             <br />
             <span className="whitespace-nowrap text-warm">{HERO.headline_accent}</span>
@@ -194,7 +195,7 @@ export function Hero() {
               </div>
             ))}
           </div>
-          <p className="mb-7 text-[11px] text-muted-foreground">{HERO.figures_note}</p>
+          <p className="mb-7 text-xs text-muted-foreground">{HERO.figures_note}</p>
 
           <button
             onClick={openModal}

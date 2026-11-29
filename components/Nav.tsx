@@ -19,7 +19,7 @@ export function Nav() {
             alt="Viloris"
             width={827}
             height={117}
-            className="h-8 w-auto"
+            className="h-6 w-auto"
             priority
           />
         </a>

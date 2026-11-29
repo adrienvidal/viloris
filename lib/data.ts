@@ -216,7 +216,6 @@ export const PROCESS_SECTION = {
   beyond_title: "Et après la livraison ?",
   beyond_description:
     "Nous ne disparaissons pas une fois le projet terminé. Si vous voulez continuer à optimiser, ajouter des automatisations ou scaler sans recruter, un accompagnement mensuel est possible.",
-  cta: "Discuter de mon projet",
 };
 
 export const PROCESS_STEPS = [
@@ -267,8 +266,6 @@ export const FOUNDER_SECTION = {
     author: "Marine Delbeck",
     role: "Lead développeur front-end — Chanel",
   },
-  clients_tagline:
-    "12 ans à construire des interfaces exigeantes pour des grandes marques. Cette rigueur, je l'applique aujourd'hui aux PME qui veulent le même niveau d'exécution, sans les délais d'une agence.",
   clients: [
     { name: "Chanel", logo: "/clients/chanel.webp" },
     { name: "Fnac-Darty", logo: "/clients/fnacdarty.webp" },
