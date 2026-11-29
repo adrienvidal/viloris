@@ -49,10 +49,11 @@ export function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_65%_at_78%_35%,rgba(96,167,214,.10),transparent_70%)] [mask-image:linear-gradient(to_bottom,black_70%,transparent)]"
       />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 md:px-8 lg:grid-cols-2 lg:gap-14">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 md:px-8 lg:grid-cols-2 lg:gap-20">
         <div>
-          <h1 className="mb-6 min-h-[3.1em] font-display text-[clamp(2.5rem,4.6vw,4rem)] font-medium leading-[1.02] tracking-[-0.03em]">
-            {HERO.headline} <RotatingEnd />
+          <h1 className="mb-6 min-h-[2.1em] font-display text-[min(7.6vw,2.25rem)] sm:text-[clamp(2.25rem,3.6vw,3.2rem)] font-medium leading-[1.04] tracking-[-0.03em]">
+            <span className="block">{HERO.headline}</span>
+            <RotatingEnd />
           </h1>
           <p className="mb-8 max-w-[54ch] text-lg text-muted-foreground">{HERO.description}</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
