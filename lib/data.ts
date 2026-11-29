@@ -1,346 +1,647 @@
 export const SITE_URL = "https://www.viloris.io";
 
-export const SHOW_REALISATIONS = true;
-export const SHOW_UPCOMING_PROJECT = false;
 export const CALENDLY_URL = "https://calendly.com/contact-viloris/30min";
 export const CONTACT_EMAIL = "contact@viloris.io";
 
 export const META = {
-  title: "viloris.io — Automatisation IA & Agents sur-mesure",
+  title: "Viloris · Des outils sur-mesure pour les PME",
   description:
-    "Développeur senior (Chanel, Darty, Fnac) spécialisé en automatisation IA et agents sur-mesure pour les PME qui veulent scaler sans recruter. Diagnostic gratuit 30 min.",
+    "Des outils sur-mesure qui relancent vos clients, suivent vos échéances et rangent vos mails, branchés sur vos logiciels. Audit gratuit de 30 minutes.",
   og: {
-    title: "viloris.io — Automatisation IA & Agents sur-mesure",
-    description: "Automatisation IA et agents sur-mesure pour PME. Diagnostic gratuit 30 min.",
+    title: "Viloris · Des outils sur-mesure pour les PME",
+    description: "Des outils sur-mesure, branchés sur vos logiciels. Audit gratuit de 30 minutes.",
   },
 };
 
 export const NAV = {
-  cta: "Réserver mon audit gratuit",
+  cta: "Audit gratuit",
 };
 
 export const NAV_LINKS = [
-  { label: "Réalisations", href: "#realisations" },
-  { label: "Services", href: "#services" },
-  { label: "L'atelier", href: "#atelier" },
-  { label: "FAQ", href: "#faq" },
+  { label: "L'outil", href: "#outil" },
+  { label: "Comment ça marche", href: "#methode" },
+  { label: "Réalisations", href: "#realisation" },
+  { label: "Tarifs", href: "#tarifs" },
+  { label: "Sécurité", href: "#securite" },
+  { label: "Questions", href: "#questions" },
 ];
 
+export const CTA_LABEL = "Réserver mon audit gratuit · 30 min";
+
+// Contenu validé sur la maquette Claude Design du 29/11/2026 (modèle vtensor.ai)
 export const HERO = {
-  badge: "Automatisations & Agents IA",
-  headline: "Travaillez moins.",
-  headline_accent: "Produisez plus.",
-  description:
-    "Nous aidons les entreprises à scaler sans recruter : en construisant l'infrastructure IA et web qui travaille à leur place.",
-  cta_primary: "Réserver mon audit gratuit",
-  gdpr: "RGPD · données hébergées en Europe",
-  // Chiffres d'illustration en attendant les chiffres réels d'Adrien
-  figures: [
-    { value: "3 h", label: "gagnées par jour en moyenne" },
-    { value: "2 sem.", label: "pour une première automatisation" },
+  headline: "Un outil sur-mesure qui",
+  rotating: [
+    "relance vos clients.",
+    "suit vos échéances.",
+    "range vos mails.",
+    "prépare vos devis.",
   ],
-  figures_note: "Chiffres d'illustration, en attente des chiffres réels.",
-  before_after: {
-    label: "Avant, après : le désordre devient un outil",
-    sheet: "Devis_v3_FINAL(2).xlsx",
-    mails: [
-      { subject: "Re: Re: TR: relance devis", body: "Vous avez bien reçu mon mail de mardi ?" },
-      { subject: "Facture en attente (3)", body: "À ressaisir dans le CRM" },
-    ],
-    postit: "À relancer ??",
-    tool: {
-      title: "Suivi des devis",
-      live: "● automatique",
-      rows: [
-        { name: "Devis Martin SARL", detail: "relancé auto.", status: "Envoyé", done: false },
-        { name: "Devis Atelier Roux", detail: "signé", status: "Gagné", done: true },
-        { name: "Facture n° 214", detail: "saisie CRM", status: "À jour", done: true },
-      ],
-      footer: "Exemple fictif",
-      result: "0 ressaisie",
+  description:
+    "Pendant que vous êtes en rendez-vous, sur un dossier ou au téléphone. Chaque outil est construit pour votre entreprise, se branche sur vos logiciels et vous montre ce qui attend votre décision.",
+  secondary: { label: "Voir une journée type ↓", href: "#journee" },
+  reassure: [
+    { label: "Évolutions en 2 à 3 jours", href: "#methode" },
+    { label: "Dès 3 500 € HT, voir les tarifs", href: "#tarifs" },
+    { label: "Vos logiciels restent en place" },
+  ],
+  photo_placeholder: "Photo à venir",
+};
+
+export type HeroCard = { title: string; meta: string; body: string; strong: string };
+export type Metier = {
+  label: string;
+  photo: string;
+  card: HeroCard;
+  bundle: { title: string; items: string[]; price: string };
+};
+
+export const METIERS: Metier[] = [
+  {
+    label: "Cabinet comptable",
+    photo: "Une collaboratrice de cabinet à son bureau",
+    card: {
+      title: "Relance des pièces",
+      meta: "08 h 50",
+      body: "Relevés d'octobre demandés à 6 clients, avec un lien de dépôt.",
+      strong: "4 déposés avant midi.",
     },
-    avatar_alt: "L'avatar d'Adrien qui salue",
+    bundle: {
+      title: "Cabinet comptable",
+      items: ["Suivi des dossiers", "Échéances TVA", "Relances"],
+      price: "3 500 € HT",
+    },
   },
-};
-
-export const PAIN_SECTION = {
-  label: "Diagnostic",
-  title: "Votre business tourne.",
-  title_accent: "Vos systèmes, non.",
-  subtitle: "Vous avancez, mais vous portez tout à bout de bras.",
-  cta: "Construire mon infrastructure digitale",
-};
-
-// Lignes qui s'allument une à une au défilement ; la dernière clôt le constat
-export const PAIN_LINES = [
-  "Relances manuelles, devis à recopier, suivis qui tombent à l'eau.",
-  "CRM, agenda, formulaires, Google Sheets : chaque brique est isolée.",
-  "Vous saisissez deux fois les mêmes infos et vous pilotez à l'instinct.",
-  "Votre visibilité repose sur le réseau et le hasard.",
-  "Sans vous, rien ne tourne.",
+  {
+    label: "Organisme de formation",
+    photo: "Une responsable pédagogique avec un stagiaire",
+    card: {
+      title: "Inscriptions",
+      meta: "10 h 05",
+      body: "Nouvelle demande pour la session de janvier :",
+      strong: "convention envoyée, dossier créé.",
+    },
+    bundle: {
+      title: "Organisme de formation",
+      items: ["Suivi des stagiaires", "Conventions", "Relances de paiement"],
+      price: "3 500 € HT",
+    },
+  },
+  {
+    label: "Artisan / BTP",
+    photo: "Un artisan sur un chantier, téléphone en main",
+    card: {
+      title: "Devis",
+      meta: "18 h 40",
+      body: "Les devis sans réponse depuis 7 jours sont relancés.",
+      strong: "2 signés dans la soirée.",
+    },
+    bundle: {
+      title: "Artisan / BTP",
+      items: ["Devis et relances", "Planning des chantiers", "Factures"],
+      price: "3 500 € HT",
+    },
+  },
+  {
+    label: "Commerce",
+    photo: "Une commerçante derrière son comptoir",
+    card: {
+      title: "Stock",
+      meta: "11 h 20",
+      body: "Stock bas sur 3 références :",
+      strong: "commande fournisseur préparée, à valider.",
+    },
+    bundle: {
+      title: "Commerce",
+      items: ["Commandes", "Stocks", "Fichier clients"],
+      price: "3 500 € HT",
+    },
+  },
 ];
 
-export const SERVICES_SECTION = {
-  label: "Services",
-  title: "Ce que je fais",
-  title_accent: "pour vous",
+export type Chip = "neutral" | "info" | "ok" | "alert";
+export type UiRow = { label: string; detail?: string; chip?: { label: string; tone: Chip } };
+
+export type JourneeMoment = {
+  time: string;
+  quote: string;
+  what: string;
+  card: { title: string; meta: string };
+  mail?: { to: string; subject: string; body: string };
+  rows?: UiRow[];
+  checks?: { label: string; done: boolean }[];
+  foot?: { left: string; right?: string; ok?: boolean };
+};
+
+export const JOURNEE: {
+  title: string;
+  title_accent: string;
+  intro: string;
+  moments: JourneeMoment[];
+  evening: { time: string; text: string; counts: { n: string; label: string }[] };
+} = {
+  title: "Une journée avec",
+  title_accent: "votre outil.",
   intro:
-    "Je conçois des systèmes digitaux complets : site haute performance, agents IA et automatisations, pour que votre business attire, qualifie et convertit en automatique.",
-};
-
-export const SERVICES = [
-  {
-    badge: "Par où commencer",
-    icon: "Bot",
-    name: "Agents IA & Automatisations",
-    description:
-      "Vos leads qualifiés, vos emails traités, vos outils synchronisés. Sans que vous leviez le petit doigt.",
-    items: [
-      "Agent IA de qualification de leads",
-      "Agent IA support client / FAQ",
-      "Automatisations métier sur-mesure (N8n)",
-      "Audit & cartographie de vos flux automatisables",
+    "Cinq moments que vous reconnaissez, et ce que votre outil en fait pendant que vous travaillez. Exemple : un cabinet d'expertise comptable de six collaborateurs.",
+  moments: [
+    {
+      time: "08 h 50",
+      quote: "Il manque encore les relevés de la pharmacie.",
+      what: "La relance est partie à 7 h, avec un lien pour déposer les pièces.",
+      card: { title: "Relance des pièces", meta: "automatique · 07 h 00" },
+      mail: {
+        to: "Pharmacie de la Vallée",
+        subject: "Vos relevés d'octobre",
+        body: "Bonjour, il nous manque vos relevés bancaires d'octobre pour préparer votre TVA. Vous pouvez les déposer directement ici, en deux clics.",
+      },
+      foot: { left: "Envoyée · 2e relance prévue jeudi", right: "Vu par le client", ok: true },
+    },
+    {
+      time: "10 h 30",
+      quote: "La TVA de qui, ce mois-ci ?",
+      what: "Le calendrier se remplit tout seul, dossier par dossier.",
+      card: { title: "Échéances · TVA", meta: "avant le 24/11" },
+      rows: [
+        {
+          label: "Électricité du Centre",
+          detail: "mensuelle",
+          chip: { label: "À traiter", tone: "neutral" },
+        },
+        {
+          label: "Immobilier Atlantique",
+          detail: "trimestrielle",
+          chip: { label: "Préparée", tone: "info" },
+        },
+        {
+          label: "Fleuriste des Alpes",
+          detail: "mensuelle",
+          chip: { label: "Télédéclarée", tone: "ok" },
+        },
+      ],
+    },
+    {
+      time: "13 h 15",
+      quote: "Trois mails du même client. Lequel est urgent ?",
+      what: "Chaque mail est classé dans le bon dossier, l'urgent remonte en tête.",
+      card: { title: "Boîte du cabinet · tri", meta: "IA" },
+      rows: [
+        {
+          label: "Contrôle URSSAF reçu",
+          detail: "Traiteur Atlantique",
+          chip: { label: "Urgent", tone: "alert" },
+        },
+        {
+          label: "Facture fournisseur",
+          detail: "Fleuriste des Alpes",
+          chip: { label: "Classé", tone: "neutral" },
+        },
+        {
+          label: "Changement d'adresse",
+          detail: "Coiffure Rhône",
+          chip: { label: "Classé", tone: "neutral" },
+        },
+      ],
+    },
+    {
+      time: "16 h 00",
+      quote: "Un client appelle : où en est mon bilan ?",
+      what: "La réponse est sur sa fiche, en dix secondes.",
+      card: { title: "Carrosserie Martineau · Bilan 2025", meta: "fiche dossier" },
+      checks: [
+        { label: "Pièces reçues · 14/10", done: true },
+        { label: "Saisie terminée · 05/11", done: true },
+        { label: "Révision en cours, par Julie", done: false },
+        { label: "Rendez-vous de bilan · 12/12", done: false },
+      ],
+    },
+    {
+      time: "17 h 40",
+      quote: "Un nouveau client, et toute la paperasse qui va avec.",
+      what: "Le dossier se crée, la lettre de mission part en signature.",
+      card: { title: "Nouveau client · Immobilier Bois & Co", meta: "à valider" },
+      checks: [
+        { label: "Dossier créé depuis le SIREN", done: true },
+        { label: "Lettre de mission prête", done: true },
+        { label: "Liste des pièces demandée", done: true },
+      ],
+      foot: { left: "Préparé en 1 minute" },
+    },
+  ],
+  evening: {
+    time: "19 h 00",
+    text: "Vous fermez l'ordinateur. Rien n'est tombé dans l'oubli.",
+    counts: [
+      { n: "14", label: "relances envoyées" },
+      { n: "4", label: "échéances préparées" },
+      { n: "9", label: "mails rangés" },
+      { n: "1", label: "nouveau dossier" },
     ],
   },
-  {
-    badge: "L'étape suivante",
-    icon: "Globe",
-    name: "Site Web Haute Performance",
-    description:
-      "Un site qui travaille pour vous 24h/24. Chaque page est conçue pour transformer un visiteur en prospect qualifié.",
-    items: [
-      "Site vitrine premium orienté conversion",
-      "Landing page campagne",
-      "Refonte de site existant",
-      "Intégration d'un agent IA directement dans votre site",
-    ],
-  },
-  {
-    badge: "Pour durer et scaler",
-    icon: "Wrench",
-    name: "Maintenance & Évolution Continue",
-    description:
-      "Votre système évolue avec vous chaque mois. Zéro bug non traité, zéro automatisation qui décroche.",
-    items: [
-      "Maintenance site (sécurité, performances, mises à jour)",
-      "Suivi & évolution de vos agents IA",
-      "Gestion continue de vos automatisations N8n",
-      "Accompagnement stratégique mensuel",
-    ],
-  },
-];
-
-export const SERVICES_LIAISON =
-  "La plupart des clients commencent par un agent IA. Le reste suit naturellement.";
-
-export const REALISATIONS_SECTION = {
-  label: "Systèmes types",
-  title: "Ce que nous pouvons construire",
-  title_accent: "pour vous",
-  subtitle:
-    "Des exemples de ce que nous construisons. Chaque mission part de votre réalité, pas d'un catalogue.",
-  note: "Votre situation ne ressemble à aucun de ces cas ? C'est souvent le signe qu'elle mérite une solution sur-mesure.",
-  demo_badge: "Cas d'usage",
-  cta: "Réserver mon audit gratuit",
-  problem_label: "Problème",
-  solution_label: "Solution",
 };
 
-export const PROJECTS = [
-  {
-    name: "Qualification de leads IA",
-    tags: ["Agent IA sur-mesure", "N8n", "RAG"],
-    subtitle: "Qualification de leads automatique",
-    description:
-      "Un agent IA qui qualifie les leads entrants 24h/24, répond aux questions fréquentes et prend les rendez-vous sans intervention humaine.",
-    problem:
-      "Vous triez vos leads manuellement, répondez aux mêmes questions, gérez les rendez-vous à la main. Des heures perdues chaque jour, sans garantie de suivi.",
-    solution:
-      "Un workflow N8n couplé à un agent RAG qui analyse, qualifie et route chaque lead vers le bon interlocuteur.",
-    metric: { value: "3h", label: "Gain de temps par jour" },
-  },
-  {
-    name: "Synchronisation CRM automatisée",
-    tags: ["Automatisation", "CRM", "Reporting"],
-    subtitle: "Synchronisation CRM × Notion × Email",
-    description:
-      "Toutes les données client centralisées et synchronisées en temps réel. Reporting automatique chaque lundi matin.",
-    problem:
-      "Vos outils ne communiquent pas entre eux. Chaque donnée est saisie deux fois, les rapports n'existent pas, les décisions se prennent à l'instinct.",
-    solution:
-      "Un pipeline N8n bidirectionnel qui synchronise tout automatiquement et génère des rapports via IA.",
-    metric: { value: "100%", label: "Données fiables, zéro saisie manuelle" },
-  },
-  {
-    name: "Relances commerciales automatiques",
-    tags: ["Automatisation", "N8n", "Email"],
-    subtitle: "Séquence de suivi post-devis automatisée",
-    description:
-      "Un système qui détecte les devis sans réponse et déclenche une séquence de relance personnalisée au bon moment — sans aucune intervention manuelle.",
-    problem:
-      "Vous envoyez un devis et vous attendez. Les relances manuelles tombent dans l'oubli. Des prospects chauds refroidissent faute d'un simple suivi.",
-    solution:
-      "Un workflow N8n qui surveille vos devis ouverts et envoie des relances ciblées selon l'inaction du prospect, jusqu'à la décision.",
-    metric: { value: "0", label: "prospect oublié après un devis envoyé" },
-  },
-];
-
-export const UPCOMING_PROJECT = {
-  title: "Réceptionniste Vocal IA",
-  status: "En développement",
-  description: "Agent téléphonique 24/7 · en cours de build",
+export const BRIQUES_SECTION = {
+  title: "Sept briques pour commencer.",
+  title_accent: "La vôtre, sur mesure.",
+  intro:
+    "Des exemples pour vous donner des idées : vous gardez ce qui vous sert, nous construisons ce qui vous manque. Toutes se branchent sur vos logiciels.",
 };
 
-export const ATELIER_SECTION = {
-  label: "L'atelier",
-  title: "L'",
-  title_accent: "atelier",
-  subtitle: "Les outils qu'Adrien a construits pour lui et ses proches.",
-};
-
-export const ATELIER_TOOLS: {
+export const BRIQUES: {
   name: string;
-  caption: string;
-  layout: "cockpit" | "studio" | "jobs" | "book";
+  short: string;
+  description: string;
+  card: { title: string; meta: string; rows: UiRow[] };
+  own?: boolean;
 }[] = [
-  { name: "Cockpit", caption: "pilotage, argent et clients", layout: "cockpit" },
-  { name: "Viloris Studio", caption: "création de contenus", layout: "studio" },
-  { name: "Job Finder", caption: "recherche d'emploi", layout: "jobs" },
-  { name: "Bookvox", caption: "publication d'un écrivain", layout: "book" },
+  {
+    name: "Suivi des dossiers",
+    short: "chaque client sur une fiche",
+    description:
+      "Chaque client, ses pièces, ses missions et son historique sur une seule fiche. Toute l'équipe voit la même chose.",
+    card: {
+      title: "Dossiers · 42 clients",
+      meta: "filtre : mes dossiers",
+      rows: [
+        {
+          label: "Carrosserie Martineau",
+          detail: "Julie",
+          chip: { label: "Bilan en cours", tone: "info" },
+        },
+        { label: "Pharmacie de la Vallée", detail: "Marc", chip: { label: "À jour", tone: "ok" } },
+        {
+          label: "Traiteur Atlantique",
+          detail: "Julie",
+          chip: { label: "Pièce manquante", tone: "alert" },
+        },
+      ],
+    },
+  },
+  {
+    name: "Échéances",
+    short: "TVA, IS, CFE, bilans",
+    description:
+      "Le calendrier fiscal de chaque dossier se remplit tout seul. Vous voyez d'un coup d'œil ce qui tombe cette semaine.",
+    card: {
+      title: "Cette semaine",
+      meta: "3 échéances",
+      rows: [
+        {
+          label: "TVA · Électricité du Centre",
+          detail: "mardi",
+          chip: { label: "À traiter", tone: "neutral" },
+        },
+        {
+          label: "Acompte IS · Optique Bois",
+          detail: "jeudi",
+          chip: { label: "Préparé", tone: "info" },
+        },
+        {
+          label: "CFE · Fleuriste des Alpes",
+          detail: "vendredi",
+          chip: { label: "Payée", tone: "ok" },
+        },
+      ],
+    },
+  },
+  {
+    name: "Relances",
+    short: "pièces, signatures, impayés",
+    description:
+      "Pièces manquantes, lettres non signées, honoraires impayés : relancés au bon moment, avec vos mots, et arrêtés dès que le client répond.",
+    card: {
+      title: "Relances en cours",
+      meta: "automatique",
+      rows: [
+        {
+          label: "Relevés d'octobre",
+          detail: "Pharmacie",
+          chip: { label: "2e relance jeudi", tone: "info" },
+        },
+        {
+          label: "Lettre de mission",
+          detail: "Optique Bois",
+          chip: { label: "Signée hier", tone: "ok" },
+        },
+        {
+          label: "Honoraires T3",
+          detail: "Coiffure Rhône",
+          chip: { label: "Impayé 22 j", tone: "alert" },
+        },
+      ],
+    },
+  },
+  {
+    name: "Tri des mails par l'IA",
+    short: "l'urgent en tête",
+    description:
+      "Chaque mail entrant est lu, rattaché au bon dossier, et ce qui est urgent remonte en tête. Les pièces jointes sont rangées au passage.",
+    card: {
+      title: "Boîte du cabinet",
+      meta: "9 rangés ce matin",
+      rows: [
+        {
+          label: "Contrôle URSSAF reçu",
+          detail: "Traiteur Atlantique",
+          chip: { label: "Urgent", tone: "alert" },
+        },
+        {
+          label: "Relevés bancaires (PDF)",
+          detail: "Pharmacie",
+          chip: { label: "Rangé", tone: "ok" },
+        },
+      ],
+    },
+  },
+  {
+    name: "Nouveaux clients",
+    short: "de la lettre au dossier",
+    description:
+      "Un nouveau client entre : le dossier se crée depuis son SIREN, la lettre de mission et la liste des pièces partent, vous validez d'un clic.",
+    card: {
+      title: "Nouveau client",
+      meta: "à valider",
+      rows: [
+        { label: "Dossier créé · Immobilier Bois & Co", chip: { label: "Fait", tone: "ok" } },
+        { label: "Lettre de mission", chip: { label: "Prête", tone: "info" } },
+      ],
+    },
+  },
+  {
+    name: "Connexions",
+    short: "vos logiciels branchés",
+    description:
+      "L'outil se branche sur ce que vous utilisez déjà : logiciel comptable, messagerie, agenda, signature électronique. Rien à ressaisir.",
+    card: {
+      title: "Connexions",
+      meta: "4 actives",
+      rows: [
+        {
+          label: "Logiciel comptable",
+          detail: "synchro 06 h",
+          chip: { label: "Actif", tone: "ok" },
+        },
+        {
+          label: "Messagerie du cabinet",
+          detail: "en continu",
+          chip: { label: "Actif", tone: "ok" },
+        },
+        {
+          label: "Signature électronique",
+          detail: "à la demande",
+          chip: { label: "Actif", tone: "ok" },
+        },
+      ],
+    },
+  },
+  {
+    name: "Assistant IA pour vos clients",
+    short: "essayez-le, en bas à droite",
+    description:
+      "Il répond aux questions courantes de vos clients, qualifie les demandes et prend les rendez-vous, avec vos mots. Celui qui vous répond en bas à droite est construit comme ça.",
+    card: {
+      title: "Assistant · cette semaine",
+      meta: "IA",
+      rows: [
+        { label: "Questions traitées", detail: "38", chip: { label: "Sans vous", tone: "ok" } },
+        { label: "Rendez-vous pris", detail: "6", chip: { label: "Agenda", tone: "info" } },
+        { label: "Transmis à l'équipe", detail: "3", chip: { label: "À lire", tone: "neutral" } },
+      ],
+    },
+  },
+  {
+    name: "Votre besoin",
+    short: "on le construit",
+    own: true,
+    description:
+      "Il n'est pas dans la liste ? C'est souvent par là qu'on commence. Racontez-nous votre journée, nous construisons ce qui vous manque.",
+    card: {
+      title: "Votre outil",
+      meta: "sur-mesure",
+      rows: [{ label: "Décrit pendant l'audit, construit par étapes" }],
+    },
+  },
 ];
+
+export const REALISATION = {
+  title: "Notre réalisation la plus aboutie :",
+  title_accent: "le CRM du Cabinet Serre.",
+  intro:
+    "Un cabinet d'expertise comptable travaille chaque jour avec son outil. Nous construisons le même niveau de détail pour votre métier.",
+  person: "Clément Serre",
+  role: "Expert-comptable, Cabinet Serre",
+  tool: "Son outil : dossiers, échéances TVA, lettres de mission, historique",
+  // Citation à recueillir auprès de Clément Serre : la section l'affiche quand elle est renseignée
+  quote: "",
+  link: { label: "Voir le CRM pour cabinets comptables →", href: "/cabinets-comptables" },
+  images: [
+    {
+      src: "/realisations/serre-dossiers.png",
+      alt: "Liste des dossiers clients du cabinet (données fictives)",
+    },
+    {
+      src: "/realisations/serre-matrice-tva.png",
+      alt: "Matrice des déclarations de TVA de l'année (données fictives)",
+    },
+    {
+      src: "/realisations/serre-fiche-dossier.png",
+      alt: "Fiche d'un dossier client avec ses échéances (données fictives)",
+    },
+  ],
+  caption: "Captures réelles, données fictives",
+};
+
+export const PARTOUT = {
+  title: "Vous gardez la main,",
+  title_accent: "où que vous soyez.",
+  intro:
+    "Votre outil vous rend compte au même endroit, sur votre ordinateur comme sur votre téléphone.",
+  points: [
+    {
+      title: "Validez d'un geste",
+      text: "Rien ne part en votre nom sans votre accord, si vous le souhaitez.",
+    },
+    { title: "Retrouvez tout", text: "Chaque client, ses pièces, ses échanges et son historique." },
+    {
+      title: "Toute l'équipe sur la même page",
+      text: "Chacun voit ses dossiers et ce qui l'attend aujourd'hui.",
+    },
+  ],
+  phone: {
+    hello: "Bonjour Julie",
+    pending: [
+      { title: "Relance honoraires", text: "Coiffure Rhône, impayé depuis 22 jours" },
+      { title: "Nouveau client", text: "Immobilier Bois & Co, lettre prête" },
+    ],
+    today: [
+      { label: "Échéances TVA", n: "3" },
+      { label: "Mails rangés", n: "9" },
+      { label: "Relances envoyées", n: "14" },
+    ],
+  },
+};
 
 export const PROCESS_SECTION = {
-  label: "Processus",
-  title: "6 étapes.",
-  title_accent: "Zéro mauvaise surprise.",
-  beyond_title: "Et après la livraison ?",
-  beyond_description:
-    "Nous ne disparaissons pas une fois le projet terminé. Si vous voulez continuer à optimiser, ajouter des automatisations ou scaler sans recruter, un accompagnement mensuel est possible.",
+  title: "Du premier appel",
+  title_accent: "à l'outil au travail.",
+  intro:
+    "Rien à installer de votre côté, et vous gardez vos logiciels : l'outil se branche dessus.",
 };
 
 export const PROCESS_STEPS = [
   {
-    n: "01",
-    title: "Appel découverte — gratuit",
-    body: "30 minutes pour identifier ce qui freine vraiment votre croissance. Nous posons des questions. Pas de pitch. Pas d'engagement.",
+    when: "30 min, en visio",
+    title: "Audit gratuit",
+    body: "Nous repérons avec vous ce qui vous fait perdre le plus de temps.",
   },
   {
-    n: "02",
-    title: "Diagnostic & proposition",
-    body: "Si votre situation correspond, vous recevez une proposition sous 48h. Prix fixe, périmètre clair, zéro zone grise.",
+    when: "sous 48 h",
+    title: "Proposition",
+    body: "Ce que nous construisons, dans quel ordre, à quel prix. Par écrit.",
   },
   {
-    n: "03",
-    title: "Signature & démarrage",
-    body: "Vous signez le devis et réglez 50 % à la commande. On démarre dans les 48h.",
+    when: "par étapes",
+    title: "Réalisation",
+    body: "Une démonstration à chaque étape. Vous testez avec vos vrais dossiers.",
   },
   {
-    n: "04",
-    title: "Construction du système",
-    body: "Nous construisons chaque automatisation de zéro, documentée avant d'être développée. Vous voyez ce qui se construit, étape par étape.",
-  },
-  {
-    n: "05",
-    title: "Suivi transparent",
-    body: "Un espace Notion dédié, mis à jour en continu. Un point écrit chaque fin de semaine — vous savez toujours où on en est.",
-  },
-  {
-    n: "06",
-    title: "Livraison garantie",
-    body: "Nous livrons, vous testez. Les 50 % restants sont réglés uniquement quand vous êtes 100 % satisfait.",
+    when: "dans la durée",
+    title: "Suivi",
+    body: "Vous demandez un changement, il est en ligne en 2 à 3 jours.",
   },
 ];
 
-export const FOUNDER_SECTION = {
-  label: "Le mot du fondateur",
-  name: "Adrien Vidal",
-  company: "Fondateur · VILORIS.IO",
-  role: "Développeur IA & Automatisation",
-  bio: [
-    "J'ai passé 12 ans à construire des interfaces exigeantes pour Chanel, Darty, Fnac. Cette rigueur technique, je l'applique à l'automatisation IA pour les PME qui veulent scaler sans recruter.",
-    "L'objectif à chaque mission : comprendre ce qui freine vraiment votre croissance et construire des systèmes sur-mesure qui vous redonnent du temps.",
+// Prix d'octobre 2026, règle d'estimation proposée le 29/11 : à confirmer avec Adrien avant la prod
+export const TARIFS = {
+  title: "Un prix clair,",
+  title_accent: "avant même l'audit.",
+  intro: "Le prix définitif est fixé dans la proposition, puis il ne bouge plus.",
+  options: [
+    {
+      id: "dossiers",
+      label: "Suivi des dossiers",
+      hint: "chaque client sur une fiche",
+      checked: true,
+    },
+    { id: "echeances", label: "Échéances", hint: "le calendrier se remplit seul", checked: true },
+    { id: "relances", label: "Relances", hint: "pièces, signatures, impayés", checked: true },
+    { id: "mails", label: "Tri des mails par l'IA", hint: "l'urgent en tête", checked: false },
+    { id: "nouveaux", label: "Nouveaux clients", hint: "de la lettre au dossier", checked: false },
+    { id: "connexions", label: "Connexions", hint: "vos logiciels branchés", checked: false },
   ],
-  testimonial: {
-    quote:
-      "Il est intervenu sur des projets de A à Z, dans un contexte exigeant, avec des contraintes fortes de performance.",
-    author: "Marine Delbeck",
-    role: "Lead développeur front-end — Chanel",
+  assistant: {
+    label: "Assistant IA pour vos clients",
+    hint: "répond, qualifie, prend les rendez-vous",
+    price: "dès 1 500 € HT + 90 € HT / mois",
   },
-  clients: [
-    { name: "Chanel", logo: "/clients/chanel.webp" },
-    { name: "Fnac-Darty", logo: "/clients/fnacdarty.webp" },
-    { name: "Prisma Media", logo: "/clients/prismamedia.webp" },
-    { name: "Yves Rocher", logo: "/clients/yvesrocher.webp" },
+  tiers: [
+    { max: 1, kind: "Automatisation seule", price: "800 €" },
+    { max: 4, kind: "Outil prêt à l'emploi", price: "3 500 €" },
+    { max: 99, kind: "Application dédiée", price: "6 000 €" },
+  ],
+  suivi: "dès 140 € HT / mois",
+  fine: "Une estimation, pas un devis : le prix ferme arrive sous 48 h après l'audit.",
+  band: {
+    kicker: "sur-mesure · sur devis",
+    title: "Pour les entreprises qui veulent une application à elles.",
+    cta: "Demander un devis",
+  },
+};
+
+// Faits de sécurité à confirmer avec Adrien avant la prod
+export const SECURITE = {
+  title: "Vos données",
+  title_accent: "restent les vôtres.",
+  intro: "Voici ce qui les protège.",
+  items: [
+    {
+      title: "Hébergées en Europe",
+      text: "Chez un hébergeur conforme au RGPD. Elles ne servent jamais à entraîner une IA.",
+    },
+    {
+      title: "Chacun voit son périmètre",
+      text: "Chaque collaborateur accède aux dossiers qui le concernent.",
+    },
+    {
+      title: "Sauvegardées chaque jour",
+      text: "Une erreur, une suppression : on revient en arrière.",
+    },
+    {
+      title: "À vous, pour de bon",
+      text: "Export complet à tout moment. L'outil et ses données vous appartiennent.",
+    },
   ],
 };
 
-export const CLIENTS = ["Chanel", "Fnac", "Darty", "Prisma Media", "Yves Rocher"];
-
 export const FAQ_SECTION = {
-  label: "FAQ",
   title: "Vos questions,",
-  title_accent: "nos réponses",
+  title_accent: "nos réponses.",
+  intro: "Il en manque une ? Écrivez à contact@viloris.io, réponse sous 24 h.",
 };
 
 export const FAQ = [
   {
-    q: "Comment se passe une mission concrètement ?",
-    a: `Tout commence par un appel de 30 minutes, gratuit et sans engagement.
-L'objectif : comprendre ce qui freine votre croissance et voir si nous pouvons y remédier ensemble. Aucun pitch, aucune pression.
-
-Si votre situation correspond à ce que nous faisons, vous recevez un devis sur-mesure. Une fois validé, nous démarrons dans les 48h.
-
-Chaque mission inclut une phase de diagnostic approfondi. Nous cartographions vos processus, nous identifions les points de friction et nous construisons la solution adaptée à votre réalité. Jamais un template.`,
+    q: "Pourquoi pas un logiciel du marché ?",
+    a: "Un logiciel du marché vous fait travailler comme lui. Le vôtre suit votre façon de faire, et change quand elle change.",
   },
   {
-    q: "Quels outils utilisez-vous ?",
-    a: `Nous nous adaptons à votre environnement existant. Aucune raison de tout reconstruire ou de vous imposer des outils que vous ne maîtrisez pas.
-
-Notre stack principal tourne autour de N8N pour l'automatisation, orchestré avec vos outils du quotidien : Notion, Google Workspace, votre CRM. Pour les agents IA, nous utilisons des modèles hébergés en Europe, conformes RGPD.
-
-Le choix final dépend toujours de votre projet et de vos contraintes. Nous prenons ce qui est juste pour vous, pas ce qui est tendance.`,
+    q: "Comment se passe l'intégration avec nos logiciels ?",
+    a: "L'outil se branche sur ce que vous utilisez déjà : logiciel comptable, messagerie, agenda, signature électronique. Rien à réinstaller, rien à ressaisir.",
   },
   {
-    q: "Combien de temps prend la livraison ?",
-    a: `Une automatisation ciblée peut être opérationnelle en quelques jours.
-Un système complet (agent IA, intégrations, site) demande généralement 2 à 4 semaines.
-
-Les délais sont définis ensemble lors de l'onboarding, une fois que nous avons une vision claire du périmètre. Aucun chiffre annoncé au hasard.
-
-Si un imprévu technique survient, vous êtes informé immédiatement. La transparence fait partie du contrat.`,
+    q: "Combien de temps avant un premier outil ?",
+    a: "Une première version utilisable arrive vite, puis nous l'ajustons avec vous, étape par étape. Le calendrier est écrit dans la proposition.",
   },
   {
-    q: "Ai-je besoin de compétences techniques ?",
-    a: `Aucune. Tout ce que nous livrons est documenté et pris en main avec vous.
-
-L'objectif : que vous soyez autonome dès la livraison, sans dépendre de nous pour les opérations du quotidien.
-
-Pour les évolutions et la maintenance, c'est une autre histoire. C'est là qu'une relation long terme prend tout son sens.`,
+    q: "Peut-on faire des modifications ensuite ?",
+    a: "Oui. Avec le suivi mensuel, dès 140 € HT par mois, une évolution demandée est en ligne en 2 à 3 jours. Sans suivi, chaque évolution fait l'objet d'un devis.",
   },
   {
-    q: "Que se passe-t-il après la livraison ?",
-    a: `La livraison est un point de départ. Un système digital qui reste figé le jour de sa mise en ligne perd de sa valeur en quelques mois.
-
-Nous proposons un accompagnement mensuel pour monitorer vos automatisations, les faire évoluer et en ajouter de nouvelles au fil de votre croissance.
-
-L'objectif à terme : scaler sans jamais être ralenti par l'opérationnel.`,
+    q: "L'outil s'améliore-t-il avec le temps ?",
+    a: "Il évolue avec votre activité : nouvelles briques, nouveaux réglages, nouvelles connexions, au rythme de vos demandes.",
   },
   {
-    q: "Mes données sont-elles en sécurité ?",
-    a: `Vos données restent en Europe, point final.
-
-Nous n'utilisons aucune plateforme américaine pour traiter vos informations. Nos solutions sont hébergées sur des serveurs européens, conformes RGPD, avec des modèles IA dédiés à votre projet, jamais mutualisés.
-
-Performances maximales sans compromis sur la confidentialité. Ce n'est pas une option.`,
+    q: "Suis-je engagé sur une durée ?",
+    a: "L'outil vous appartient une fois livré. Le suivi mensuel est sans engagement.",
+  },
+  {
+    q: "Que se passe-t-il si l'outil fait une erreur ?",
+    a: "Vous validez ce qui part en votre nom si vous le souhaitez, tout est tracé dans l'historique, et nous corrigeons dans le cadre du suivi.",
+  },
+  {
+    q: "Nos données sont-elles vraiment en sécurité ?",
+    a: "Elles sont hébergées en Europe, chaque collaborateur ne voit que son périmètre, et elles ne servent jamais à entraîner une IA.",
+  },
+  {
+    q: "Comment fonctionne la tarification ?",
+    a: "Un prix de construction, payé une fois, à partir de 800 € HT pour une automatisation et 3 500 € HT pour un outil. Puis, si vous le souhaitez, le suivi mensuel.",
+  },
+  {
+    q: "Mon équipe va-t-elle se sentir remplacée ?",
+    a: "Non : l'outil prend les relances, les ressaisies et les recherches. Votre équipe garde le conseil et la relation client, ce qu'elle fait de mieux.",
   },
 ];
 
-export const CTA_FINAL = {
-  headline: "Une tâche vous fait perdre des heures ?",
-  headline_accent: "Discutons-en.",
-  description: "Réservez un audit gratuit. Aucune pression commerciale, uniquement de l'expertise.",
-  cta: "Lancer l'audit gratuit",
-  subtext: "Audit 100% gratuit et sans engagement",
+export const FOUNDER_SECTION = {
+  title: "Qui est",
+  title_accent: "derrière.",
+  quote:
+    "J'ai passé douze ans à construire des interfaces pour Chanel, Fnac Darty ou Prisma Media. Aujourd'hui, mes propres outils, je les construis moi-même. Et c'est moi qui mène chaque audit : vous parlez à celui qui construira le vôtre.",
+  signature: "Adrien Vidal · fondateur de Viloris · contact@viloris.io",
+  tools:
+    "Construit maison et utilisé tous les jours : Cockpit · Viloris Studio · Job Finder · Bookvox",
+};
+
+export const AUDIT = {
+  title: "Parlons de",
+  title_accent: "votre entreprise.",
+  alt: "ou écrivez-nous : contact@viloris.io",
+  takeaways_intro: "Ce que vous emportez de l'audit, même si nous ne travaillons pas ensemble :",
+  takeaways: [
+    "La carte de vos tâches qui se répètent, et le temps qu'elles vous prennent.",
+    "Les deux ou trois automatisations qui vous rendraient le plus de temps.",
+    "Un ordre de prix, par écrit, sans engagement.",
+  ],
 };
 
 export const CONTACT_FORM = {
@@ -396,7 +697,7 @@ export const FOOTER = {
       icon: "email",
     },
   ],
-  ressources: [{ label: "FAQ", href: "#faq" }],
+  ressources: [{ label: "Questions", href: "#questions" }],
   legal: [
     { label: "Mentions légales", href: "/mentions-legales" },
     { label: "Condition générale d'utilisation", href: "/cgu" },

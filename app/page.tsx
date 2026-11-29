@@ -4,33 +4,29 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
-import { META, SHOW_REALISATIONS, SITE_URL } from "@/lib/data";
+import { META, SITE_URL } from "@/lib/data";
 
 // Below-fold sections — lazy-loaded to reduce initial JS bundle
-const PainSection = dynamic(() =>
-  import("@/components/PainSection").then((m) => ({ default: m.PainSection })),
+const Journee = dynamic(() => import("@/components/Journee").then((m) => ({ default: m.Journee })));
+const Briques = dynamic(() => import("@/components/Briques").then((m) => ({ default: m.Briques })));
+const Realisation = dynamic(() =>
+  import("@/components/Realisation").then((m) => ({ default: m.Realisation })),
 );
-const ServicesSection = dynamic(() =>
-  import("@/components/ServicesSection").then((m) => ({ default: m.ServicesSection })),
-);
-const RealisationsSection = dynamic(() =>
-  import("@/components/RealisationsSection").then((m) => ({ default: m.RealisationsSection })),
-);
+const Partout = dynamic(() => import("@/components/Partout").then((m) => ({ default: m.Partout })));
 const ProcessSection = dynamic(() =>
   import("@/components/ProcessSection").then((m) => ({ default: m.ProcessSection })),
 );
-const AtelierSection = dynamic(() =>
-  import("@/components/AtelierSection").then((m) => ({ default: m.AtelierSection })),
-);
-const FounderSection = dynamic(() =>
-  import("@/components/FounderSection").then((m) => ({ default: m.FounderSection })),
+const Tarifs = dynamic(() => import("@/components/Tarifs").then((m) => ({ default: m.Tarifs })));
+const Securite = dynamic(() =>
+  import("@/components/Securite").then((m) => ({ default: m.Securite })),
 );
 const FaqSection = dynamic(() =>
   import("@/components/FaqSection").then((m) => ({ default: m.FaqSection })),
 );
-const CtaFinal = dynamic(() =>
-  import("@/components/CtaFinal").then((m) => ({ default: m.CtaFinal })),
+const FounderSection = dynamic(() =>
+  import("@/components/FounderSection").then((m) => ({ default: m.FounderSection })),
 );
+const Audit = dynamic(() => import("@/components/Audit").then((m) => ({ default: m.Audit })));
 const Footer = dynamic(() => import("@/components/Footer").then((m) => ({ default: m.Footer })));
 
 const StickyCtaBar = dynamic(() =>
@@ -69,14 +65,16 @@ export default function Home() {
       <JsonLd />
       <Nav />
       <Hero />
-      <PainSection />
-      {SHOW_REALISATIONS && <RealisationsSection />}
-      <ServicesSection />
+      <Journee />
+      <Briques />
+      <Realisation />
+      <Partout />
       <ProcessSection />
-      <AtelierSection />
-      <FounderSection />
+      <Tarifs />
+      <Securite />
       <FaqSection />
-      <CtaFinal />
+      <FounderSection />
+      <Audit />
       <Footer />
       <StickyCtaBar />
       <BackToTop />

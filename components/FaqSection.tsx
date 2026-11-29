@@ -9,28 +9,33 @@ export function FaqSection() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="relative py-24 md:py-28">
-      <div className="mx-auto max-w-4xl px-5 md:px-8">
-        <motion.div className="text-center">
+    <section id="questions" className="border-t border-border bg-surface py-24 md:py-28">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-[0.75fr_1.25fr]">
+        <div>
           <h2 className="section-title">
             {FAQ_SECTION.title} <span className="text-primary">{FAQ_SECTION.title_accent}</span>
           </h2>
-        </motion.div>
+          <p className="mt-4 text-[15px] text-muted-foreground">{FAQ_SECTION.intro}</p>
+        </div>
 
-        <div className="mt-14 divide-y divide-border rounded-2xl border border-border bg-surface/40">
+        <div className="border-b border-border">
           {FAQ.map((item, i) => {
             const isOpen = open === i;
             return (
-              <div key={item.q}>
+              <div key={item.q} className="border-t border-border">
                 <button
                   onClick={() => setOpen(isOpen ? null : i)}
                   aria-expanded={isOpen}
                   aria-controls={`faq-answer-${i}`}
-                  className="flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-5 min-h-14 text-left"
+                  className="grid min-h-14 w-full cursor-pointer grid-cols-[36px_1fr_20px] items-center gap-2.5 py-4 text-left"
                 >
-                  <span className="font-display text-base font-medium md:text-lg">{item.q}</span>
+                  <span className="font-display text-[13px] tabular-nums text-muted-foreground">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="font-display text-lg font-medium">{item.q}</span>
                   <Plus
-                    className={`h-5 w-5 shrink-0 text-primary transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}
+                    aria-hidden="true"
+                    className={`h-5 w-5 text-primary transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}
                   />
                 </button>
                 <AnimatePresence initial={false}>
@@ -44,9 +49,7 @@ export function FaqSection() {
                       transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="px-6 pb-6 text-sm leading-relaxed text-muted-foreground md:text-base whitespace-pre-wrap">
-                        {item.a}
-                      </p>
+                      <p className="max-w-[66ch] pb-5 pl-[46px] text-muted-foreground">{item.a}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
