@@ -64,7 +64,7 @@ export function FounderSection() {
             ))}
             <button
               onClick={openModal}
-              className="group mt-4 inline-flex items-center gap-2 rounded-full cta-btn px-6 py-3.5 text-sm font-medium text-primary-foreground cursor-pointer"
+              className="group mt-4 inline-flex items-center gap-2 rounded-[10px] cta-btn px-6 py-3.5 text-sm text-primary-foreground cursor-pointer"
             >
               Réserver mon audit gratuit
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

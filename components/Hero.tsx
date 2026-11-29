@@ -143,7 +143,7 @@ export function Hero() {
   const { openModal } = useContactModal();
   const prefersReducedMotion = useReducedMotion();
   return (
-    <section id="top" className="relative overflow-hidden pt-32 pb-20 md:pt-44 md:pb-32 banner-bg">
+    <section id="top" className="relative overflow-hidden pt-32 pb-20 md:pt-44 md:pb-32">
       <div
         className="pointer-events-none absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full bg-[oklch(0.86_0.10_200/0.18)] blur-[120px]"
         style={{ willChange: "filter", contain: "layout paint" }}
@@ -183,7 +183,7 @@ export function Hero() {
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <button
               onClick={openModal}
-              className="group inline-flex items-center gap-2 rounded-full cta-btn cta-btn-pulse px-6 py-3.5 text-sm font-medium text-primary-foreground cursor-pointer"
+              className="group inline-flex items-center gap-2 rounded-[10px] cta-btn px-6 py-3.5 text-sm text-primary-foreground cursor-pointer"
             >
               {HERO.cta_primary}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
