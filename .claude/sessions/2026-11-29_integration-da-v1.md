@@ -3,9 +3,9 @@
 ## Reprise
 
 ```
-✅ Fait      V1 en dev rejetée ; contenu refait sur maquette nue (titre A), page habillée dans la DA
-⛔ Bloqué    Second chiffre, accords Pyrène et Demeteria, prix IA et site, captures atelier (Adrien)
-🎯 Priorité  Adrien valide la maquette habillée section par section, puis on recode depuis dev
+✅ Fait      Page refaite de zéro sur le modèle de vtensor.ai, maquette complète en ligne
+⛔ Bloqué    Citations et accords clients, faits sécurité, photos métier, prix à confirmer (Adrien)
+🎯 Priorité  Adrien valide la maquette vtensor section par section, puis on recode depuis dev
 ```
 
 ## Réalisé
@@ -42,12 +42,21 @@
   retenu : « Un outil fait pour votre façon de travailler. »
 - **Maquette habillée** dans la DA du 28/11, avec les vraies captures Serre (données fictives) :
   https://claude.ai/artifact/PDsLpWFbwXqdjXqLM7LTmG
+- **Nouvelle direction (vtensor.ai)** : veille comparative faite, puis toutes les sections de
+  vtensor reprises pour Viloris (textes et look propres) : titre qui tourne et 4 onglets métier
+  (cabinet comptable, formation, artisan / BTP, commerce), journée type d'un cabinet, six briques,
+  témoignages en carrousel, outil sur téléphone, 4 étapes, tarifs avec estimation par briques,
+  sécurité, 10 questions, fondateur, audit. Maquette : https://claude.ai/artifact/GpdPDYUrwq3mmTNfasd4Dv
+  (étapes intermédiaires : https://claude.ai/artifact/BZQgQtaHQYBsizuQMefHHn).
 - Archivée : 2026-11-24_methode-textes-et-da (ses points sont faits ou repris dans la session du
   28/11).
 
 ## Reste à faire
 
-- [ ] Adrien : valider la maquette habillée section par section.
+- [ ] Adrien : valider la maquette vtensor section par section.
+- [ ] Adrien : photos par métier (4), faits sécurité réels (hébergement, sauvegardes, export, IA),
+  règle de l'estimation des tarifs, engagement du suivi mensuel, téléphone à afficher ou non,
+  accord de Serre pour le compte de démo.
 - [ ] Ensuite seulement : recoder depuis `dev` (remplacer la V1 rejetée), section par section.
 - [ ] Adrien : prix d'entrée des agents IA et du site web ; confirmer les prix d'octobre (dès 3 500,
   800 et 140 € HT par mois).
@@ -82,6 +91,9 @@
 - Message central : un outil sur-mesure, « Un outil fait pour votre façon de travailler » (29/11).
 - Serre est cité nommément, captures en données fictives (confirmé le 29/11).
 - Aucune section ne se code sans maquette validée.
+- 29/11, direction vtensor : produit en action, journée type, transparence ; sombre, bleu seul
+  accent (plus d'orange) ; photo et cartes en haut de page ; 4 métiers ; pas de page Parrainage ;
+  parcours formulaire puis Calendly gardé.
 
 - **V1 = changement de look seul** : textes actuels du site, sans réécriture.
 - **Chiffres du haut de page** inventés pour la V1, avec la mention « Chiffres d'illustration, en
