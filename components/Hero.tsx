@@ -51,7 +51,7 @@ export function Hero() {
       />
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 md:px-8 lg:grid-cols-2 lg:gap-20">
         <div>
-          <h1 className="mb-6 min-h-[2.1em] font-display text-[min(7.6vw,2.25rem)] sm:text-[clamp(2.25rem,3.6vw,3.4rem)] font-medium leading-[1.04] tracking-[-0.03em]">
+          <h1 className="mb-6 min-h-[2.1em] font-display text-[min(7.6vw,2.25rem)] sm:text-[clamp(2.25rem,3.6vw,3.2rem)] font-medium leading-[1.04] tracking-[-0.03em]">
             <span className="block">{HERO.headline}</span>
             <RotatingEnd />
           </h1>
