@@ -213,9 +213,9 @@ export function Journee() {
           </button>
         )}
 
-        <div className="mt-10 grid items-end gap-6 rounded-2xl bg-foreground p-6 text-background sm:p-8 md:mt-20 md:ml-11 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-12 md:p-12">
+        <div className="mt-10 grid items-end gap-6 rounded-2xl border border-border bg-surface bg-[radial-gradient(70%_90%_at_0%_0%,rgba(96,167,214,.14),transparent_60%)] p-6 sm:p-8 md:mt-20 md:ml-11 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-12 md:p-12">
           <div>
-            <span className="font-mono text-xs tracking-[0.06em] text-[#2f6f99] md:text-[13px]">
+            <span className="font-mono text-xs tracking-[0.06em] text-primary md:text-[13px]">
               {JOURNEE.evening.time}
             </span>
             <h3 className="mt-3 font-display text-[clamp(1.625rem,2.8vw,2.375rem)] leading-[1.12] font-medium text-balance">
@@ -223,13 +223,15 @@ export function Journee() {
             </h3>
           </div>
           <dl className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4">
-            {JOURNEE.evening.counts.map((c) => (
+            {JOURNEE.evening.counts.map((c, i, list) => (
               <div
                 key={c.label}
-                className="flex flex-col-reverse justify-end border-t border-background pt-3"
+                className="flex flex-col-reverse justify-end border-t border-[#3a352f] pt-3"
               >
-                <dt className="mt-2 text-[13px] text-[#4a443e]">{c.label}</dt>
-                <dd className="font-display text-[34px] leading-none font-medium tabular-nums md:text-[44px]">
+                <dt className="mt-2 text-[13px] text-muted-foreground">{c.label}</dt>
+                <dd
+                  className={`font-display text-[34px] leading-none font-medium tabular-nums md:text-[44px] ${i === list.length - 1 ? "text-primary" : ""}`}
+                >
                   {c.n}
                 </dd>
               </div>
