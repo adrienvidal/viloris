@@ -166,3 +166,40 @@
     color: var(--color-primary);
   }
 }
+
+/* Hero notifications: each card drops in, the summary card glows once */
+@keyframes hero-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hero-glow {
+  0% {
+    box-shadow: 0 0 0 rgba(96, 167, 214, 0);
+  }
+  50% {
+    box-shadow: 0 0 36px rgba(96, 167, 214, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 18px rgba(96, 167, 214, 0.18);
+  }
+}
+.hero-drop {
+  animation: hero-drop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-glow {
+  animation:
+    hero-drop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both,
+    hero-glow 1.6s ease-out 0.3s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-drop,
+  .hero-glow {
+    animation: none;
+  }
+}
