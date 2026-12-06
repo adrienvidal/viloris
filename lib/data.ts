@@ -573,30 +573,36 @@ export const TARIFS = {
   },
 };
 
-// Faits de sécurité à confirmer avec Adrien avant la prod
+// Security facts from the client DPAs (Serre, Pyrène), validated by Adrien on 06/12/2026
+// as a promise for every client.
 export const SECURITE = {
   title: "Vos données",
   title_accent: "restent les vôtres.",
-  intro: "Voici ce qui les protège.",
+  intro:
+    "Quatre garanties, écrites dans un contrat signé avec vous avant la moindre donnée réelle.",
   items: [
     {
-      title: "Hébergées en Europe",
-      text: "Chez un hébergeur conforme au RGPD. Elles ne servent jamais à entraîner une IA.",
+      icon: "server",
+      title: "En Europe, à votre nom",
+      text: "Vos données sont hébergées dans l'Union européenne, sur des comptes ouverts à votre nom. Vous pouvez tout exporter, à tout moment.",
     },
     {
+      icon: "shield",
       title: "Chacun voit son périmètre",
-      text: "Chaque collaborateur accède aux dossiers qui le concernent.",
+      text: "Les droits de chaque collaborateur sont appliqués par la base de données elle-même, pas seulement par l'écran.",
     },
     {
-      title: "Sauvegardées chaque jour",
-      text: "Une erreur, une suppression : on revient en arrière.",
+      icon: "history",
+      title: "Sauvegardées, chiffrées, tracées",
+      text: "Une sauvegarde automatique chaque jour, des données chiffrées, et chaque modification enregistrée : qui, quand, avant, après.",
     },
     {
-      title: "À vous, pour de bon",
-      text: "Export complet à tout moment. L'outil et ses données vous appartiennent.",
+      icon: "eye-off",
+      title: "L'IA ne voit pas vos données",
+      text: "L'IA qui nous aide à écrire le code ne travaille que sur des données fictives. Vos données n'entraînent jamais aucun modèle.",
     },
   ],
-};
+} as const;
 
 export const FAQ_SECTION = {
   title: "Vos questions,",
