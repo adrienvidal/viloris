@@ -241,185 +241,167 @@ export const JOURNEE: {
 };
 
 export const BRIQUES_SECTION = {
-  title: "Sept briques pour commencer.",
+  title: "Six briques pour commencer.",
   title_accent: "La vôtre, sur mesure.",
   intro:
-    "Des exemples pour vous donner des idées : vous gardez ce qui vous sert, nous construisons ce qui vous manque. Toutes se branchent sur vos logiciels.",
+    "Des exemples pour vous donner des idées : vous gardez ce qui vous sert, nous construisons ce qui vous manque.",
+  tools_intro: "Rien à ressaisir, l'outil se branche sur :",
+  tools: [
+    "Pennylane",
+    "Qonto",
+    "Gmail",
+    "Outlook",
+    "Google Agenda",
+    "Yousign",
+    "WhatsApp",
+    "Excel",
+  ],
+  tools_more: "et vos autres logiciels",
+  card_prefix: "Votre outil",
+  // Entry price per brick, in € HT per month. Empty = price lines stay hidden.
+  price: "",
+  labels: { missions: "Missions", example: "Exemple", tools: "Branché sur" },
+  own: {
+    name: "Votre besoin",
+    short: "on le construit",
+    text: "Il n'est pas dans la liste ? C'est souvent par là qu'on commence.",
+  },
 };
 
 export const BRIQUES: {
   name: string;
   short: string;
+  promise: string;
   description: string;
-  card: { title: string; meta: string; rows: UiRow[] };
-  own?: boolean;
+  missions: string[];
+  example: { from: string; ask: string; done: string; decide: string };
+  tools: string[];
 }[] = [
   {
-    name: "Suivi des dossiers",
-    short: "chaque client sur une fiche",
+    name: "Réponses aux clients",
+    short: "l'urgent en tête",
+    promise: "Vos clients ont une réponse en quelques minutes, même quand vous êtes occupé.",
     description:
-      "Chaque client, ses pièces, ses missions et son historique sur une seule fiche. Toute l'équipe voit la même chose.",
-    card: {
-      title: "Dossiers · 42 clients",
-      meta: "filtre : mes dossiers",
-      rows: [
-        {
-          label: "Carrosserie Martineau",
-          detail: "Julie",
-          chip: { label: "Bilan en cours", tone: "info" },
-        },
-        { label: "Pharmacie de la Vallée", detail: "Marc", chip: { label: "À jour", tone: "ok" } },
-        {
-          label: "Traiteur Atlantique",
-          detail: "Julie",
-          chip: { label: "Pièce manquante", tone: "alert" },
-        },
-      ],
+      "Chaque mail est lu, classé et rangé dans le bon dossier. Les questions simples (un délai, un rendez-vous, un document) reçoivent une réponse préparée à partir de vos dossiers. Le reste arrive en tête de liste, avec un résumé.",
+    missions: [
+      "Tri et classement des mails",
+      "Réponses aux questions courantes",
+      "L'urgent en tête de liste",
+      "Résumé de ce qui vous attend",
+      "Vous en copie de chaque envoi",
+    ],
+    example: {
+      from: "Mme Morel · email",
+      ask: "Bonjour, où en est la pose de ma salle de bains ? On m'avait dit début décembre.",
+      done: "Répondu à Mme Morel en 3 minutes : carrelage commandé, pose la semaine du 14 décembre d'après votre planning. Elle demande si la couleur des joints peut encore changer :",
+      decide: "je vous laisse trancher.",
     },
+    tools: ["Gmail", "Outlook", "Votre planning"],
   },
   {
-    name: "Échéances",
-    short: "TVA, IS, CFE, bilans",
+    name: "Téléphone",
+    short: "décroche à votre place",
+    promise: "Plus aucun appel perdu, même les mains prises.",
     description:
-      "Le calendrier fiscal de chaque dossier se remplit tout seul. Vous voyez d'un coup d'œil ce qui tombe cette semaine.",
-    card: {
-      title: "Cette semaine",
-      meta: "3 échéances",
-      rows: [
-        {
-          label: "TVA · Électricité du Centre",
-          detail: "mardi",
-          chip: { label: "À traiter", tone: "neutral" },
-        },
-        {
-          label: "Acompte IS · Optique Bois",
-          detail: "jeudi",
-          chip: { label: "Préparé", tone: "info" },
-        },
-        {
-          label: "CFE · Fleuriste des Alpes",
-          detail: "vendredi",
-          chip: { label: "Payée", tone: "ok" },
-        },
-      ],
+      "Quand vous ne pouvez pas décrocher, l'outil répond, prend la demande et vous envoie un résumé sur votre téléphone. Les rendez-vous se calent dans votre agenda.",
+    missions: [
+      "Accueil des appels",
+      "Prise des demandes de devis",
+      "Résumé par SMS",
+      "Rendez-vous dans votre agenda",
+      "Transfert si urgence",
+    ],
+    example: {
+      from: "M. Garnier · appel",
+      ask: "Bonjour, je voudrais un devis pour refaire ma cuisine.",
+      done: "Résumé envoyé à 10 h 17 : cuisine complète, maison à Pessac, rappel souhaité demain avant 10 h. Créneau proposé :",
+      decide: "jeudi 9 h, à confirmer.",
     },
+    tools: ["Votre numéro actuel", "Votre agenda", "SMS"],
   },
   {
     name: "Relances",
-    short: "pièces, signatures, impayés",
+    short: "factures, devis, pièces",
+    promise: "L'argent qui vous est dû rentre, sans courir après.",
     description:
-      "Pièces manquantes, lettres non signées, honoraires impayés : relancés au bon moment, avec vos mots, et arrêtés dès que le client répond.",
-    card: {
-      title: "Relances en cours",
-      meta: "automatique",
-      rows: [
-        {
-          label: "Relevés d'octobre",
-          detail: "Pharmacie",
-          chip: { label: "2e relance jeudi", tone: "info" },
-        },
-        {
-          label: "Lettre de mission",
-          detail: "Optique Bois",
-          chip: { label: "Signée hier", tone: "ok" },
-        },
-        {
-          label: "Honoraires T3",
-          detail: "Coiffure Rhône",
-          chip: { label: "Impayé 22 j", tone: "alert" },
-        },
-      ],
+      "Factures en retard, devis sans réponse, pièces manquantes : l'outil relance au bon moment, sur le bon ton, et s'arrête dès que le client répond ou paie.",
+    missions: [
+      "Factures impayées",
+      "Devis sans réponse",
+      "Pièces manquantes",
+      "Ton qui monte d'une relance à l'autre",
+      "Arrêt au paiement",
+    ],
+    example: {
+      from: "Facture F-2026-087 · 2 480 € HT",
+      ask: "En retard de 24 jours. Personne ne l'avait relancée.",
+      done: "Relance courtoise envoyée à M. Lefèvre, facture jointe. Payée deux jours plus tard :",
+      decide: "relances arrêtées.",
     },
+    tools: ["Votre logiciel de facturation", "Gmail", "Outlook"],
   },
   {
-    name: "Tri des mails par l'IA",
-    short: "l'urgent en tête",
+    name: "Suivi des dossiers",
+    short: "chaque client sur une fiche",
+    promise: "Chaque client sur une seule fiche. Toute l'équipe voit la même chose.",
     description:
-      "Chaque mail entrant est lu, rattaché au bon dossier, et ce qui est urgent remonte en tête. Les pièces jointes sont rangées au passage.",
-    card: {
-      title: "Boîte du cabinet",
-      meta: "9 rangés ce matin",
-      rows: [
-        {
-          label: "Contrôle URSSAF reçu",
-          detail: "Traiteur Atlantique",
-          chip: { label: "Urgent", tone: "alert" },
-        },
-        {
-          label: "Relevés bancaires (PDF)",
-          detail: "Pharmacie",
-          chip: { label: "Rangé", tone: "ok" },
-        },
-      ],
+      "Devis, échanges, étapes, documents et échéances au même endroit. Un nouveau client ? Sa fiche se crée depuis son SIRET, et la liste de ce qu'il faut lui demander part toute seule.",
+    missions: [
+      "Fiche client unique",
+      "Étapes et responsables",
+      "Échéances et rappels",
+      "Nouveau client depuis le SIRET",
+      "Vue par personne",
+    ],
+    example: {
+      from: "M. Dubois · appel",
+      ask: "Bonjour, où en est ma salle de bains ?",
+      done: "Fiche ouverte : devis signé le 02/11, matériaux commandés le 18/11, pose en cours par Karim.",
+      decide: "Réponse donnée en 10 secondes.",
     },
+    tools: ["Vos mails", "Votre agenda", "Vos documents"],
   },
   {
-    name: "Nouveaux clients",
-    short: "de la lettre au dossier",
+    name: "Prospection",
+    short: "trouve vos prochains clients",
+    promise: "Une liste de prospects prête chaque semaine, avec les mails déjà écrits.",
     description:
-      "Un nouveau client entre : le dossier se crée depuis son SIREN, la lettre de mission et la liste des pièces partent, vous validez d'un clic.",
-    card: {
-      title: "Nouveau client",
-      meta: "à valider",
-      rows: [
-        { label: "Dossier créé · Immobilier Bois & Co", chip: { label: "Fait", tone: "ok" } },
-        { label: "Lettre de mission", chip: { label: "Prête", tone: "info" } },
-      ],
+      "L'outil cherche les entreprises qui ressemblent à vos meilleurs clients, dans votre zone, et prépare un premier message pour chacune. Rien ne part sans votre accord.",
+    missions: [
+      "Recherche par zone et métier",
+      "Mails personnalisés",
+      "Vous validez avant envoi",
+      "Relance des sans-réponse",
+      "Suivi des réponses",
+    ],
+    example: {
+      from: "Recherche · Gironde",
+      ask: "Syndics, agences immobilières et gestionnaires de biens, à moins de 30 km.",
+      done: "27 entreprises trouvées, un mail prêt pour chacune.",
+      decide: "Vous validez les 27 en un clic.",
     },
+    tools: ["Gmail", "Outlook", "Votre fichier clients"],
   },
   {
-    name: "Connexions",
-    short: "vos logiciels branchés",
+    name: "Site web",
+    short: "vous fait trouver sur Google",
+    promise: "Quand on cherche votre métier près de chez vous, on vous trouve.",
     description:
-      "L'outil se branche sur ce que vous utilisez déjà : logiciel comptable, messagerie, agenda, signature électronique. Rien à ressaisir.",
-    card: {
-      title: "Connexions",
-      meta: "4 actives",
-      rows: [
-        {
-          label: "Logiciel comptable",
-          detail: "synchro 06 h",
-          chip: { label: "Actif", tone: "ok" },
-        },
-        {
-          label: "Messagerie du cabinet",
-          detail: "en continu",
-          chip: { label: "Actif", tone: "ok" },
-        },
-        {
-          label: "Signature électronique",
-          detail: "à la demande",
-          chip: { label: "Actif", tone: "ok" },
-        },
-      ],
+      "Un site rapide, puis un article à chaque projet terminé, écrit à partir de vos photos. Chaque article vous fait monter sur Google.",
+    missions: [
+      "Site rapide et clair",
+      "Articles à partir de vos photos",
+      "Mots que vos clients cherchent",
+      "Fiche Google à jour",
+      "Vous relisez avant publication",
+    ],
+    example: {
+      from: "Vos photos · 5 images",
+      ask: "Une salle de bains terminée à Pessac.",
+      done: "Article prêt : « Une salle de bains refaite en dix jours à Pessac ».",
+      decide: "À relire avant publication.",
     },
-  },
-  {
-    name: "Assistant IA pour vos clients",
-    short: "essayez-le, en bas à droite",
-    description:
-      "Il répond aux questions courantes de vos clients, qualifie les demandes et prend les rendez-vous, avec vos mots. Celui qui vous répond en bas à droite est construit comme ça.",
-    card: {
-      title: "Assistant · cette semaine",
-      meta: "IA",
-      rows: [
-        { label: "Questions traitées", detail: "38", chip: { label: "Sans vous", tone: "ok" } },
-        { label: "Rendez-vous pris", detail: "6", chip: { label: "Agenda", tone: "info" } },
-        { label: "Transmis à l'équipe", detail: "3", chip: { label: "À lire", tone: "neutral" } },
-      ],
-    },
-  },
-  {
-    name: "Votre besoin",
-    short: "on le construit",
-    own: true,
-    description:
-      "Il n'est pas dans la liste ? C'est souvent par là qu'on commence. Racontez-nous votre journée, nous construisons ce qui vous manque.",
-    card: {
-      title: "Votre outil",
-      meta: "sur-mesure",
-      rows: [{ label: "Décrit pendant l'audit, construit par étapes" }],
-    },
+    tools: ["Google", "Vos photos", "Votre site"],
   },
 ];
 
