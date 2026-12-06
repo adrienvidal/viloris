@@ -4,7 +4,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
-import { META, SITE_URL } from "@/lib/data";
+import { META, SHOW_TARIFS, SITE_URL } from "@/lib/data";
 
 // Below-fold sections — lazy-loaded to reduce initial JS bundle
 const Journee = dynamic(() => import("@/components/Journee").then((m) => ({ default: m.Journee })));
@@ -70,7 +70,7 @@ export default function Home() {
       <Realisation />
       <Partout />
       <ProcessSection />
-      <Tarifs />
+      {SHOW_TARIFS && <Tarifs />}
       <Securite />
       <FaqSection />
       <FounderSection />

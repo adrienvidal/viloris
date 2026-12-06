@@ -1,5 +1,8 @@
 export const SITE_URL = "https://www.viloris.io";
 
+// Pricing section hidden for now (06/12/2026): also drops its menu and hero links.
+export const SHOW_TARIFS = false;
+
 export const CALENDLY_URL = "https://calendly.com/contact-viloris/30min";
 export const CONTACT_EMAIL = "contact@viloris.io";
 
@@ -21,7 +24,7 @@ export const NAV_LINKS = [
   { label: "L'outil", href: "/#outil" },
   { label: "Comment ça marche", href: "/#methode" },
   { label: "Réalisations", href: "/#realisation" },
-  { label: "Tarifs", href: "/#tarifs" },
+  ...(SHOW_TARIFS ? [{ label: "Tarifs", href: "/#tarifs" }] : []),
   { label: "Questions", href: "/#questions" },
   { label: "Cabinets comptables", href: "/cabinets-comptables", highlight: true },
 ];
@@ -42,7 +45,9 @@ export const HERO = {
   secondary: { label: "Voir une journée type ↓", href: "#journee" },
   reassure: [
     { label: "Évolutions en 2 à 3 jours", href: "#methode" },
-    { label: "Dès 3 500 € HT, voir les tarifs", href: "#tarifs" },
+    SHOW_TARIFS
+      ? { label: "Dès 3 500 € HT, voir les tarifs", href: "#tarifs" }
+      : { label: "Dès 3 500 € HT" },
     { label: "Vos logiciels restent en place" },
   ],
   photo_placeholder: "Photo à venir",
