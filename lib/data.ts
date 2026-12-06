@@ -502,8 +502,8 @@ export const PARTOUT = {
 };
 
 export const PROCESS_SECTION = {
-  title: "Du premier appel",
-  title_accent: "à l'outil au travail.",
+  title: "En quatre étapes,",
+  title_accent: "votre outil au travail.",
   intro:
     "Rien à installer de votre côté, et vous gardez vos logiciels : l'outil se branche dessus.",
 };
@@ -512,22 +512,22 @@ export const PROCESS_STEPS = [
   {
     when: "30 min, en visio",
     title: "Audit gratuit",
-    body: "Nous repérons avec vous ce qui vous fait perdre le plus de temps.",
+    body: "Nous repérons avec vous ce qui vous fait perdre le plus de temps, et les logiciels que vous utilisez déjà.",
   },
   {
     when: "sous 48 h",
     title: "Proposition",
-    body: "Ce que nous construisons, dans quel ordre, à quel prix. Par écrit.",
+    body: "Les briques à construire, ce que chacune fera chez vous, dans quel ordre et à quel prix. Par écrit.",
   },
   {
     when: "par étapes",
     title: "Réalisation",
-    body: "Une démonstration à chaque étape. Vous testez avec vos vrais dossiers.",
+    body: "Nous branchons vos logiciels et construisons vos briques. Vous testez chacune avec vos vrais dossiers avant de l'activer.",
   },
   {
-    when: "dans la durée",
-    title: "Suivi",
-    body: "Vous demandez un changement, il est en ligne en 2 à 3 jours.",
+    when: "en continu",
+    title: "Au travail",
+    body: "Vous suivez tout depuis votre tableau de bord. Avec le suivi mensuel, un changement demandé est en ligne en 2 à 3 jours.",
   },
 ];
 
