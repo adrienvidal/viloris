@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { REALISATION as R } from "@/lib/data";
+import { CrmScreen } from "@/components/CrmScreen";
 
 const label = "font-mono text-[10.5px] tracking-[0.12em] text-muted-foreground uppercase";
 const arrow =
@@ -71,11 +72,13 @@ export function Realisation() {
             </Link>
           </div>
 
-          <div className="flex min-w-0 flex-col justify-center gap-3 px-5 pt-5 pb-5 sm:px-9 sm:pt-8 sm:pb-6">
+          <div className="flex min-w-0 flex-col justify-center gap-3 bg-[radial-gradient(60%_60%_at_100%_0%,rgba(96,167,214,.12),transparent_70%)] px-5 pt-5 pb-5 sm:px-9 sm:pt-8 sm:pb-6">
             {c.quote ? (
               <blockquote className="font-display text-[clamp(1.375rem,2.3vw,1.875rem)] leading-snug text-balance">
                 « {c.quote} »
               </blockquote>
+            ) : c.screen ? (
+              <CrmScreen screen={c.screen} />
             ) : (
               <figure className="m-0">
                 <div className="overflow-hidden rounded-[10px] border border-border bg-[#f4f5f7] shadow-[0_24px_50px_-24px_rgba(0,0,0,.8)]">
