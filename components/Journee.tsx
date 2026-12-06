@@ -2,48 +2,180 @@
 
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { Check, Image as ImageIcon } from "lucide-react";
 import { JOURNEE, type JourneeMoment } from "@/lib/data";
-import { MockCard, MockChecks, MockRows } from "@/components/MockUi";
 
+/* Fake call waveform: bar heights in px, the last ones dimmed (not yet played) */
+const WAVE = [8, 16, 22, 12, 20, 10, 24, 14, 18, 9, 16, 11, 7, 13];
+const PLAYED = 10;
+
+const row =
+  "flex items-baseline justify-between gap-3 border-b border-[#221f1b] py-2 last:border-b-0";
+const side = "font-mono text-xs whitespace-nowrap text-muted-foreground";
+
+function CardBody({ m }: { m: JourneeMoment }) {
+  if (m.mail)
+    return (
+      <>
+        <p className="font-mono text-xs leading-relaxed text-muted-foreground">
+          À : {m.mail.to}
+          <br />
+          Objet : {m.mail.subject}
+        </p>
+        <p>{m.mail.body}</p>
+      </>
+    );
+  if (m.call)
+    return (
+      <>
+        <div className="flex h-6 items-center gap-[3px]" aria-hidden="true">
+          {WAVE.map((h, i) => (
+            <span
+              key={i}
+              className={`w-[3px] rounded-sm ${i < PLAYED ? "bg-primary" : "bg-primary/35"}`}
+              style={{ height: h }}
+            />
+          ))}
+          <span className="ml-3 font-mono text-xs text-muted-foreground">{m.call.duration}</span>
+        </div>
+        <p>
+          <b className="font-semibold text-foreground">{m.call.caller}</b> {m.call.body}
+        </p>
+      </>
+    );
+  if (m.invoice)
+    return (
+      <>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+          <span className="whitespace-nowrap text-foreground">{m.invoice.ref}</span>
+          <span className="font-mono text-lg whitespace-nowrap text-foreground sm:text-xl">
+            {m.invoice.amount}
+          </span>
+        </div>
+        <span className="w-fit rounded border border-[#7a3236] px-2 py-0.5 font-mono text-[11px] tracking-[0.08em] text-[#f0787e] uppercase">
+          {m.invoice.late}
+        </span>
+        <p>{m.invoice.body}</p>
+      </>
+    );
+  if (m.dossier)
+    return (
+      <>
+        <p className="text-foreground">{m.dossier.title}</p>
+        <ul>
+          {m.dossier.steps.map((s) => (
+            <li key={s.label} className={`${row} ${s.done ? "" : "text-muted-foreground"}`}>
+              <span className="flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className={`grid h-4 w-4 shrink-0 place-items-center rounded-full ${
+                    s.done ? "bg-[#7fc3a2]/15 text-[#9fd6bb]" : "border border-[#3a352f]"
+                  }`}
+                >
+                  {s.done && <Check className="h-2.5 w-2.5" strokeWidth={3} />}
+                </span>
+                <span className="sr-only">{s.done ? "Fait : " : "À venir : "}</span>
+                {s.label}
+              </span>
+              <span className={side}>{s.when}</span>
+            </li>
+          ))}
+        </ul>
+      </>
+    );
+  if (m.prospects)
+    return (
+      <>
+        <p className="text-foreground">{m.prospects.found}</p>
+        <ul>
+          {m.prospects.rows.map((r) => (
+            <li key={r.label} className={row}>
+              <span>{r.label}</span>
+              <span className={side}>{r.status}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="font-mono text-xs text-muted-foreground">{m.prospects.more}</p>
+      </>
+    );
+  if (m.article)
+    return (
+      <div className="flex items-center gap-4">
+        <span
+          aria-hidden="true"
+          className="grid h-16 w-16 shrink-0 place-items-center rounded-lg border border-border bg-surface-elevated text-muted-foreground"
+        >
+          <ImageIcon className="h-5 w-5" strokeWidth={1.6} />
+        </span>
+        <div>
+          <p className="font-display text-[17px] leading-snug text-foreground">{m.article.title}</p>
+          <p className="mt-1.5 font-mono text-xs text-muted-foreground">{m.article.meta}</p>
+        </div>
+      </div>
+    );
+  return null;
+}
+
+/* Read as a screenshot of the tool: the "buttons" are not interactive */
 function MomentCard({ m }: { m: JourneeMoment }) {
-  const foot = m.foot && (
-    <>
-      <span className={m.foot.ok ? "text-[#9fd6bb]" : ""}>{m.foot.left}</span>
-      {m.foot.right && <span>{m.foot.right}</span>}
-    </>
-  );
+  const { foot } = m;
   return (
-    <MockCard title={m.card.title} meta={m.card.meta} foot={foot}>
-      {m.mail && (
-        <>
-          <p className="border-b border-[#22262b] pb-2.5 text-xs text-muted-foreground">
-            À : <b className="font-medium text-foreground">{m.mail.to}</b> · Objet :{" "}
-            <b className="font-medium text-foreground">{m.mail.subject}</b>
-          </p>
-          <p>{m.mail.body}</p>
-        </>
-      )}
-      {m.rows && <MockRows rows={m.rows} />}
-      {m.checks && <MockChecks items={m.checks} />}
-    </MockCard>
+    <div className="min-w-0 overflow-hidden rounded-xl border border-border bg-card shadow-[0_18px_40px_-20px_rgba(0,0,0,.8)]">
+      <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3 font-mono text-[10.5px] tracking-[0.08em] text-muted-foreground uppercase sm:px-[18px]">
+        <span className="flex min-w-0 items-center gap-2 text-primary">
+          <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+          {JOURNEE.card_prefix} · {m.card.brique}
+        </span>
+        <span className="hidden shrink-0 normal-case sm:inline">{m.card.meta}</span>
+      </div>
+      <div className="grid gap-2.5 px-4 py-4 text-[14px] leading-relaxed text-[#e4ded7] sm:px-[18px]">
+        <CardBody m={m} />
+      </div>
+      <div className="flex min-h-11 items-center justify-between gap-3 border-t border-border px-4 py-2 text-[12.5px] text-muted-foreground sm:px-[18px]">
+        <span className={foot.tone === "ok" ? "text-[#9fd6bb]" : "text-primary"}>
+          <span aria-hidden="true">{foot.tone === "ok" ? "✓ " : "● "}</span>
+          {foot.left}
+        </span>
+        {foot.right &&
+          (foot.action ? (
+            <span
+              className={`shrink-0 rounded-lg px-4 py-1.5 text-[13px] font-semibold ${
+                foot.action === "primary"
+                  ? "bg-primary text-primary-foreground"
+                  : "border border-[#3a352f] text-foreground"
+              }`}
+            >
+              {foot.right}
+            </span>
+          ) : (
+            <span className="hidden font-mono text-xs sm:inline">{foot.right}</span>
+          ))}
+      </div>
+    </div>
   );
 }
 
 export function Journee() {
   const reduce = useReducedMotion();
   const [all, setAll] = useState(false);
+  const hidden = JOURNEE.moments.length - 3;
 
   return (
     <section id="journee" className="border-t border-border py-24 md:py-28">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="mb-14 grid items-end gap-6 md:grid-cols-[1.2fr_1fr]">
-          <h2 className="section-title">
-            {JOURNEE.title} <span className="text-primary">{JOURNEE.title_accent}</span>
-          </h2>
-          <p className="text-muted-foreground">{JOURNEE.intro}</p>
+        <div className="mb-12 grid items-end gap-5 md:mb-[72px] md:grid-cols-[1.3fr_1fr] md:gap-14">
+          <div>
+            <p className="mb-3 font-mono text-[11px] tracking-[0.14em] text-primary uppercase md:mb-4 md:text-xs">
+              {JOURNEE.eyebrow}
+            </p>
+            <h2 className="section-title">
+              {JOURNEE.title} <span className="text-primary">{JOURNEE.title_accent}</span>
+            </h2>
+          </div>
+          <p className="text-muted-foreground md:text-[17px]">{JOURNEE.intro}</p>
         </div>
 
-        <ol className="grid">
+        <ol className="ml-[5px] grid gap-11 border-l border-border md:ml-0 md:gap-16">
           {JOURNEE.moments.map((m, i) => (
             <motion.li
               key={m.time}
@@ -51,18 +183,21 @@ export function Journee() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "0px 0px -20% 0px" }}
               transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
-              className={`grid items-center gap-6 border-l border-border py-7 pl-7 md:grid-cols-[1fr_1.05fr] md:gap-12 ${
+              className={`relative grid items-start gap-5 pl-6 md:pl-11 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14 ${
                 i >= 3 && !all ? "hidden md:grid" : ""
               }`}
             >
-              <div>
-                <span className="font-display text-sm tabular-nums text-muted-foreground">
+              <span
+                aria-hidden="true"
+                className="absolute top-1 -left-[6px] h-[11px] w-[11px] rounded-full border-2 border-primary bg-background"
+              />
+              <div className="min-w-0">
+                <span className="font-mono text-xs tracking-[0.08em] text-primary md:text-[13px]">
                   {m.time}
                 </span>
-                <blockquote className="mt-2 font-display text-[clamp(1.375rem,2.4vw,1.75rem)] leading-tight tracking-[-0.02em]">
+                <blockquote className="mt-2 max-w-[540px] font-display text-[clamp(1.5rem,2.6vw,2.125rem)] leading-[1.18] tracking-[-0.01em] text-balance md:mt-3">
                   « {m.quote} »
                 </blockquote>
-                <p className="mt-2.5 text-[15px] text-muted-foreground">{m.what}</p>
               </div>
               <MomentCard m={m} />
             </motion.li>
@@ -72,26 +207,31 @@ export function Journee() {
           <button
             type="button"
             onClick={() => setAll(true)}
-            className="mt-2 min-h-12 w-full cursor-pointer rounded-[10px] border border-border text-[15px] font-medium md:hidden"
+            className="mt-9 min-h-12 w-full cursor-pointer rounded-[10px] border border-[#3a352f] text-[15px] font-medium md:hidden"
           >
-            Voir la suite de la journée ({JOURNEE.moments.length - 3} moments)
+            {JOURNEE.more} ({hidden} moments)
           </button>
         )}
 
-        <div className="mt-10 grid items-center gap-8 rounded-2xl border border-border bg-surface p-8 md:grid-cols-[1fr_1.2fr]">
+        <div className="mt-10 grid items-end gap-6 rounded-2xl bg-foreground p-6 text-background sm:p-8 md:mt-20 md:ml-11 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-12 md:p-12">
           <div>
-            <span className="font-display text-sm text-muted-foreground">
+            <span className="font-mono text-xs tracking-[0.06em] text-[#2f6f99] md:text-[13px]">
               {JOURNEE.evening.time}
             </span>
-            <h3 className="mt-1 font-display text-[clamp(1.6rem,2.6vw,2rem)] font-medium leading-tight">
+            <h3 className="mt-3 font-display text-[clamp(1.625rem,2.8vw,2.375rem)] leading-[1.12] font-medium text-balance">
               {JOURNEE.evening.text}
             </h3>
           </div>
-          <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4">
             {JOURNEE.evening.counts.map((c) => (
-              <div key={c.label} className="flex flex-col-reverse">
-                <dt className="text-[13px] text-muted-foreground">{c.label}</dt>
-                <dd className="font-display text-4xl font-medium tabular-nums">{c.n}</dd>
+              <div
+                key={c.label}
+                className="flex flex-col-reverse justify-end border-t border-background pt-3"
+              >
+                <dt className="mt-2 text-[13px] text-[#4a443e]">{c.label}</dt>
+                <dd className="font-display text-[34px] leading-none font-medium tabular-nums md:text-[44px]">
+                  {c.n}
+                </dd>
               </div>
             ))}
           </dl>

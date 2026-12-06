@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, Plus } from "lucide-react";
-import { CABINET, CTA_LABEL, JOURNEE } from "@/lib/data";
+import { CABINET, CTA_LABEL } from "@/lib/data";
 import { useContactModal } from "@/lib/contact-modal-context";
 
 function SectionHead({ title, accent, intro }: { title: string; accent: string; intro?: string }) {
@@ -109,7 +109,7 @@ export function CabinetPage() {
             intro={CABINET.journee.intro}
           />
           <ol className="border-b border-border">
-            {JOURNEE.moments.map((m) => (
+            {CABINET.journee.moments.map((m) => (
               <li
                 key={m.time}
                 className="grid items-baseline gap-2 border-t border-border py-5 md:grid-cols-[90px_1.2fr_1fr] md:gap-7"
