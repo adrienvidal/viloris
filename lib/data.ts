@@ -663,11 +663,11 @@ export const FOUNDER_SECTION = {
 export const AUDIT = {
   title: "Parlons de",
   title_accent: "votre entreprise.",
-  alt: "ou écrivez-nous : contact@viloris.io",
+  alt: "ou écrivez-nous :",
   takeaways_intro: "Ce que vous emportez de l'audit, même si nous ne travaillons pas ensemble :",
   takeaways: [
     "La carte de vos tâches qui se répètent, et le temps qu'elles vous prennent.",
-    "Les deux ou trois automatisations qui vous rendraient le plus de temps.",
+    "Les briques qui vous rendraient le plus de temps, et ce que chacune ferait chez vous.",
     "Un ordre de prix, par écrit, sans engagement.",
   ],
 };

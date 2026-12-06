@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import { AUDIT, CTA_LABEL } from "@/lib/data";
+import { AUDIT, CONTACT_EMAIL, CTA_LABEL } from "@/lib/data";
 import { useContactModal } from "@/lib/contact-modal-context";
 
 export function Audit() {
@@ -21,7 +21,15 @@ export function Audit() {
               {CTA_LABEL}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </button>
-            <p className="mt-3.5 text-sm text-muted-foreground">{AUDIT.alt}</p>
+            <p className="mt-3.5 text-sm text-muted-foreground">
+              {AUDIT.alt}{" "}
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="text-primary underline-offset-4 hover:underline"
+              >
+                {CONTACT_EMAIL}
+              </a>
+            </p>
           </div>
           <div>
             <p className="text-muted-foreground">{AUDIT.takeaways_intro}</p>
