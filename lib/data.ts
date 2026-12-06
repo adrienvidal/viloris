@@ -37,7 +37,7 @@ export const HERO = {
   // One ending per hero notification, shown in step with it (same order).
   rotating: [
     "répond à vos clients.",
-    "décroche votre téléphone.",
+    "prend vos appels.",
     "relance vos factures.",
     "trouve vos clients.",
   ],
