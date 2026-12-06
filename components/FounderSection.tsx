@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { FOUNDER_SECTION } from "@/lib/data";
+import { CONTACT_EMAIL, FOUNDER_SECTION } from "@/lib/data";
 
 export function FounderSection() {
   return (
@@ -31,9 +31,14 @@ export function FounderSection() {
           <blockquote className="max-w-[34ch] font-display text-[clamp(1.375rem,2.4vw,1.75rem)] leading-snug">
             « {FOUNDER_SECTION.quote} »
           </blockquote>
-          <p className="mt-4 text-sm text-muted-foreground">{FOUNDER_SECTION.signature}</p>
-          <p className="mt-6 border-t border-border pt-5 text-sm text-muted-foreground">
-            {FOUNDER_SECTION.tools}
+          <p className="mt-4 text-sm text-muted-foreground">
+            {FOUNDER_SECTION.signature} ·{" "}
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="text-primary underline-offset-4 hover:underline"
+            >
+              {CONTACT_EMAIL}
+            </a>
           </p>
         </div>
       </div>

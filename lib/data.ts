@@ -657,12 +657,9 @@ export const FOUNDER_SECTION = {
   title: "Qui est",
   title_accent: "derrière.",
   quote:
-    "J'ai passé douze ans à construire des interfaces pour Chanel, Fnac Darty ou Prisma Media. Aujourd'hui, mes propres outils, je les construis moi-même. Et c'est moi qui mène chaque audit : vous parlez à celui qui construira le vôtre.",
-  signature: "Adrien Vidal · fondateur de Viloris · contact@viloris.io",
-  tools:
-    "Construit maison et utilisé tous les jours : Cockpit · Viloris Studio · Job Finder · Bookvox",
+    "Pendant douze ans, j'ai construit des interfaces pour Chanel, Fnac Darty ou Prisma Media. Aujourd'hui, ma propre entreprise tourne sur un outil que j'ai construit : dossiers clients, tâches, comptabilité, banque. C'est moi qui mène chaque audit : vous parlez à celui qui construira le vôtre.",
+  signature: "Adrien Vidal · fondateur de Viloris",
 };
-
 export const AUDIT = {
   title: "Parlons de",
   title_accent: "votre entreprise.",
