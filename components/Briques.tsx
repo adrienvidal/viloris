@@ -71,7 +71,7 @@ function Panel({ b }: { b: Brique }) {
 }
 
 const panelBox =
-  "rounded-t-[4px] rounded-b-[14px] border border-t-2 border-border border-t-primary bg-card";
+  "rounded-t-none rounded-b-[14px] border border-t-2 border-border border-t-primary bg-card";
 
 export function Briques() {
   const [i, setI] = useState(0);
