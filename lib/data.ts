@@ -39,7 +39,7 @@ export const HERO = {
     "répond à vos clients.",
     "décroche votre téléphone.",
     "relance vos factures.",
-    "trouve vos prochains clients.",
+    "trouve vos clients.",
   ],
   description:
     "Pendant que vous êtes en rendez-vous, sur un dossier ou au téléphone. Chaque outil est construit pour votre entreprise, se branche sur vos logiciels et vous montre ce qui attend votre décision.",
