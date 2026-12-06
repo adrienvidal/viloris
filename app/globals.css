@@ -203,3 +203,21 @@
     animation: none;
   }
 }
+@keyframes hero-word {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-word {
+  animation: hero-word 0.35s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-word {
+    animation: none;
+  }
+}

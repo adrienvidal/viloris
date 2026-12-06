@@ -1,45 +1,34 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { CTA_LABEL, HERO } from "@/lib/data";
 import { useContactModal } from "@/lib/contact-modal-context";
 import { HeroNotifications } from "@/components/HeroNotifications";
 
-/* Fin du titre qui change toutes les 3 s ; immobile si le visiteur demande moins d'animations */
-function RotatingEnd() {
-  const [i, setI] = useState(0);
-  const [out, setOut] = useState(false);
-
-  useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let swap: ReturnType<typeof setTimeout>;
-    const id = setInterval(() => {
-      setOut(true);
-      swap = setTimeout(() => {
-        setI((n) => (n + 1) % HERO.rotating.length);
-        setOut(false);
-      }, 350);
-    }, 3200);
-    return () => {
-      clearInterval(id);
-      clearTimeout(swap);
-    };
-  }, []);
-
+/* Title ending in step with the notification feed: one ending per notification,
+   then it stays on the last one. */
+function TitleEnd({ step }: { step: number }) {
+  const current = Math.min(step, HERO.rotating.length) - 1;
+  // All endings share one grid cell, so the title keeps the height of the longest one.
   return (
-    <span
-      className={`inline-block text-primary transition-[opacity,transform] duration-300 ${
-        out ? "translate-y-2 opacity-0" : ""
-      }`}
-    >
-      {HERO.rotating[i]}
+    <span className="grid text-primary">
+      {HERO.rotating.map((end, i) => (
+        <span
+          key={end}
+          aria-hidden={i !== current}
+          className={`col-start-1 row-start-1 ${i === current ? "hero-word" : "invisible"}`}
+        >
+          {end}
+        </span>
+      ))}
     </span>
   );
 }
 
 export function Hero() {
   const { openModal } = useContactModal();
+  const [step, setStep] = useState(1);
 
   return (
     <section id="top" className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-20">
@@ -51,7 +40,7 @@ export function Hero() {
         <div>
           <h1 className="mb-6 min-h-[2.1em] font-display text-[min(7.6vw,2.25rem)] sm:text-[clamp(2.25rem,3.6vw,3.2rem)] font-medium leading-[1.04] tracking-[-0.03em]">
             <span className="block">{HERO.headline}</span>
-            <RotatingEnd />
+            <TitleEnd step={step} />
           </h1>
           <p className="mb-8 max-w-[54ch] text-lg text-muted-foreground">{HERO.description}</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
@@ -88,7 +77,7 @@ export function Hero() {
           </ul>
         </div>
 
-        <HeroNotifications />
+        <HeroNotifications step={step} setStep={setStep} />
       </div>
     </section>
   );

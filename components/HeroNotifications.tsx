@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { HERO_FEED } from "@/lib/data";
 
-const STEP_MS = 800;
+const STEP_MS = 600;
 const NOTIFS = HERO_FEED.notifications;
 const LAST_STEP = NOTIFS.length + 1; // the summary card comes after the notifications
 
@@ -17,9 +17,14 @@ function depthClass(depth: number, done: boolean) {
 
 /* Hero visual: the Journee day as notifications that drop in one after another,
    once, when the block comes into view. Static if the visitor asks for less motion. */
-export function HeroNotifications() {
+export function HeroNotifications({
+  step,
+  setStep,
+}: {
+  step: number;
+  setStep: (step: number) => void;
+}) {
   const ref = useRef<HTMLDivElement>(null);
-  const [step, setStep] = useState(1);
 
   useEffect(() => {
     const el = ref.current;
@@ -34,14 +39,14 @@ export function HeroNotifications() {
           timers.push(setTimeout(() => setStep(i), reduce ? 0 : (i - 1) * STEP_MS));
         }
       },
-      { threshold: 0.4 },
+      { threshold: 0.7 },
     );
     io.observe(el);
     return () => {
       io.disconnect();
       timers.forEach(clearTimeout);
     };
-  }, []);
+  }, [setStep]);
 
   const shown = Math.min(step, NOTIFS.length);
   const done = step >= LAST_STEP;
@@ -53,7 +58,7 @@ export function HeroNotifications() {
         ref={ref}
         role="img"
         aria-label={`${HERO_FEED.label} : ${summary.recap}. ${summary.time}, ${summary.before} ${summary.strong}.`}
-        className="flex h-[420px] flex-col gap-3.5 overflow-hidden rounded-3xl border border-border bg-surface bg-[radial-gradient(80%_70%_at_100%_0%,rgba(96,167,214,.16),transparent_60%)] p-4 sm:h-[510px] sm:p-6"
+        className="flex h-[420px] flex-col gap-3.5 overflow-hidden rounded-3xl border border-border bg-surface bg-[radial-gradient(80%_70%_at_100%_0%,rgba(96,167,214,.16),transparent_60%)] p-4 sm:h-[470px] sm:p-6"
       >
         <div aria-hidden="true" className="flex items-center justify-between text-[13px]">
           <span className="flex items-center gap-2 font-medium">
@@ -107,14 +112,7 @@ export function HeroNotifications() {
             )}
         </div>
       </div>
-      <div className="flex justify-between gap-3 text-xs text-muted-foreground">
-        <a
-          href={summary.href}
-          className={`font-semibold text-primary transition-opacity duration-500 ${done ? "opacity-100" : "opacity-0"}`}
-          tabIndex={done ? 0 : -1}
-        >
-          {summary.link}
-        </a>
+      <div className="flex justify-end text-xs text-muted-foreground">
         <span>{HERO_FEED.sample}</span>
       </div>
     </div>

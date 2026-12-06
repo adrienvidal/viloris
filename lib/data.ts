@@ -34,11 +34,12 @@ export const CTA_LABEL = "Réserver mon audit gratuit · 30 min";
 // Contenu validé sur la maquette Claude Design du 29/11/2026 (modèle vtensor.ai)
 export const HERO = {
   headline: "Un outil sur-mesure qui",
+  // One ending per hero notification, shown in step with it (same order).
   rotating: [
-    "relance vos clients.",
-    "suit vos échéances.",
-    "range vos mails.",
-    "prépare vos devis.",
+    "répond à vos clients.",
+    "décroche votre téléphone.",
+    "relance vos factures.",
+    "trouve vos prochains clients.",
   ],
   description:
     "Pendant que vous êtes en rendez-vous, sur un dossier ou au téléphone. Chaque outil est construit pour votre entreprise, se branche sur vos logiciels et vous montre ce qui attend votre décision.",
@@ -93,8 +94,6 @@ export const HERO_FEED = {
     before: "Tout est fait, sauf",
     strong: "2 décisions pour vous",
     recap: "9 mails · 3 appels · 4 relances · 27 prospects",
-    link: "Voir la journée ↓",
-    href: "#journee",
   },
   sample: "Données d'exemple",
 };
