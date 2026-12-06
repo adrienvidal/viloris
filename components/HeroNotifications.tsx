@@ -1,22 +1,20 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { HERO_FEED } from "@/lib/data";
 
-const STEP_MS = 600;
 const NOTIFS = HERO_FEED.notifications;
 const LAST_STEP = NOTIFS.length + 1; // the summary card comes after the notifications
+// When each step starts (ms): the notifications speed up a little, then a pause before the summary.
+const STEP_AT = [550, 1000, 1400, 2100];
+const VISIBLE = 3; // cards readable at once, summary included
 
-/* Older cards shrink a little; past two levels back they fold away. */
-function depthClass(depth: number, done: boolean) {
-  if (depth <= 0) return "max-h-52 py-3.5 opacity-100";
-  if (depth === 1) return `max-h-52 py-3.5 scale-[.97] ${done ? "opacity-100" : "opacity-85"}`;
-  if (depth === 2) return `max-h-52 py-3.5 scale-[.94] ${done ? "opacity-100" : "opacity-60"}`;
-  return "max-h-0 scale-90 border-0 py-0 opacity-0";
-}
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+const MOVE = { duration: 0.5, ease: EASE_OUT };
 
 /* Hero visual: the Journee day as notifications that drop in one after another,
-   once, when the block comes into view. Static if the visitor asks for less motion. */
+   once, when the block comes into view. Older cards slide down, then fade out. */
 export function HeroNotifications({
   step,
   setStep,
@@ -25,19 +23,21 @@ export function HeroNotifications({
   setStep: (step: number) => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const timers: ReturnType<typeof setTimeout>[] = [];
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const io = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
         io.disconnect();
-        for (let i = 2; i <= LAST_STEP; i++) {
-          timers.push(setTimeout(() => setStep(i), reduce ? 0 : (i - 1) * STEP_MS));
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          setStep(LAST_STEP);
+          return;
         }
+        STEP_AT.forEach((at, i) => timers.push(setTimeout(() => setStep(i + 2), at)));
       },
       { threshold: 0.7 },
     );
@@ -51,6 +51,14 @@ export function HeroNotifications({
   const shown = Math.min(step, NOTIFS.length);
   const done = step >= LAST_STEP;
   const { summary } = HERO_FEED;
+  // Newest first; past VISIBLE cards, the oldest leave the stack.
+  const cards = NOTIFS.slice(0, shown)
+    .reverse()
+    .slice(0, done ? VISIBLE - 1 : VISIBLE);
+  const offset = done ? 1 : 0;
+
+  const enter = reduce ? { opacity: 0 } : { opacity: 0, y: -16, scale: 0.98 };
+  const exit = reduce ? { opacity: 0 } : { opacity: 0, scale: 0.95 };
 
   return (
     <div className="grid gap-2.5">
@@ -70,46 +78,59 @@ export function HeroNotifications({
           <span className="text-muted-foreground">{HERO_FEED.when}</span>
         </div>
 
-        <div aria-hidden="true" className="flex flex-col gap-3">
-          {done && (
-            <div className="hero-glow flex flex-col gap-2.5 rounded-2xl border border-primary/55 bg-primary/12 px-[18px] py-4">
-              <span className="text-[15px]">
-                <b className="font-display font-medium text-primary">{summary.time}</b> ·{" "}
-                {summary.before} <b className="font-semibold">{summary.strong}</b>.
-              </span>
-              <span className="text-[13px] text-muted-foreground">{summary.recap}</span>
-            </div>
-          )}
-          {NOTIFS.map((x, i) => ({ ...x, i }))
-            .reverse()
-            .map((x) =>
-              x.i < shown ? (
-                <div key={x.brique} className="hero-drop">
-                  <div
-                    className={`origin-top overflow-hidden rounded-2xl border border-[#2b3036] bg-[#1d2126]/95 px-[18px] shadow-[0_18px_40px_rgba(0,0,0,.45)] transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${depthClass(
-                      shown - 1 - x.i + (done ? 1 : 0),
-                      done,
-                    )}`}
-                  >
-                    <div className="flex items-center gap-2 text-xs tracking-[.06em] text-muted-foreground uppercase">
-                      <span className={`size-[7px] rounded-full ${x.dot}`} />
-                      {x.brique}
-                    </div>
-                    <div className="mt-1.5 flex items-baseline gap-2.5">
-                      <span className="font-display text-[26px] leading-none sm:text-[32px] font-medium text-primary tabular-nums">
-                        {x.n}
-                      </span>
-                      <span className="font-display text-base font-medium sm:text-[19px]">
-                        {x.label}
-                      </span>
-                    </div>
-                    <p className="mt-1 hidden text-sm leading-snug text-muted-foreground sm:block">
-                      {x.text}
-                    </p>
-                  </div>
-                </div>
-              ) : null,
+        <div aria-hidden="true" className="relative flex flex-col gap-3">
+          <AnimatePresence initial={false} mode="popLayout">
+            {done && (
+              <motion.div
+                key="summary"
+                layout={!reduce}
+                initial={enter}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={MOVE}
+                className="hero-glow flex flex-col gap-2.5 rounded-2xl border border-primary/55 bg-primary/12 px-[18px] py-4"
+              >
+                <span className="text-[15px]">
+                  <b className="font-display font-medium text-primary">{summary.time}</b> ·{" "}
+                  {summary.before} <b className="font-semibold">{summary.strong}</b>.
+                </span>
+                <span className="text-[13px] text-muted-foreground">{summary.recap}</span>
+              </motion.div>
             )}
+            {cards.map((x, i) => {
+              const depth = i + offset;
+              return (
+                <motion.div
+                  key={x.brique}
+                  layout={reduce ? false : "position"}
+                  initial={enter}
+                  animate={{
+                    opacity: done || depth === 0 ? 1 : depth === 1 ? 0.85 : 0.6,
+                    y: 0,
+                    scale: reduce ? 1 : [1, 0.97, 0.94][depth],
+                  }}
+                  exit={exit}
+                  transition={MOVE}
+                  className="origin-top rounded-2xl border border-[#2b3036] bg-[#1d2126]/95 px-[18px] py-3.5 shadow-[0_18px_40px_rgba(0,0,0,.45)]"
+                >
+                  <div className="flex items-center gap-2 text-xs tracking-[.06em] text-muted-foreground uppercase">
+                    <span className={`size-[7px] rounded-full ${x.dot}`} />
+                    {x.brique}
+                  </div>
+                  <div className="mt-1.5 flex items-baseline gap-2.5">
+                    <span className="font-display text-[26px] leading-none font-medium text-primary tabular-nums sm:text-[32px]">
+                      {x.n}
+                    </span>
+                    <span className="font-display text-base font-medium sm:text-[19px]">
+                      {x.label}
+                    </span>
+                  </div>
+                  <p className="mt-1 hidden text-sm leading-snug text-muted-foreground sm:block">
+                    {x.text}
+                  </p>
+                </motion.div>
+              );
+            })}
+          </AnimatePresence>
         </div>
       </div>
       <div className="flex justify-end text-xs text-muted-foreground">

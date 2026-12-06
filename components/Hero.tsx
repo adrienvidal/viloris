@@ -17,7 +17,13 @@ function TitleEnd({ step }: { step: number }) {
         <span
           key={end}
           aria-hidden={i !== current}
-          className={`col-start-1 row-start-1 ${i === current ? "hero-word" : "invisible"}`}
+          className={`col-start-1 row-start-1 transition-[opacity,translate,filter] duration-[350ms] ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:translate-none motion-reduce:blur-none ${
+            i === current
+              ? "opacity-100"
+              : i < current
+                ? "-translate-y-2 opacity-0 blur-[2px]"
+                : "translate-y-2 opacity-0 blur-[2px]"
+          }`}
         >
           {end}
         </span>
