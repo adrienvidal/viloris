@@ -1,70 +1,133 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { REALISATION } from "@/lib/data";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { REALISATION as R } from "@/lib/data";
 
-// Les trois captures en éventail : en haut à gauche, à droite, puis devant en bas
-const SHOT_POSITIONS = [
-  "top-0 left-0 w-[66%]",
-  "top-[16%] right-0 w-[66%]",
-  "bottom-0 left-[12%] w-[60%]",
-];
+const label = "font-mono text-[10.5px] tracking-[0.12em] text-muted-foreground uppercase";
+const arrow =
+  "grid h-11 w-11 cursor-pointer place-items-center rounded-lg border border-border text-muted-foreground transition-colors hover:text-foreground";
 
 export function Realisation() {
+  const [i, setI] = useState(0);
+  const c = R.clients[i];
+  const many = R.clients.length > 1;
+  const go = (d: number) => setI((i + d + R.clients.length) % R.clients.length);
+
   return (
     <section id="realisation" className="border-t border-border py-24 md:py-28">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="mb-14 grid items-end gap-6 md:grid-cols-[1.2fr_1fr]">
+        <div className="mb-10 grid items-end gap-6 md:mb-14 md:grid-cols-[1.2fr_1fr] md:gap-14">
           <h2 className="section-title">
-            {REALISATION.title} <span className="text-primary">{REALISATION.title_accent}</span>
+            {R.title} <span className="text-primary">{R.title_accent}</span>
           </h2>
-          <p className="text-muted-foreground">{REALISATION.intro}</p>
+          <p className="text-muted-foreground md:text-[17px]">{R.intro}</p>
         </div>
 
-        <div className="grid gap-10 rounded-2xl border border-border bg-surface p-6 md:grid-cols-[240px_1fr] md:gap-11 md:p-10">
-          <div className="grid content-start gap-3 border-b border-border pb-6 md:border-r md:border-b-0 md:pr-7 md:pb-0">
-            <b className="font-display text-lg font-medium">{REALISATION.person}</b>
-            <span className="text-sm text-muted-foreground">{REALISATION.role}</span>
-            <span className="font-display text-xl font-semibold tracking-[.02em] text-[#d8d1c9]">
-              SERRE
-            </span>
-            <span className="border-t border-border pt-3 text-[13px] text-muted-foreground">
-              {REALISATION.tool}
-            </span>
+        <div
+          aria-live="polite"
+          className="grid overflow-hidden rounded-2xl border border-border bg-card lg:grid-cols-[320px_minmax(0,1fr)]"
+        >
+          <div className="flex flex-col gap-5 border-b border-border px-5 py-6 sm:px-8 sm:py-9 lg:border-r lg:border-b-0">
+            <div className="flex items-center gap-3.5">
+              {c.photo && (
+                <Image
+                  src={c.photo}
+                  alt=""
+                  width={60}
+                  height={60}
+                  className="h-[60px] w-[60px] rounded-full object-cover"
+                />
+              )}
+              <div>
+                <p className="font-semibold">{c.person}</p>
+                <p className="mt-0.5 text-sm text-muted-foreground">{c.role}</p>
+              </div>
+            </div>
+            {c.logo && (
+              <div className="border-t border-border pt-5">
+                <Image
+                  src={c.logo}
+                  alt={c.company}
+                  width={150}
+                  height={44}
+                  className="h-11 w-auto"
+                />
+                <p className="mt-3 text-sm text-muted-foreground">{c.sector}</p>
+              </div>
+            )}
+            <div className="border-t border-border pt-5">
+              <p className={label}>{R.bricks_label}</p>
+              <p className="mt-2 text-[15px]">{c.bricks}</p>
+              <p className="mt-1 text-sm leading-normal text-muted-foreground">{c.detail}</p>
+            </div>
             <Link
-              href={REALISATION.link.href}
-              className="mt-2 text-[15px] font-medium hover:text-primary"
+              href={c.link.href}
+              className="flex min-h-11 items-center text-[15px] font-medium hover:text-primary lg:mt-auto"
             >
-              {REALISATION.link.label}
+              {c.link.label}
             </Link>
           </div>
-          <div>
-            {REALISATION.quote && (
-              <blockquote className="mb-7 font-display text-[clamp(1.375rem,2.3vw,1.75rem)] leading-snug">
-                « {REALISATION.quote} »
+
+          <div className="flex min-w-0 flex-col justify-center gap-3 px-5 pt-5 pb-5 sm:px-9 sm:pt-8 sm:pb-6">
+            {c.quote ? (
+              <blockquote className="font-display text-[clamp(1.375rem,2.3vw,1.875rem)] leading-snug text-balance">
+                « {c.quote} »
               </blockquote>
-            )}
-            <figure className="m-0">
-              <div className="relative aspect-[16/11]">
-                {REALISATION.images.map((img, n) => (
+            ) : (
+              <figure className="m-0">
+                <div className="overflow-hidden rounded-[10px] border border-border bg-[#f4f5f7] shadow-[0_24px_50px_-24px_rgba(0,0,0,.8)]">
                   <Image
-                    key={img.src}
-                    src={img.src}
-                    alt={img.alt}
-                    width={1440}
-                    height={900}
-                    sizes="(max-width: 768px) 70vw, 560px"
-                    className={`absolute h-auto rounded-[10px] border border-border shadow-[0_30px_60px_-20px_rgba(0,0,0,.8)] ${SHOT_POSITIONS[n]}`}
+                    {...c.shots.header}
+                    unoptimized
+                    className="hidden h-auto w-full border-b border-[#dfe2e6] sm:block"
                   />
-                ))}
-              </div>
-              <figcaption className="mt-3 text-right text-xs text-muted-foreground">
-                {REALISATION.caption}
-              </figcaption>
-            </figure>
+                  {/* On phones the focus shot keeps its left part at near full size */}
+                  <div className="flex justify-start pt-2 pb-1 sm:justify-center">
+                    <Image
+                      {...c.shots.focus}
+                      unoptimized
+                      className="h-auto w-[440px] max-w-none sm:w-[606px] sm:max-w-full"
+                    />
+                  </div>
+                </div>
+                <figcaption className="mt-2.5 flex flex-wrap justify-between gap-x-4 gap-y-1 text-[13px] text-muted-foreground">
+                  <span className="hidden sm:inline">{c.shots.label}</span>
+                  <span>{R.caption}</span>
+                </figcaption>
+              </figure>
+            )}
           </div>
         </div>
+
+        {many && (
+          <div className="mt-6 flex items-center justify-between gap-4">
+            <ul className="flex gap-6">
+              {R.clients.map((x, n) => (
+                <li
+                  key={x.company}
+                  className={`border-t-2 pt-2.5 font-mono text-[11px] tracking-[0.12em] uppercase ${
+                    n === i
+                      ? "border-primary text-foreground"
+                      : "border-border text-muted-foreground"
+                  }`}
+                >
+                  {x.company}
+                </li>
+              ))}
+            </ul>
+            <div className="flex gap-2">
+              <button type="button" onClick={() => go(-1)} aria-label={R.prev} className={arrow}>
+                <ArrowLeft className="h-4 w-4" />
+              </button>
+              <button type="button" onClick={() => go(1)} aria-label={R.next} className={arrow}>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

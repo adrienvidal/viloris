@@ -406,31 +406,45 @@ export const BRIQUES: {
 ];
 
 export const REALISATION = {
-  title: "Notre réalisation la plus aboutie :",
-  title_accent: "le CRM du Cabinet Serre.",
+  title: "Le Cabinet Serre travaille déjà",
+  title_accent: "avec le sien.",
   intro:
     "Un cabinet d'expertise comptable travaille chaque jour avec son outil. Nous construisons le même niveau de détail pour votre métier.",
-  person: "Clément Serre",
-  role: "Expert-comptable, Cabinet Serre",
-  tool: "Son outil : dossiers, échéances TVA, lettres de mission, historique",
-  // Citation à recueillir auprès de Clément Serre : la section l'affiche quand elle est renseignée
-  quote: "",
-  link: { label: "Voir le CRM pour cabinets comptables →", href: "/cabinets-comptables" },
-  images: [
+  bricks_label: "Brique en place",
+  caption: "Captures réelles, données fictives",
+  prev: "Réalisation précédente",
+  next: "Réalisation suivante",
+  // One entry per client. Arrows show from two clients on.
+  // Empty photo, logo or quote: the block stays hidden. With a quote, it replaces the screenshots.
+  clients: [
     {
-      src: "/realisations/serre-dossiers.png",
-      alt: "Liste des dossiers clients du cabinet (données fictives)",
-    },
-    {
-      src: "/realisations/serre-matrice-tva.png",
-      alt: "Matrice des déclarations de TVA de l'année (données fictives)",
-    },
-    {
-      src: "/realisations/serre-fiche-dossier.png",
-      alt: "Fiche d'un dossier client avec ses échéances (données fictives)",
+      person: "Clément Serre",
+      role: "Expert-comptable, Cabinet Serre",
+      company: "Cabinet Serre",
+      sector: "Expertise comptable",
+      photo: "",
+      logo: "",
+      bricks: "Suivi des dossiers",
+      detail: "Dossiers, échéances TVA, lettres de mission, historique",
+      quote: "",
+      link: { label: "Voir le CRM pour cabinets comptables →", href: "/cabinets-comptables" },
+      shots: {
+        header: {
+          src: "/realisations/serre-entete.png",
+          alt: "En-tête de la fiche dossier Carrosserie Martineau : clôture, réviseur, régime TVA, honoraires (données fictives)",
+          width: 1264,
+          height: 112,
+        },
+        focus: {
+          src: "/realisations/serre-echeances.png",
+          alt: "Prochaines échéances du dossier : acompte d'IS, solde de CFE, TVA de novembre (données fictives)",
+          width: 606,
+          height: 235,
+        },
+        label: "Fiche d'un dossier client, dans l'outil du cabinet",
+      },
     },
   ],
-  caption: "Captures réelles, données fictives",
 };
 
 export const PARTOUT = {
