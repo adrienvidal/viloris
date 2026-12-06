@@ -633,7 +633,7 @@ export const FAQ = [
   },
   {
     q: "Suis-je engagé sur une durée ?",
-    a: "L'outil vous appartient une fois livré. Le suivi mensuel est sans engagement.",
+    a: "L'outil vous appartient une fois livré. Le suivi mensuel est sans engagement de durée : vous l'arrêtez quand vous voulez, avec un mois de préavis.",
   },
   {
     q: "Que se passe-t-il si l'outil fait une erreur ?",
@@ -641,7 +641,7 @@ export const FAQ = [
   },
   {
     q: "Nos données sont-elles vraiment en sécurité ?",
-    a: "Elles sont hébergées en Europe, chaque collaborateur ne voit que son périmètre, et elles ne servent jamais à entraîner une IA.",
+    a: "Elles sont hébergées dans l'Union européenne, sur des comptes ouverts à votre nom. Chaque collaborateur ne voit que son périmètre, et elles n'entraînent jamais aucun modèle.",
   },
   {
     q: "Comment fonctionne la tarification ?",
