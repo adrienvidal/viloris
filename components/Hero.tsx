@@ -32,6 +32,27 @@ function TitleEnd({ step }: { step: number }) {
   );
 }
 
+/* Reassurance points: under the buttons on desktop, under the notifications on phones and tablets
+   so the hook sits higher on small screens. */
+function Reassure({ className }: { className: string }) {
+  return (
+    <ul className={`flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground ${className}`}>
+      {HERO.reassure.map((r) => (
+        <li key={r.label} className="flex items-center gap-2">
+          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary" />
+          {r.href ? (
+            <a href={r.href} className="underline-offset-4 hover:text-foreground hover:underline">
+              {r.label}
+            </a>
+          ) : (
+            r.label
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function Hero() {
   const { openModal } = useContactModal();
   const [step, setStep] = useState(1);
@@ -42,7 +63,7 @@ export function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_65%_at_78%_35%,rgba(96,167,214,.10),transparent_70%)] [mask-image:linear-gradient(to_bottom,black_70%,transparent)]"
       />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 md:px-8 lg:grid-cols-2 lg:gap-20">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-5 md:px-8 lg:grid-cols-2 lg:gap-20">
         <div>
           <h1 className="mb-6 min-h-[2.1em] font-display text-[min(7.6vw,2.25rem)] sm:text-[clamp(2.25rem,3.6vw,3.2rem)] font-medium leading-[1.04] tracking-[-0.03em]">
             <span className="block">{HERO.headline}</span>
@@ -64,26 +85,13 @@ export function Hero() {
               {HERO.secondary.label}
             </a>
           </div>
-          <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
-            {HERO.reassure.map((r) => (
-              <li key={r.label} className="flex items-center gap-2">
-                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary" />
-                {r.href ? (
-                  <a
-                    href={r.href}
-                    className="underline-offset-4 hover:text-foreground hover:underline"
-                  >
-                    {r.label}
-                  </a>
-                ) : (
-                  r.label
-                )}
-              </li>
-            ))}
-          </ul>
+          <Reassure className="mt-7 hidden lg:flex" />
         </div>
 
-        <HeroNotifications step={step} setStep={setStep} />
+        <div>
+          <HeroNotifications step={step} setStep={setStep} />
+          <Reassure className="mt-6 flex lg:hidden" />
+        </div>
       </div>
     </section>
   );
