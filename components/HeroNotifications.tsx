@@ -112,7 +112,7 @@ export function HeroNotifications({
                   }}
                   exit={exit}
                   transition={MOVE}
-                  className="origin-top rounded-[14px] border border-[#2b3036] bg-[#1d2126]/95 px-4 py-3 shadow-[0_14px_32px_rgba(0,0,0,.4)]"
+                  className="origin-top rounded-[14px] border border-[#303a46] bg-[#1f2731]/95 px-4 py-3 shadow-[0_14px_32px_rgba(0,0,0,.4)]"
                 >
                   <div className="flex items-center justify-between gap-3 text-[11px] text-muted-foreground">
                     <span className="flex items-center gap-2 tracking-[.06em] uppercase">

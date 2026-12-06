@@ -31,7 +31,7 @@ export function Partout() {
           <div
             aria-label={phone.label}
             role="img"
-            className="w-full max-w-[310px] rounded-[40px] border border-[#2b3036] bg-[#0e0f11] p-3"
+            className="w-full max-w-[310px] rounded-[40px] border border-[#303a46] bg-[#0e0f11] p-3"
           >
             <div
               aria-hidden="true"
@@ -50,7 +50,7 @@ export function Partout() {
               {phone.pending.map((x) => (
                 <div
                   key={x.brique}
-                  className="grid gap-2.5 rounded-xl border border-[#2b3036] bg-[#1d2126] p-3"
+                  className="grid gap-2.5 rounded-xl border border-[#303a46] bg-[#1f2731] p-3"
                 >
                   <span
                     className={`flex items-center gap-1.5 text-[10.5px] uppercase tracking-[.06em] ${x.tone}`}

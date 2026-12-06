@@ -61,7 +61,7 @@ export function Hero() {
     <section id="top" className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-20">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_65%_at_78%_35%,rgba(96,167,214,.10),transparent_70%)] [mask-image:linear-gradient(to_bottom,black_70%,transparent)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_80%_10%,rgba(120,194,230,.26),transparent_65%),linear-gradient(180deg,#18222d,transparent)] [mask-image:linear-gradient(to_bottom,black_70%,transparent)]"
       />
       <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-5 md:px-8 lg:grid-cols-2 lg:gap-20">
         <div>

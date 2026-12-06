@@ -107,7 +107,7 @@ export function Tarifs() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-5 rounded-2xl border border-border bg-[#060606] px-8 py-7">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-5 rounded-2xl border border-border bg-[#0b0f14] px-8 py-7">
           <div>
             <span className="font-display text-sm text-muted-foreground">{TARIFS.band.kicker}</span>
             <h3 className="font-display text-2xl font-medium">{TARIFS.band.title}</h3>

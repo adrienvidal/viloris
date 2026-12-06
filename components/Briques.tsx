@@ -88,7 +88,10 @@ export function Briques() {
   };
 
   return (
-    <section id="outil" className="border-t border-border bg-surface py-24 md:py-28">
+    <section
+      id="outil"
+      className="border-t border-border bg-surface bg-[radial-gradient(45%_60%_at_100%_0%,rgba(96,167,214,.12),transparent_70%)] py-24 md:py-28"
+    >
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="mb-10 grid items-end gap-6 md:mb-14 md:grid-cols-[1.2fr_1fr] md:gap-14">
           <h2 className="section-title">
@@ -167,7 +170,7 @@ export function Briques() {
             <button
               type="button"
               onClick={openModal}
-              className="group flex min-h-16 w-full cursor-pointer items-center gap-4 border-b border-dashed border-[#3a352f] px-1 text-left lg:px-4"
+              className="group flex min-h-16 w-full cursor-pointer items-center gap-4 border-b border-dashed border-[#384350] px-1 text-left lg:px-4"
             >
               <Plus aria-hidden="true" className="h-4 w-4 shrink-0 text-primary" />
               <span className="font-display text-lg whitespace-nowrap text-primary">

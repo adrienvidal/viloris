@@ -38,7 +38,7 @@ export function CabinetPage() {
       <section className="relative overflow-hidden pt-28 pb-20 md:pt-36">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_65%_at_80%_30%,rgba(96,167,214,.10),transparent_70%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_80%_10%,rgba(120,194,230,.26),transparent_65%),linear-gradient(180deg,#18222d,transparent)]"
         />
         <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 md:px-8 lg:grid-cols-[.95fr_1.05fr]">
           <div>

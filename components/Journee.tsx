@@ -69,7 +69,7 @@ function CardBody({ m }: { m: JourneeMoment }) {
                 <span
                   aria-hidden="true"
                   className={`grid h-4 w-4 shrink-0 place-items-center rounded-full ${
-                    s.done ? "bg-[#7fc3a2]/15 text-[#9fd6bb]" : "border border-[#3a352f]"
+                    s.done ? "bg-[#7fc3a2]/15 text-[#9fd6bb]" : "border border-[#384350]"
                   }`}
                 >
                   {s.done && <Check className="h-2.5 w-2.5" strokeWidth={3} />}
@@ -142,7 +142,7 @@ function MomentCard({ m }: { m: JourneeMoment }) {
               className={`shrink-0 rounded-lg px-4 py-1.5 text-[13px] font-semibold ${
                 foot.action === "primary"
                   ? "bg-primary text-primary-foreground"
-                  : "border border-[#3a352f] text-foreground"
+                  : "border border-[#384350] text-foreground"
               }`}
             >
               {foot.right}
@@ -207,7 +207,7 @@ export function Journee() {
           <button
             type="button"
             onClick={() => setAll(true)}
-            className="mt-9 min-h-12 w-full cursor-pointer rounded-[10px] border border-[#3a352f] text-[15px] font-medium md:hidden"
+            className="mt-9 min-h-12 w-full cursor-pointer rounded-[10px] border border-[#384350] text-[15px] font-medium md:hidden"
           >
             {JOURNEE.more} ({hidden} moments)
           </button>
@@ -226,7 +226,7 @@ export function Journee() {
             {JOURNEE.evening.counts.map((c, i, list) => (
               <div
                 key={c.label}
-                className="flex flex-col-reverse justify-end border-t border-[#3a352f] pt-3"
+                className="flex flex-col-reverse justify-end border-t border-[#384350] pt-3"
               >
                 <dt className="mt-2 text-[13px] text-muted-foreground">{c.label}</dt>
                 <dd
