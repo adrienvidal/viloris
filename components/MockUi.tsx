@@ -7,7 +7,7 @@ import type { Chip, UiRow } from "@/lib/data";
 /* Petites interfaces d'exemple, réutilisées dans toute la page pour montrer l'outil en action */
 
 const CHIP: Record<Chip, string> = {
-  neutral: "bg-[#26231f] text-muted-foreground",
+  neutral: "bg-[#232b35] text-muted-foreground",
   info: "bg-primary/15 text-[#8cc3e6]",
   ok: "bg-[#7fc3a2]/15 text-[#9fd6bb]",
   alert: "bg-[#e59a8f]/15 text-[#e59a8f]",
@@ -28,9 +28,9 @@ export function MockCard({
 }) {
   return (
     <div
-      className={`overflow-hidden rounded-xl border border-[#2b3036] bg-[#16191d] shadow-[0_30px_60px_-24px_rgba(0,0,0,.75)] ${className}`}
+      className={`overflow-hidden rounded-xl border border-[#303a46] bg-[#16191d] shadow-[0_30px_60px_-24px_rgba(0,0,0,.75)] ${className}`}
     >
-      <div className="flex h-9 items-center justify-between gap-3 border-b border-[#2b3036] bg-[#1d2126] px-3.5 text-xs text-muted-foreground">
+      <div className="flex h-9 items-center justify-between gap-3 border-b border-[#303a46] bg-[#1f2731] px-3.5 text-xs text-muted-foreground">
         <span className="inline-flex items-center gap-2 font-medium text-foreground">
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary" />
           {title}
@@ -39,7 +39,7 @@ export function MockCard({
       </div>
       <div className="grid gap-2.5 px-4 py-3.5 text-[13.5px]">{children}</div>
       {foot && (
-        <div className="flex justify-between gap-3 border-t border-[#2b3036] px-4 py-2.5 text-xs text-muted-foreground">
+        <div className="flex justify-between gap-3 border-t border-[#303a46] px-4 py-2.5 text-xs text-muted-foreground">
           {foot}
         </div>
       )}
@@ -83,7 +83,7 @@ export function MockChecks({ items }: { items: { label: string; done: boolean }[
           <span
             aria-hidden="true"
             className={`mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full text-[10px] ${
-              c.done ? "bg-[#7fc3a2]/15 text-[#9fd6bb]" : "bg-[#26231f]"
+              c.done ? "bg-[#7fc3a2]/15 text-[#9fd6bb]" : "bg-[#232b35]"
             }`}
           >
             {c.done && <Check className="h-2.5 w-2.5" strokeWidth={3} />}
