@@ -68,7 +68,7 @@ export function HeroNotifications({
         ref={ref}
         role="img"
         aria-label={`${HERO_FEED.label} : ${summary.recap}. ${summary.time}, ${summary.before} ${summary.strong}.`}
-        className="flex h-[300px] flex-col gap-3.5 overflow-hidden rounded-3xl border border-border bg-surface bg-[radial-gradient(80%_70%_at_100%_0%,rgba(96,167,214,.16),transparent_60%)] p-4 sm:h-[360px] sm:p-6"
+        className="flex h-[280px] flex-col gap-3.5 overflow-hidden rounded-3xl border border-border bg-surface bg-[radial-gradient(80%_70%_at_100%_0%,rgba(96,167,214,.16),transparent_60%)] p-4 sm:h-[290px] sm:p-6"
       >
         <div aria-hidden="true" className="flex items-center justify-between text-[13px]">
           <span className="flex items-center gap-2 font-medium">
@@ -80,7 +80,7 @@ export function HeroNotifications({
           <span className="text-muted-foreground">{HERO_FEED.when}</span>
         </div>
 
-        <div aria-hidden="true" className="relative flex flex-col gap-3">
+        <div aria-hidden="true" className="relative flex flex-col gap-2.5">
           <AnimatePresence initial={false} mode="popLayout">
             {done && (
               <motion.div
@@ -89,13 +89,13 @@ export function HeroNotifications({
                 initial={enter}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={MOVE}
-                className="hero-glow flex flex-col gap-2.5 rounded-2xl border border-primary/55 bg-primary/12 px-[18px] py-4"
+                className="hero-glow flex flex-col gap-1 rounded-[14px] border border-primary/55 bg-primary/12 px-4 py-3"
               >
-                <span className="text-[15px]">
+                <span className="text-sm">
                   <b className="font-display font-medium text-primary">{summary.time}</b> ·{" "}
                   {summary.before} <b className="font-semibold">{summary.strong}</b>.
                 </span>
-                <span className="text-[13px] text-muted-foreground">{summary.recap}</span>
+                <span className="text-xs text-muted-foreground">{summary.recap}</span>
               </motion.div>
             )}
             {cards.map((x, i) => {
@@ -112,23 +112,24 @@ export function HeroNotifications({
                   }}
                   exit={exit}
                   transition={MOVE}
-                  className="origin-top rounded-2xl border border-[#2b3036] bg-[#1d2126]/95 px-[18px] py-3.5 shadow-[0_18px_40px_rgba(0,0,0,.45)]"
+                  className="origin-top rounded-[14px] border border-[#2b3036] bg-[#1d2126]/95 px-4 py-3 shadow-[0_14px_32px_rgba(0,0,0,.4)]"
                 >
-                  <div className="flex items-center gap-2 text-xs tracking-[.06em] text-muted-foreground uppercase">
-                    <span className={`size-[7px] rounded-full ${x.dot}`} />
-                    {x.brique}
+                  <div className="flex items-center justify-between gap-3 text-[11px] text-muted-foreground">
+                    <span className="flex items-center gap-2 tracking-[.06em] uppercase">
+                      <span className={`size-1.5 rounded-full ${x.dot}`} />
+                      {x.brique}
+                    </span>
+                    <span>{depth === 0 ? HERO_FEED.now : HERO_FEED.earlier}</span>
                   </div>
-                  <div className="mt-1.5 flex items-baseline gap-2.5">
-                    <span className="font-display text-[26px] leading-none font-medium text-primary tabular-nums sm:text-[32px]">
+                  <div className="mt-1 flex items-baseline gap-1.5">
+                    <span className="font-display text-xl leading-none font-medium text-primary tabular-nums">
                       {x.n}
                     </span>
-                    <span className="font-display text-base font-medium sm:text-[19px]">
+                    <span className="font-display text-base font-medium sm:text-[17px]">
                       {x.label}
                     </span>
                   </div>
-                  <p className="mt-1 hidden text-sm leading-snug text-muted-foreground sm:block">
-                    {x.text}
-                  </p>
+                  <p className="mt-0.5 truncate text-[13px] text-muted-foreground">{x.text}</p>
                 </motion.div>
               );
             })}

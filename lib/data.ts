@@ -59,6 +59,8 @@ export const HERO_FEED = {
   app: "Votre outil",
   initial: "J",
   when: "aujourd'hui",
+  now: "à l'instant",
+  earlier: "il y a 2 min",
   notifications: [
     {
       brique: "Réponses aux clients",
