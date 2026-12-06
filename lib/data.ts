@@ -689,6 +689,33 @@ export const CABINET = {
     title: "Une journée au cabinet,",
     title_accent: "avec lui.",
     intro: "Exemple : un cabinet de six collaborateurs.",
+    moments: [
+      {
+        time: "08 h 50",
+        quote: "Il manque encore les relevés de la pharmacie.",
+        what: "La relance est partie à 7 h, avec un lien pour déposer les pièces.",
+      },
+      {
+        time: "10 h 30",
+        quote: "La TVA de qui, ce mois-ci ?",
+        what: "Le calendrier se remplit tout seul, dossier par dossier.",
+      },
+      {
+        time: "13 h 15",
+        quote: "Trois mails du même client. Lequel est urgent ?",
+        what: "Chaque mail est classé dans le bon dossier, l'urgent remonte en tête.",
+      },
+      {
+        time: "16 h 00",
+        quote: "Un client appelle : où en est mon bilan ?",
+        what: "La réponse est sur sa fiche, en dix secondes.",
+      },
+      {
+        time: "17 h 40",
+        quote: "Un nouveau client, et toute la paperasse qui va avec.",
+        what: "Le dossier se crée, la lettre de mission part en signature.",
+      },
+    ],
   },
   fonctions: {
     title: "Ce qu'il fait",
