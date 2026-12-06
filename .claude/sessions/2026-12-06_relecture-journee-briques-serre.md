@@ -3,9 +3,9 @@
 ## Reprise
 
 ```
-✅ Fait      Journée type, briques et Serre refaites et fusionnées dans dev (PR #35 à #39)
-⛔ Bloqué    Prix d'entrée par brique, citation, photo et logo Serre (Adrien)
-🎯 Priorité  Relire « Outil sur téléphone » (débordement à 320 px), puis étapes et tarifs
+✅ Fait      Relecture de dev finie, haut de page animé, site en bleu nuit, écran CRM (PR #41 à #55)
+⛔ Bloqué    Accord photo de Clément Serre, sa citation et le logo du cabinet (Adrien)
+🎯 Priorité  Adrien relit dev sur ordinateur et téléphone, puis accord pour la mise en prod
 ```
 
 ## Réalisé
@@ -34,32 +34,63 @@
   sessions des 28 et 29/11 et dans le backlog).
 - Backlog : « Captures du CRM Serre à remettre » fait (captures de nouveau sur l'accueil).
 
+## Réalisé, suite (soirée du 06/12, jusqu'au 07/12)
+
+- **Blocker levé** : faits de sécurité, tirés des DPA Serre et Pyrène (projet brain), validés
+  comme promesse pour tous les clients.
+- **Blocker levé** : « suivi sans engagement » réglé d'après le contrat de maintenance Pyrène
+  (reconduction mensuelle, préavis d'un mois). Prix planchers confirmés : dès 3 500 € HT, dès
+  140 € HT / mois.
+- **Relecture de dev terminée**, même méthode (vtensor, proposition, maquette, code) :
+  - Outil sur téléphone (PR #41) : téléphone qui tient à 320 px, tableau de bord du soir.
+  - Étapes (PR #42) : « En quatre étapes, votre outil au travail. ».
+  - Tarifs (PR #43) : section masquée (`SHOW_TARIFS = false`), lien du menu et « Dès 3 500 € HT »
+    du haut de page conditionnés. Maquette gardée pour plus tard.
+  - Sécurité (PR #44) : quatre garanties tirées des DPA.
+  - FAQ (PR #45) : réponses sécurité et engagement alignées sur les contrats.
+  - Fondateur (PR #46) : nouvelle citation, signature, lien mail.
+  - Audit (PR #47) : parle de briques, mail cliquable.
+  - Page cabinets (PR #48) : réponse sur le secret professionnel alignée. Pas de refonte.
+  - Bilan du soir (PR #49) : carte sombre avec halo bleu (piste A), à la place du fond blanc.
+- **Haut de page** (PR #50, #51, #53) : les onglets métiers et le cadre photo vide sont remplacés
+  par des notifications qui tombent en boucle (9 mails, 3 appels, 4 relances, 27 prospects, puis
+  le bilan de 19 h 30). Deux cartes au plus, 2,2 s par notification, pause hors écran, rien ne
+  bouge si le visiteur réduit les animations. La fin du titre suit la boucle ; fins raccourcies
+  (« prend vos appels. », « trouve vos clients. ») pour un titre sur deux lignes. Points de
+  réassurance sous le bloc sur téléphone. Repasses utilisateur, responsive et animation faites.
+- **Bleu nuit** (PR #52) : le noir brun devient bleu nuit (fond #0f1318, sections #151b22),
+  clair-obscur en haut de page et sur la page cabinets, halo sur les briques.
+- **Réalisation Serre** (PR #54, #55) : les captures claires sont remplacées par un écran
+  d'illustration du CRM aux couleurs du site, tiré de ses vraies fonctions, annoncé comme tel.
+  Photo de Clément Serre ajoutée.
+- Maquettes de la soirée sur une seule toile : https://claude.ai/artifact/M82TPzvMrieucGNXaRXY2N
+- Outil de design : un faux positif ignoré pour `components/Briques.tsx` (`.impeccable/config.json`).
+- Archivage : rien à archiver, la racine ne garde que les trois sessions les plus récentes.
+
 ## Reste à faire
 
-- [ ] Relecture de `dev` à reprendre à « Outil sur téléphone » : l'image du téléphone déborde à
-  320 px (défaut ancien). Puis étapes, tarifs, sécurité, FAQ, fondateur, audit, page cabinets.
-  Même méthode : comparaison vtensor, proposition, maquette, code.
-- [ ] Adrien : prix d'entrée par brique (« dès … € HT / mois »), à saisir dans
-  `BRIQUES_SECTION.price`.
-- [ ] Adrien : garder ou retirer la petite ligne au-dessus du titre de la journée type
-  (« UNE JOURNÉE AVEC VOTRE OUTIL ») ; c'est la seule étiquette de ce type sur la page.
-- [ ] Adrien : citation de Clément Serre, sa photo et le logo du cabinet, avec son accord.
-- [ ] Adrien : supprimer ou garder les trois anciennes captures Serre (`public/realisations/`,
-  plus affichées).
-- [ ] Les sections suivantes devront rester cohérentes avec les six briques (tarifs surtout).
-- [ ] « Site Web Haute Performance » (majuscules à l'anglaise) encore présent dans `lib/data.ts`.
-- [ ] Lot 3, l'assistant Viloris, toujours en attente (cadrage dans la session du 29/11) ; il
-  attend aussi l'accès IA (clé Anthropic ou AWS Bedrock à Francfort).
-- [ ] Lot 4 : politique de confidentialité à mettre à jour pour l'assistant.
-- [ ] Adrien, avant la prod : 4 photos métier, faits de sécurité, prix d'octobre et règle
-  d'estimation, « suivi sans engagement », prix de l'assistant, réponses FAQ de la page cabinet,
-  vraie photo d'Adrien, chiffres Demeteria, accords Serre et Pyrène.
-- [ ] Adrien : relire l'aperçu de `dev` sur ordinateur et mobile, puis accord pour la mise en prod
+- [ ] Adrien : relire `dev` sur ordinateur et téléphone, puis accord pour la mise en prod
   (`gh pr create --base main --head dev`).
+- [ ] Adrien : accord de Clément Serre pour sa photo sur le site, avant la mise en prod. Puis sa
+  citation et le logo du cabinet, avec son accord.
+- [ ] Adrien : le CRM relance-t-il les lettres de mission ? Si oui, « Voir → » devient
+  « Relancer → » dans l'écran d'illustration (`REALISATION.clients[0].screen.letters`).
+- [ ] Adrien : supprimer ou garder les anciennes captures Serre devenues inutiles
+  (`serre-entete.png`, `serre-echeances.png`) et `components/MockUi.tsx`, plus utilisé.
+- [ ] Adrien : garder ou retirer la petite ligne « UNE JOURNÉE AVEC VOTRE OUTIL ».
+- [ ] Prix par brique (`BRIQUES_SECTION.price`) : retrait proposé, pas encore décidé.
+- [ ] Tarifs : section masquée ; paliers 800 € et 6 000 € encore à confirmer avant de la remettre.
+- [ ] Formulaire de contact : services dépassés (« Site Web Haute Performance », « Agents IA &
+  Automatisations ») à aligner sur les six briques.
+- [ ] Plus tard : refonte de la page cabinets (idée notée, pas lancée).
+- [ ] Lot 3, l'assistant Viloris, toujours en attente (cadrage dans la session du 29/11) ; il
+  attend aussi l'accès IA (clé Anthropic ou AWS Bedrock à Francfort). Lot 4 : politique de
+  confidentialité à mettre à jour pour l'assistant.
+- [ ] Adrien, avant la prod : vraie photo d'Adrien si besoin, chiffres Demeteria, accord Pyrène.
 
 ## Blockers
 
-- Prix par brique, citation, photo et logo Serre, photos métier, faits de sécurité : Adrien.
+- Accord photo, citation et logo Serre : Adrien.
 
 ## Décisions
 
@@ -73,3 +104,12 @@
   l'assistant sort de la liste tant qu'il n'existe pas.
 - 06/12 : noms de logiciels en texte, pas de logos.
 - 06/12 : un élément manquant (prix, photo, logo, citation) reste masqué, jamais inventé.
+- 06/12 : on garde le modèle de prix actuel (construction payée une fois, suivi en option).
+  L'assistant IA reste retiré tant qu'il n'existe pas ; toute la section tarifs est masquée.
+- 06/12 : « votre outil » = l'outil sur-mesure du client, avec un tableau de bord commun lisible
+  sur téléphone ; jamais le Cockpit.
+- 06/12 : haut de page = notifications en boucle, chiffres cohérents avec la journée type,
+  infos générales valables pour la plupart des PME. Pas de photo ni d'animation de fond.
+- 07/12 : site sombre en bleu nuit avec clair-obscur ; pas de mode clair, pas d'orange.
+- 07/12 : la réalisation montre un écran d'illustration, jamais présenté comme une capture ;
+  il ne reprend que des fonctions réelles du CRM.
