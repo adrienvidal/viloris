@@ -802,7 +802,7 @@ export const CABINET = {
       },
       {
         q: "Et le secret professionnel ?",
-        a: "Chaque collaborateur ne voit que son périmètre, les données sont hébergées en Europe et ne servent jamais à entraîner une IA.",
+        a: "Vos données sont hébergées dans l'Union européenne, sur des comptes ouverts au nom du cabinet. Chaque collaborateur ne voit que son périmètre, et l'IA qui nous aide à écrire le code ne voit jamais vos vraies données.",
       },
       {
         q: "Combien de temps avant de démarrer ?",
