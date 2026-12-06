@@ -455,25 +455,49 @@ export const PARTOUT = {
   points: [
     {
       title: "Validez d'un geste",
-      text: "Rien ne part en votre nom sans votre accord, si vous le souhaitez.",
+      text: "Mails de prospection, articles, relances : vous validez avant l'envoi, si vous le souhaitez.",
     },
-    { title: "Retrouvez tout", text: "Chaque client, ses pièces, ses échanges et son historique." },
+    {
+      title: "Retrouvez tout",
+      text: "Mails, appels, factures et dossiers de chaque client, au même endroit.",
+    },
     {
       title: "Toute l'équipe sur la même page",
       text: "Chacun voit ses dossiers et ce qui l'attend aujourd'hui.",
     },
   ],
+  // The evening dashboard of the Journee example (same company, same figures).
   phone: {
-    hello: "Bonjour Julie",
+    label: "Exemple d'écran sur téléphone : le bilan du soir",
+    app: "Votre outil",
+    initial: "J",
+    hello: "Bonsoir Julie",
+    pending_label: "À valider",
     pending: [
-      { title: "Relance honoraires", text: "Coiffure Rhône, impayé depuis 22 jours" },
-      { title: "Nouveau client", text: "Immobilier Bois & Co, lettre prête" },
+      {
+        brique: "Prospection",
+        dot: "bg-primary",
+        tone: "text-primary-glow",
+        text: "27 mails de prospection · syndics et agences, Gironde",
+        secondary: "Voir",
+        primary: "Valider",
+      },
+      {
+        brique: "Site web",
+        dot: "bg-[var(--accent-mint)]",
+        tone: "text-[var(--accent-mint)]",
+        text: "Article : Une salle de bains refaite en dix jours à Pessac",
+        secondary: "Relire",
+        primary: "Publier",
+      },
     ],
+    today_label: "Aujourd'hui",
     today: [
-      { label: "Échéances TVA", n: "3" },
-      { label: "Mails rangés", n: "9" },
-      { label: "Relances envoyées", n: "14" },
+      { dot: "bg-[var(--accent-cyan)]", label: "9 mails clients traités" },
+      { dot: "bg-[#c8b6ff]", label: "3 appels pris, résumés envoyés" },
+      { dot: "bg-foreground", label: "4 relances envoyées" },
     ],
+    sample: "Données d'exemple",
   },
 };
 
