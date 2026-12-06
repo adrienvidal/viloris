@@ -125,117 +125,117 @@ export type UiRow = { label: string; detail?: string; chip?: { label: string; to
 export type JourneeMoment = {
   time: string;
   quote: string;
-  what: string;
-  card: { title: string; meta: string };
+  card: { brique: string; meta: string };
   mail?: { to: string; subject: string; body: string };
-  rows?: UiRow[];
-  checks?: { label: string; done: boolean }[];
-  foot?: { left: string; right?: string; ok?: boolean };
+  call?: { duration: string; caller: string; body: string };
+  invoice?: { ref: string; amount: string; late: string; body: string };
+  dossier?: { title: string; steps: { label: string; when: string; done: boolean }[] };
+  prospects?: { found: string; rows: { label: string; status: string }[]; more: string };
+  article?: { title: string; meta: string };
+  foot: { left: string; right?: string; tone: "ok" | "todo"; action?: "primary" | "secondary" };
 };
 
 export const JOURNEE: {
+  eyebrow: string;
   title: string;
   title_accent: string;
   intro: string;
+  card_prefix: string;
+  more: string;
   moments: JourneeMoment[];
   evening: { time: string; text: string; counts: { n: string; label: string }[] };
 } = {
-  title: "Une journée avec",
-  title_accent: "votre outil.",
+  eyebrow: "Une journée avec votre outil",
+  title: "Six moments que vous connaissez",
+  title_accent: "trop bien.",
   intro:
-    "Cinq moments que vous reconnaissez, et ce que votre outil en fait pendant que vous travaillez. Exemple : un cabinet d'expertise comptable de six collaborateurs.",
+    "Et ce que votre outil en fait pendant que vous travaillez. Exemple : une entreprise de rénovation de huit personnes.",
+  card_prefix: "Votre outil",
+  more: "Voir la suite de la journée",
   moments: [
     {
-      time: "08 h 50",
-      quote: "Il manque encore les relevés de la pharmacie.",
-      what: "La relance est partie à 7 h, avec un lien pour déposer les pièces.",
-      card: { title: "Relance des pièces", meta: "automatique · 07 h 00" },
+      time: "07 h 40",
+      quote: "Un client attend votre réponse depuis vendredi.",
+      card: { brique: "Réponses aux clients", meta: "email · 07 h 40" },
       mail: {
-        to: "Pharmacie de la Vallée",
-        subject: "Vos relevés d'octobre",
-        body: "Bonjour, il nous manque vos relevés bancaires d'octobre pour préparer votre TVA. Vous pouvez les déposer directement ici, en deux clics.",
+        to: "Mme Morel",
+        subject: "Re: Votre salle de bains",
+        body: "Bonjour Madame Morel, le carrelage est commandé : la pose est prévue la semaine du 14 décembre. Je reviens vers vous pour le choix des joints.",
       },
-      foot: { left: "Envoyée · 2e relance prévue jeudi", right: "Vu par le client", ok: true },
+      foot: { left: "Envoyée 3 min après réception", right: "vous en copie", tone: "ok" },
     },
     {
-      time: "10 h 30",
-      quote: "La TVA de qui, ce mois-ci ?",
-      what: "Le calendrier se remplit tout seul, dossier par dossier.",
-      card: { title: "Échéances · TVA", meta: "avant le 24/11" },
-      rows: [
-        {
-          label: "Électricité du Centre",
-          detail: "mensuelle",
-          chip: { label: "À traiter", tone: "neutral" },
-        },
-        {
-          label: "Immobilier Atlantique",
-          detail: "trimestrielle",
-          chip: { label: "Préparée", tone: "info" },
-        },
-        {
-          label: "Fleuriste des Alpes",
-          detail: "mensuelle",
-          chip: { label: "Télédéclarée", tone: "ok" },
-        },
-      ],
+      time: "10 h 15",
+      quote: "Le téléphone sonne, et vous ne pouvez pas décrocher.",
+      card: { brique: "Téléphone", meta: "appel entrant · 10 h 15" },
+      call: {
+        duration: "1 min 45",
+        caller: "M. Garnier",
+        body: "veut un devis pour refaire sa cuisine, maison à Pessac. Rappel souhaité demain avant 10 h.",
+      },
+      foot: { left: "Résumé envoyé sur votre téléphone", right: "rappel noté", tone: "ok" },
     },
     {
       time: "13 h 15",
-      quote: "Trois mails du même client. Lequel est urgent ?",
-      what: "Chaque mail est classé dans le bon dossier, l'urgent remonte en tête.",
-      card: { title: "Boîte du cabinet · tri", meta: "IA" },
-      rows: [
-        {
-          label: "Contrôle URSSAF reçu",
-          detail: "Traiteur Atlantique",
-          chip: { label: "Urgent", tone: "alert" },
-        },
-        {
-          label: "Facture fournisseur",
-          detail: "Fleuriste des Alpes",
-          chip: { label: "Classé", tone: "neutral" },
-        },
-        {
-          label: "Changement d'adresse",
-          detail: "Coiffure Rhône",
-          chip: { label: "Classé", tone: "neutral" },
-        },
-      ],
+      quote: "Des factures en retard, et personne n'a relancé.",
+      card: { brique: "Relances", meta: "facture · 13 h 15" },
+      invoice: {
+        ref: "Facture F-2026-087",
+        amount: "2 480,00 € HT",
+        late: "En retard de 24 jours",
+        body: "Relance courtoise envoyée à M. Lefèvre, avec la facture en pièce jointe.",
+      },
+      foot: { left: "Relance envoyée", right: "suivante dans 7 jours", tone: "ok" },
     },
     {
-      time: "16 h 00",
-      quote: "Un client appelle : où en est mon bilan ?",
-      what: "La réponse est sur sa fiche, en dix secondes.",
-      card: { title: "Carrosserie Martineau · Bilan 2025", meta: "fiche dossier" },
-      checks: [
-        { label: "Pièces reçues · 14/10", done: true },
-        { label: "Saisie terminée · 05/11", done: true },
-        { label: "Révision en cours, par Julie", done: false },
-        { label: "Rendez-vous de bilan · 12/12", done: false },
-      ],
+      time: "15 h 00",
+      quote: "Un client demande où en est son dossier. Il faut tout chercher.",
+      card: { brique: "Suivi des dossiers", meta: "fiche dossier" },
+      dossier: {
+        title: "Rénovation Dubois · salle de bains",
+        steps: [
+          { label: "Devis signé", when: "02/11", done: true },
+          { label: "Matériaux commandés", when: "18/11", done: true },
+          { label: "Pose en cours, par Karim", when: "cette semaine", done: false },
+          { label: "Réception des travaux", when: "19/12", done: false },
+        ],
+      },
+      foot: { left: "Réponse donnée en 10 secondes", right: "fiche à jour", tone: "ok" },
     },
     {
-      time: "17 h 40",
-      quote: "Un nouveau client, et toute la paperasse qui va avec.",
-      what: "Le dossier se crée, la lettre de mission part en signature.",
-      card: { title: "Nouveau client · Immobilier Bois & Co", meta: "à valider" },
-      checks: [
-        { label: "Dossier créé depuis le SIREN", done: true },
-        { label: "Lettre de mission prête", done: true },
-        { label: "Liste des pièces demandée", done: true },
-      ],
-      foot: { left: "Préparé en 1 minute" },
+      time: "16 h 30",
+      quote: "Il faudrait prospecter, mais vous n'avez jamais le temps.",
+      card: { brique: "Prospection", meta: "prospection · 16 h 30" },
+      prospects: {
+        found: "27 entreprises trouvées en Gironde",
+        rows: [
+          { label: "Syndic de copropriété · Bordeaux", status: "mail prêt" },
+          { label: "Agence immobilière · Mérignac", status: "mail prêt" },
+          { label: "Gestionnaire de biens · Talence", status: "mail prêt" },
+        ],
+        more: "+ 24 autres",
+      },
+      foot: { left: "27 mails à valider", right: "Valider", tone: "todo", action: "primary" },
+    },
+    {
+      time: "18 h 05",
+      quote: "Sur Google, on trouve vos concurrents. Pas vous.",
+      card: { brique: "Site web", meta: "site web · 18 h 05" },
+      article: {
+        title: "Une salle de bains refaite en dix jours à Pessac",
+        meta: "article · 5 photos · « rénovation salle de bains Bordeaux »",
+      },
+      foot: { left: "Prêt à publier", right: "Relire", tone: "todo", action: "secondary" },
     },
   ],
   evening: {
-    time: "19 h 00",
-    text: "Vous fermez l'ordinateur. Rien n'est tombé dans l'oubli.",
+    time: "19 h 30 · le soir",
+    text: "Vous ouvrez votre outil. Tout est fait, sauf deux validations.",
     counts: [
-      { n: "14", label: "relances envoyées" },
-      { n: "4", label: "échéances préparées" },
-      { n: "9", label: "mails rangés" },
-      { n: "1", label: "nouveau dossier" },
+      { n: "9", label: "mails clients traités" },
+      { n: "3", label: "appels pris" },
+      { n: "4", label: "relances envoyées" },
+      { n: "2", label: "décisions pour vous" },
     ],
   },
 };
