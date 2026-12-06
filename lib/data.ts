@@ -403,7 +403,7 @@ export const REALISATION = {
       role: "Expert-comptable, Cabinet Serre",
       company: "Cabinet Serre",
       sector: "Expertise comptable",
-      photo: "",
+      photo: "/realisations/clement-serre.jpg",
       logo: "",
       bricks: "Suivi des dossiers",
       detail: "Dossiers, échéances TVA, lettres de mission, historique",
