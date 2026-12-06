@@ -37,9 +37,9 @@ export const HERO = {
   // One ending per hero notification, shown in step with it (same order).
   rotating: [
     "répond à vos clients.",
-    "décroche votre téléphone.",
+    "prend vos appels.",
     "relance vos factures.",
-    "trouve vos prochains clients.",
+    "trouve vos clients.",
   ],
   description:
     "Pendant que vous êtes en rendez-vous, sur un dossier ou au téléphone. Chaque outil est construit pour votre entreprise, se branche sur vos logiciels et vous montre ce qui attend votre décision.",
