@@ -409,6 +409,68 @@ export const REALISATION = {
       detail: "Dossiers, échéances TVA, lettres de mission, historique",
       quote: "",
       link: { label: "Voir le CRM pour cabinets comptables →", href: "/cabinets-comptables" },
+      // Illustration screen built from the cabinet's real CRM features (fictitious data).
+      screen: {
+        window: "Serre Expertise · Échéances",
+        nav: ["Clients", "Échéances", "Historique", "Lettres de mission"],
+        active: 1,
+        title: "Échéances 2026",
+        tabs: ["TVA", "IS", "CFE", "CVAE"],
+        progress: [
+          { n: 25, label: "à traiter", tone: "todo" },
+          { n: 9, label: "préparées", tone: "prepared" },
+          { n: 14, label: "télédéclarées", tone: "filed" },
+          { n: 36, label: "validées", tone: "validated" },
+        ],
+        list_title: "Prochaines échéances",
+        list_meta: "10 dossiers assujettis",
+        rows: [
+          {
+            company: "Optique Bois & Co",
+            what: "TVA novembre",
+            date: "27/11",
+            left: "dans 3 jours",
+            tone: "prepared",
+            status: "Préparée",
+            soon: true,
+          },
+          {
+            company: "Carrosserie Martineau",
+            what: "Acompte IS",
+            date: "15/12",
+            left: "dans 21 jours",
+            tone: "todo",
+            status: "À traiter",
+          },
+          {
+            company: "Pharmacie de la Vallée",
+            what: "TVA novembre",
+            date: "20/12",
+            left: "dans 26 jours",
+            tone: "filed",
+            status: "Télédéclarée",
+          },
+          {
+            company: "Immobilier Atlantique",
+            what: "TVA trimestrielle",
+            date: "12/01",
+            left: "dans 49 jours",
+            tone: "validated",
+            status: "Validée",
+          },
+        ],
+        letters: {
+          label: "Lettres de mission",
+          detail: "2 à signer, 4 en signature",
+          link: "Voir →",
+        },
+        notes: [
+          "Toutes les échéances de l'année, dossier par dossier",
+          "Le statut de chaque déclaration, d'un coup d'œil",
+          "Les lettres de mission à faire signer",
+        ],
+        caption: "Écran d'illustration, d'après l'outil du cabinet · données fictives",
+      },
       shots: {
         header: {
           src: "/realisations/serre-entete.png",
