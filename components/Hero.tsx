@@ -1,47 +1,40 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { CTA_LABEL, HERO, METIERS } from "@/lib/data";
+import { CTA_LABEL, HERO } from "@/lib/data";
 import { useContactModal } from "@/lib/contact-modal-context";
-import { MockCard, MockRows } from "@/components/MockUi";
+import { HeroNotifications } from "@/components/HeroNotifications";
 
-/* Fin du titre qui change toutes les 3 s ; immobile si le visiteur demande moins d'animations */
-function RotatingEnd() {
-  const [i, setI] = useState(0);
-  const [out, setOut] = useState(false);
-
-  useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let swap: ReturnType<typeof setTimeout>;
-    const id = setInterval(() => {
-      setOut(true);
-      swap = setTimeout(() => {
-        setI((n) => (n + 1) % HERO.rotating.length);
-        setOut(false);
-      }, 350);
-    }, 3200);
-    return () => {
-      clearInterval(id);
-      clearTimeout(swap);
-    };
-  }, []);
-
+/* Title ending in step with the notification feed: one ending per notification,
+   looping with it. */
+function TitleEnd({ step }: { step: number }) {
+  const current = Math.min(step, HERO.rotating.length) - 1;
+  // All endings share one grid cell, so the title keeps the height of the longest one.
   return (
-    <span
-      className={`inline-block text-primary transition-[opacity,transform] duration-300 ${
-        out ? "translate-y-2 opacity-0" : ""
-      }`}
-    >
-      {HERO.rotating[i]}
+    <span className="grid text-primary">
+      {HERO.rotating.map((end, i) => (
+        <span
+          key={end}
+          aria-hidden={i !== current}
+          className={`col-start-1 row-start-1 transition-[opacity,translate,filter] duration-[350ms] ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:translate-none motion-reduce:blur-none ${
+            i === current
+              ? "opacity-100"
+              : i < current
+                ? "-translate-y-2 opacity-0 blur-[2px]"
+                : "translate-y-2 opacity-0 blur-[2px]"
+          }`}
+        >
+          {end}
+        </span>
+      ))}
     </span>
   );
 }
 
 export function Hero() {
   const { openModal } = useContactModal();
-  const [m, setM] = useState(0);
-  const metier = METIERS[m];
+  const [step, setStep] = useState(1);
 
   return (
     <section id="top" className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-20">
@@ -53,7 +46,7 @@ export function Hero() {
         <div>
           <h1 className="mb-6 min-h-[2.1em] font-display text-[min(7.6vw,2.25rem)] sm:text-[clamp(2.25rem,3.6vw,3.2rem)] font-medium leading-[1.04] tracking-[-0.03em]">
             <span className="block">{HERO.headline}</span>
-            <RotatingEnd />
+            <TitleEnd step={step} />
           </h1>
           <p className="mb-8 max-w-[54ch] text-lg text-muted-foreground">{HERO.description}</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
@@ -90,66 +83,7 @@ export function Hero() {
           </ul>
         </div>
 
-        <div className="grid gap-4">
-          <div
-            role="tablist"
-            aria-label="Choisissez votre métier"
-            className="grid grid-cols-2 gap-2 sm:flex sm:gap-1 sm:border-b sm:border-border"
-          >
-            {METIERS.map((x, i) => (
-              <button
-                key={x.label}
-                role="tab"
-                aria-selected={i === m}
-                onClick={() => setM(i)}
-                className={`min-h-11 cursor-pointer rounded-[10px] border px-3 text-sm transition-colors sm:rounded-none sm:border-0 ${
-                  i === m
-                    ? "border-primary bg-primary/15 text-foreground sm:bg-transparent sm:shadow-[inset_0_-2px_0_var(--color-primary)]"
-                    : "border-border text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {x.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="relative grid gap-3 sm:block sm:h-[440px]">
-            <div className="flex h-56 items-start rounded-2xl border border-border bg-[linear-gradient(160deg,#2a231d,#14110e_70%)] p-4 sm:absolute sm:inset-0 sm:h-auto">
-              <span className="text-xs text-muted-foreground">
-                {HERO.photo_placeholder} · {metier.photo}
-              </span>
-            </div>
-            <MockCard
-              key={`a-${m}`}
-              title={metier.card.title}
-              meta={metier.card.meta}
-              className="sm:absolute sm:top-24 sm:-left-8 sm:w-80"
-            >
-              <p>
-                {metier.card.body} <b>{metier.card.strong}</b>
-              </p>
-            </MockCard>
-            <MockCard
-              key={`b-${m}`}
-              title={metier.bundle.title}
-              meta="exemple"
-              className="sm:absolute sm:-right-5 sm:bottom-8 sm:w-72"
-              foot={
-                <>
-                  <span>À partir de</span>
-                  <b className="text-foreground">{metier.bundle.price}</b>
-                </>
-              }
-            >
-              <MockRows
-                rows={metier.bundle.items.map((label) => ({
-                  label,
-                  chip: { label: "inclus", tone: "ok" },
-                }))}
-              />
-            </MockCard>
-          </div>
-        </div>
+        <HeroNotifications step={step} setStep={setStep} />
       </div>
     </section>
   );

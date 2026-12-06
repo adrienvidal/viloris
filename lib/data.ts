@@ -34,11 +34,12 @@ export const CTA_LABEL = "Réserver mon audit gratuit · 30 min";
 // Contenu validé sur la maquette Claude Design du 29/11/2026 (modèle vtensor.ai)
 export const HERO = {
   headline: "Un outil sur-mesure qui",
+  // One ending per hero notification, shown in step with it (same order).
   rotating: [
-    "relance vos clients.",
-    "suit vos échéances.",
-    "range vos mails.",
-    "prépare vos devis.",
+    "répond à vos clients.",
+    "décroche votre téléphone.",
+    "relance vos factures.",
+    "trouve vos prochains clients.",
   ],
   description:
     "Pendant que vous êtes en rendez-vous, sur un dossier ou au téléphone. Chaque outil est construit pour votre entreprise, se branche sur vos logiciels et vous montre ce qui attend votre décision.",
@@ -50,79 +51,54 @@ export const HERO = {
       : { label: "Dès 3 500 € HT" },
     { label: "Vos logiciels restent en place" },
   ],
-  photo_placeholder: "Photo à venir",
 };
 
-export type HeroCard = { title: string; meta: string; body: string; strong: string };
-export type Metier = {
-  label: string;
-  photo: string;
-  card: HeroCard;
-  bundle: { title: string; items: string[]; price: string };
+// Hero animation: the Journee day in four notifications, same figures as the evening summary.
+export const HERO_FEED = {
+  label: "Exemple de journée dans votre outil",
+  app: "Votre outil",
+  initial: "J",
+  when: "aujourd'hui",
+  now: "à l'instant",
+  earlier: "il y a 2 min",
+  notifications: [
+    {
+      brique: "Réponses aux clients",
+      dot: "bg-[var(--accent-cyan)]",
+      n: "9",
+      label: "mails clients traités",
+      text: "Chacun rangé dans le bon dossier, la réponse partie en quelques minutes.",
+    },
+    {
+      brique: "Téléphone",
+      dot: "bg-[#c8b6ff]",
+      n: "3",
+      label: "appels pris",
+      text: "Pendant vos rendez-vous. Résumé envoyé sur votre téléphone, rappels notés.",
+    },
+    {
+      brique: "Relances",
+      dot: "bg-foreground",
+      n: "4",
+      label: "relances envoyées",
+      text: "Factures et devis en retard, avec la pièce jointe. La suivante est déjà programmée.",
+    },
+    {
+      brique: "Prospection",
+      dot: "bg-primary",
+      n: "27",
+      label: "prospects trouvés",
+      text: "Des entreprises qui ressemblent à vos meilleurs clients, un mail prêt pour chacune.",
+    },
+  ],
+  summary: {
+    time: "19 h 30",
+    before: "Tout est fait, sauf",
+    strong: "2 décisions pour vous",
+    recap: "9 mails · 3 appels · 4 relances · 27 prospects",
+  },
+  sample: "Données d'exemple",
 };
-
-export const METIERS: Metier[] = [
-  {
-    label: "Cabinet comptable",
-    photo: "Une collaboratrice de cabinet à son bureau",
-    card: {
-      title: "Relance des pièces",
-      meta: "08 h 50",
-      body: "Relevés d'octobre demandés à 6 clients, avec un lien de dépôt.",
-      strong: "4 déposés avant midi.",
-    },
-    bundle: {
-      title: "Cabinet comptable",
-      items: ["Suivi des dossiers", "Échéances TVA", "Relances"],
-      price: "3 500 € HT",
-    },
-  },
-  {
-    label: "Organisme de formation",
-    photo: "Une responsable pédagogique avec un stagiaire",
-    card: {
-      title: "Inscriptions",
-      meta: "10 h 05",
-      body: "Nouvelle demande pour la session de janvier :",
-      strong: "convention envoyée, dossier créé.",
-    },
-    bundle: {
-      title: "Organisme de formation",
-      items: ["Suivi des stagiaires", "Conventions", "Relances de paiement"],
-      price: "3 500 € HT",
-    },
-  },
-  {
-    label: "Artisan / BTP",
-    photo: "Un artisan sur un chantier, téléphone en main",
-    card: {
-      title: "Devis",
-      meta: "18 h 40",
-      body: "Les devis sans réponse depuis 7 jours sont relancés.",
-      strong: "2 signés dans la soirée.",
-    },
-    bundle: {
-      title: "Artisan / BTP",
-      items: ["Devis et relances", "Planning des chantiers", "Factures"],
-      price: "3 500 € HT",
-    },
-  },
-  {
-    label: "Commerce",
-    photo: "Une commerçante derrière son comptoir",
-    card: {
-      title: "Stock",
-      meta: "11 h 20",
-      body: "Stock bas sur 3 références :",
-      strong: "commande fournisseur préparée, à valider.",
-    },
-    bundle: {
-      title: "Commerce",
-      items: ["Commandes", "Stocks", "Fichier clients"],
-      price: "3 500 € HT",
-    },
-  },
-];
 
 export type Chip = "neutral" | "info" | "ok" | "alert";
 export type UiRow = { label: string; detail?: string; chip?: { label: string; tone: Chip } };
