@@ -5,7 +5,7 @@ import { PARTOUT } from "@/lib/data";
 export function Partout() {
   return (
     <section className="border-t border-border bg-surface py-24 md:py-28">
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 md:px-8 lg:grid-cols-2">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-5 md:px-8 lg:grid-cols-2">
         <div>
           <h2 className="section-title">
             {PARTOUT.title} <span className="text-primary">{PARTOUT.title_accent}</span>
@@ -24,7 +24,7 @@ export function Partout() {
         <div
           aria-label="Exemple d'écran sur téléphone"
           role="img"
-          className="mx-auto w-[300px] max-w-full rounded-[36px] border border-[#2b3036] bg-[#0e0f11] p-3"
+          className="mx-auto w-full max-w-[300px] rounded-[36px] border border-[#2b3036] bg-[#0e0f11] p-3"
         >
           <div aria-hidden="true" className="grid gap-3 rounded-[26px] bg-[#16191d] px-3.5 py-5">
             <span className="font-display text-[22px] font-medium">{PARTOUT.phone.hello}</span>
