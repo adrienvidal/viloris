@@ -1,20 +1,21 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { HERO_FEED } from "@/lib/data";
 
 const NOTIFS = HERO_FEED.notifications;
 const LAST_STEP = NOTIFS.length + 1; // the summary card comes after the notifications
-// When each step starts (ms): the notifications speed up a little, then a pause before the summary.
-const STEP_AT = [550, 1000, 1400, 2100];
-const VISIBLE = 3; // cards readable at once, summary included
+const STEP_MS = 2200; // time each notification stays on top
+const SUMMARY_MS = 4500; // time the summary stays before the day starts again
+const VISIBLE = 2; // cards shown at once, summary included
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 const MOVE = { duration: 0.5, ease: EASE_OUT };
 
 /* Hero visual: the Journee day as notifications that drop in one after another,
-   once, when the block comes into view. Older cards slide down, then fade out. */
+   then the evening summary, in a loop while the block is on screen.
+   Static on the summary if the visitor asks for less motion. */
 export function HeroNotifications({
   step,
   setStep,
@@ -24,29 +25,30 @@ export function HeroNotifications({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
+  const [inView, setInView] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const timers: ReturnType<typeof setTimeout>[] = [];
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        io.disconnect();
-        if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          setStep(LAST_STEP);
-          return;
-        }
-        STEP_AT.forEach((at, i) => timers.push(setTimeout(() => setStep(i + 2), at)));
-      },
-      { threshold: 0.7 },
-    );
+    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
+      threshold: 0.7,
+    });
     io.observe(el);
-    return () => {
-      io.disconnect();
-      timers.forEach(clearTimeout);
-    };
-  }, [setStep]);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (reduce) {
+      setStep(LAST_STEP);
+      return;
+    }
+    if (!inView) return;
+    const id = setTimeout(
+      () => setStep(step >= LAST_STEP ? 1 : step + 1),
+      step >= LAST_STEP ? SUMMARY_MS : STEP_MS,
+    );
+    return () => clearTimeout(id);
+  }, [step, inView, reduce, setStep]);
 
   const shown = Math.min(step, NOTIFS.length);
   const done = step >= LAST_STEP;
@@ -66,7 +68,7 @@ export function HeroNotifications({
         ref={ref}
         role="img"
         aria-label={`${HERO_FEED.label} : ${summary.recap}. ${summary.time}, ${summary.before} ${summary.strong}.`}
-        className="flex h-[420px] flex-col gap-3.5 overflow-hidden rounded-3xl border border-border bg-surface bg-[radial-gradient(80%_70%_at_100%_0%,rgba(96,167,214,.16),transparent_60%)] p-4 sm:h-[470px] sm:p-6"
+        className="flex h-[300px] flex-col gap-3.5 overflow-hidden rounded-3xl border border-border bg-surface bg-[radial-gradient(80%_70%_at_100%_0%,rgba(96,167,214,.16),transparent_60%)] p-4 sm:h-[360px] sm:p-6"
       >
         <div aria-hidden="true" className="flex items-center justify-between text-[13px]">
           <span className="flex items-center gap-2 font-medium">
@@ -104,9 +106,9 @@ export function HeroNotifications({
                   layout={reduce ? false : "position"}
                   initial={enter}
                   animate={{
-                    opacity: done || depth === 0 ? 1 : depth === 1 ? 0.85 : 0.6,
+                    opacity: depth === 0 ? 1 : 0.7,
                     y: 0,
-                    scale: reduce ? 1 : [1, 0.97, 0.94][depth],
+                    scale: reduce || depth === 0 ? 1 : 0.97,
                   }}
                   exit={exit}
                   transition={MOVE}

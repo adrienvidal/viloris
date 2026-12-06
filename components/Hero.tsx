@@ -7,7 +7,7 @@ import { useContactModal } from "@/lib/contact-modal-context";
 import { HeroNotifications } from "@/components/HeroNotifications";
 
 /* Title ending in step with the notification feed: one ending per notification,
-   then it stays on the last one. */
+   looping with it. */
 function TitleEnd({ step }: { step: number }) {
   const current = Math.min(step, HERO.rotating.length) - 1;
   // All endings share one grid cell, so the title keeps the height of the longest one.
