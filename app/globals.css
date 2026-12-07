@@ -36,6 +36,7 @@
   --color-warm: var(--warm);
   --color-tool: var(--tool);
   --color-tool-raised: var(--tool-raised);
+  --color-tool-top: var(--tool-top);
   --color-tool-line: var(--tool-line);
   --color-tool-ink-soft: var(--tool-ink-soft);
   --color-tool-ok: var(--tool-ok);
@@ -74,6 +75,8 @@
   /* Screens of the tool: soft blue-grey on the slate page, never pure white. */
   --tool: #e1e7ed;
   --tool-raised: #d5dde5;
+  /* Item that sits on a tool screen (notification, card): lighter than the screen. */
+  --tool-top: #f5f8fb;
   --tool-line: #c3cdd7;
   --tool-ink: #152230;
   --tool-ink-soft: #2b3946;

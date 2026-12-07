@@ -87,7 +87,7 @@ export const HERO_FEED = {
     },
     {
       brique: "Téléphone",
-      dot: "bg-[#c8b6ff]",
+      dot: "bg-tool-violet",
       n: "3",
       label: "appels pris",
       text: "Pendant vos rendez-vous. Résumé envoyé sur votre téléphone, rappels notés.",
