@@ -4,8 +4,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-display: "Space Grotesk", system-ui, sans-serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -33,40 +33,70 @@
   --color-ring: var(--ring);
   --color-surface: var(--surface);
   --color-surface-elevated: var(--surface-elevated);
+  --color-warm: var(--warm);
+  --color-tool: var(--tool);
+  --color-tool-raised: var(--tool-raised);
+  --color-tool-top: var(--tool-top);
+  --color-tool-line: var(--tool-line);
+  --color-tool-ink-soft: var(--tool-ink-soft);
+  --color-tool-ok: var(--tool-ok);
+  --color-tool-violet: var(--tool-violet);
+  --color-tool-danger: var(--tool-danger);
+  --color-tool-warn: var(--tool-warn);
 }
 
 :root {
   --radius: 0.875rem;
-  --background: #060709;
-  --foreground: #f6f9fb;
-  --surface: #0e0f12;
-  --surface-elevated: #181b1e;
-  --card: #0e0f12;
-  --card-foreground: #f6f9fb;
-  --popover: #121417;
-  --popover-foreground: #f6f9fb;
+  --background: #1b232d;
+  --foreground: #f6f3ef;
+  --surface: #212a35;
+  --surface-elevated: #273140;
+  --card: #212a35;
+  --card-foreground: #f6f3ef;
+  --popover: #222b36;
+  --popover-foreground: #f6f3ef;
   --primary: #60a7d6;
-  --primary-foreground: #fcfcfc;
+  --primary-foreground: #06121b;
   --primary-glow: #78c2e6;
   --accent-mint: #9af6bb;
   --accent-cyan: #79e5eb;
   --accent-blue: #60c2ff;
-  --secondary: #1d1f23;
-  --secondary-foreground: #f6f9fb;
-  --muted: #191b1d;
-  --muted-foreground: #999fa4;
+  --secondary: #283240;
+  --secondary-foreground: #f6f3ef;
+  --muted: #273140;
+  --muted-foreground: #9ba6b2;
   --accent: #79e5eb;
-  --accent-foreground: #060709;
+  --accent-foreground: #0f1318;
   --destructive: #e62b34;
   --destructive-foreground: #faf9f1;
-  --border: #27292d;
-  --input: #222428;
+  --border: #333d4a;
+  --input: #2a3441;
   --ring: #60a7d6;
+  --warm: #f0904f;
+  /* Screens of the tool: soft blue-grey on the slate page, never pure white. */
+  --tool: #e1e7ed;
+  --tool-raised: #d5dde5;
+  /* Item that sits on a tool screen (notification, card): lighter than the screen. */
+  --tool-top: #f5f8fb;
+  --tool-line: #c3cdd7;
+  --tool-ink: #152230;
+  --tool-ink-soft: #2b3946;
+  --tool-muted: #43505e;
+  --tool-primary: #2a6f9f;
+  --tool-ok: #2c8152;
+  --tool-violet: #5f45b8;
+  --tool-danger: #b4383f;
+  --tool-warn: #9a5a0a;
 }
 
 @layer base {
   * {
     border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: dark;
+    scrollbar-color: var(--color-border) var(--color-background);
   }
 
   html,
@@ -85,6 +115,16 @@
     letter-spacing: -0.02em;
   }
 
+  :focus-visible {
+    outline: 2px solid var(--color-foreground);
+    outline-offset: 3px;
+  }
+
+  input,
+  textarea {
+    caret-color: var(--color-primary);
+  }
+
   ::selection {
     background: var(--color-primary);
     color: var(--color-primary-foreground);
@@ -97,15 +137,6 @@
   }
   to {
     transform: translateX(-50%);
-  }
-}
-
-@keyframes glow-pulse {
-  0%, 100% {
-    box-shadow: 0 0 45px -12px oklch(0.7 0.1 240 / 0.5);
-  }
-  50% {
-    box-shadow: 0 0 72px -4px oklch(0.7 0.1 240 / 0.78);
   }
 }
 
@@ -123,6 +154,15 @@
   .animate-marquee {
     animation: marquee 30s linear infinite;
   }
+  /* Un seul style de titre de section, partout */
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 4.4vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
   .text-balance {
     text-wrap: balance;
   }
@@ -130,52 +170,121 @@
     background-image: radial-gradient(oklch(1 0 0 / 0.04) 1px, transparent 1px);
     background-size: 3px 3px;
   }
-  .glow {
-    box-shadow: 0 0 70px -15px oklch(0.7 0.1 240 / 0.4);
+  /* Screen of the tool: switches the shared tokens to the light tool palette. */
+  .tool-light {
+    --background: var(--tool);
+    --card: var(--tool);
+    --surface: var(--tool);
+    --surface-elevated: var(--tool-raised);
+    --foreground: var(--tool-ink);
+    --card-foreground: var(--tool-ink);
+    --muted-foreground: var(--tool-muted);
+    --border: var(--tool-line);
+    --primary: var(--tool-primary);
+    --primary-foreground: #ffffff;
+    --primary-glow: var(--tool-primary);
+    --accent-mint: var(--tool-ok);
+    --accent-cyan: #1d7f86;
+    color: var(--foreground);
   }
+
   .cta-btn {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(135deg, #5aaee0 0%, #2d7ab8 100%);
-    box-shadow: 0 0 45px -12px oklch(0.7 0.1 240 / 0.5);
-    transition: transform 0.2s ease, box-shadow 0.25s ease;
-  }
-  .cta-btn::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: -80%;
-    width: 55%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
-    transform: skewX(-12deg);
-    transition: left 0.6s ease;
-    pointer-events: none;
-  }
-  .cta-btn:hover::before {
-    left: 150%;
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+    font-weight: 600;
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s ease;
   }
   .cta-btn:hover {
-    box-shadow: 0 0 62px -4px oklch(0.7 0.1 240 / 0.82);
-    transform: scale(1.03);
+    background: var(--color-primary-glow);
   }
   .cta-btn:active {
     transform: scale(0.97);
     transition-duration: 0.08s;
   }
-  .cta-btn-pulse {
-    animation: glow-pulse 3s ease-in-out infinite;
-  }
-  .cta-btn-pulse:hover {
-    animation: none;
-  }
   .gradient-text {
-    background: linear-gradient(90deg, #4a9eca 0%, #2d6a9f 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--color-primary);
   }
-  .banner-bg {
-    background: linear-gradient(90deg, #000 0%, #0d0d10 40%, #2a2c30 100%);
+}
+
+/* Hero notifications: the summary card glows once as it lands */
+@keyframes hero-glow {
+  0% {
+    box-shadow: 0 0 0 rgba(96, 167, 214, 0);
+  }
+  50% {
+    box-shadow: 0 0 36px rgba(96, 167, 214, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 18px rgba(96, 167, 214, 0.18);
+  }
+}
+.hero-glow {
+  animation: hero-glow 1.2s cubic-bezier(0.23, 1, 0.32, 1) 0.2s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-glow {
+    animation: none;
+    box-shadow: 0 0 18px rgba(96, 167, 214, 0.18);
+  }
+}
+
+/* Zoomed capture: grows from 96 % and fades in, fades out on close (native dialog). */
+.zoom-dialog {
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 0.15s cubic-bezier(0.23, 1, 0.32, 1),
+    transform 0.15s cubic-bezier(0.23, 1, 0.32, 1),
+    overlay 0.15s allow-discrete,
+    display 0.15s allow-discrete;
+}
+.zoom-dialog[open] {
+  opacity: 1;
+  transform: scale(1);
+  transition-duration: 0.2s;
+}
+@starting-style {
+  .zoom-dialog[open] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+.zoom-dialog::backdrop {
+  background: rgb(0 0 0 / 0);
+  transition:
+    background 0.2s cubic-bezier(0.23, 1, 0.32, 1),
+    overlay 0.2s allow-discrete,
+    display 0.2s allow-discrete;
+}
+.zoom-dialog[open]::backdrop {
+  background: rgb(0 0 0 / 0.8);
+}
+@starting-style {
+  .zoom-dialog[open]::backdrop {
+    background: rgb(0 0 0 / 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zoom-dialog,
+  .zoom-dialog[open] {
+    transform: none;
+  }
+}
+
+/* TVA grid (cabinets page): cells fade in column by column from the first paint. */
+@keyframes tva-cell-in {
+  from {
+    opacity: 0;
+  }
+}
+.tva-cell {
+  animation: tva-cell-in 0.25s cubic-bezier(0.23, 1, 0.32, 1) both;
+  animation-delay: calc(0.15s + var(--col, 0) * 0.06s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tva-cell {
+    animation: none;
   }
 }

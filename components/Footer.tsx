@@ -9,11 +9,11 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-5 md:px-8 py-14 grid grid-cols-1 gap-10 md:grid-cols-[2fr_1fr_1fr_1fr]">
         <div className="flex flex-col gap-4">
           <Image
-            src="/favicon-viloris.webp"
+            src="/logo-viloris-dark.webp"
             alt="Viloris"
-            width={800}
-            height={800}
-            className="h-10 w-10"
+            width={827}
+            height={117}
+            className="h-6 w-auto self-start"
           />
           <p className="text-sm text-muted-foreground leading-relaxed">
             {FOOTER.address.street}
@@ -26,13 +26,13 @@ export function Footer() {
           <p className="text-xs font-semibold uppercase tracking-widest text-foreground/60">
             Contact
           </p>
-          <ul className="flex flex-col gap-3">
+          <ul className="flex flex-col gap-1">
             {FOOTER.contact.map((item) => (
               <li key={item.label}>
                 <a
                   href={item.href}
                   {...(item.icon !== "email" && { target: "_blank", rel: "noreferrer" })}
-                  className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  className="inline-flex min-h-10 items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
                 >
                   {item.icon === "linkedin" && (
                     <svg
@@ -70,12 +70,12 @@ export function Footer() {
           <p className="text-xs font-semibold uppercase tracking-widest text-foreground/60">
             Ressources
           </p>
-          <ul className="flex flex-col gap-3">
+          <ul className="flex flex-col gap-1">
             {FOOTER.ressources.map((item) => (
               <li key={item.label}>
                 <a
                   href={item.href}
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  className="inline-flex min-h-10 items-center text-sm text-muted-foreground hover:text-foreground transition-colors"
                 >
                   {item.label}
                 </a>
@@ -88,12 +88,12 @@ export function Footer() {
           <p className="text-xs font-semibold uppercase tracking-widest text-foreground/60">
             Légal
           </p>
-          <ul className="flex flex-col gap-3">
+          <ul className="flex flex-col gap-1">
             {FOOTER.legal.map((item) => (
               <li key={item.label}>
                 <a
                   href={item.href}
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  className="inline-flex min-h-10 items-center text-sm text-muted-foreground hover:text-foreground transition-colors"
                 >
                   {item.label}
                 </a>

@@ -4,33 +4,30 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
-import { META, SHOW_REALISATIONS, SITE_URL } from "@/lib/data";
+import { FAQ, META, SHOW_TARIFS, SITE_URL } from "@/lib/data";
+import { faqSchema, organizationSchema, serviceSchema } from "@/lib/schema";
 
 // Below-fold sections — lazy-loaded to reduce initial JS bundle
-const ToolsBar = dynamic(() =>
-  import("@/components/ToolsBar").then((m) => ({ default: m.ToolsBar })),
+const Journee = dynamic(() => import("@/components/Journee").then((m) => ({ default: m.Journee })));
+const Briques = dynamic(() => import("@/components/Briques").then((m) => ({ default: m.Briques })));
+const Realisation = dynamic(() =>
+  import("@/components/Realisation").then((m) => ({ default: m.Realisation })),
 );
-const PainSection = dynamic(() =>
-  import("@/components/PainSection").then((m) => ({ default: m.PainSection })),
-);
-const ServicesSection = dynamic(() =>
-  import("@/components/ServicesSection").then((m) => ({ default: m.ServicesSection })),
-);
-const RealisationsSection = dynamic(() =>
-  import("@/components/RealisationsSection").then((m) => ({ default: m.RealisationsSection })),
-);
+const Partout = dynamic(() => import("@/components/Partout").then((m) => ({ default: m.Partout })));
 const ProcessSection = dynamic(() =>
   import("@/components/ProcessSection").then((m) => ({ default: m.ProcessSection })),
 );
-const FounderSection = dynamic(() =>
-  import("@/components/FounderSection").then((m) => ({ default: m.FounderSection })),
+const Tarifs = dynamic(() => import("@/components/Tarifs").then((m) => ({ default: m.Tarifs })));
+const Securite = dynamic(() =>
+  import("@/components/Securite").then((m) => ({ default: m.Securite })),
 );
 const FaqSection = dynamic(() =>
   import("@/components/FaqSection").then((m) => ({ default: m.FaqSection })),
 );
-const CtaFinal = dynamic(() =>
-  import("@/components/CtaFinal").then((m) => ({ default: m.CtaFinal })),
+const FounderSection = dynamic(() =>
+  import("@/components/FounderSection").then((m) => ({ default: m.FounderSection })),
 );
+const Audit = dynamic(() => import("@/components/Audit").then((m) => ({ default: m.Audit })));
 const Footer = dynamic(() => import("@/components/Footer").then((m) => ({ default: m.Footer })));
 
 const StickyCtaBar = dynamic(() =>
@@ -52,7 +49,7 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     locale: "fr_FR",
-    siteName: "Adrien Vidal · VILORIS.IO",
+    siteName: META.siteName,
     images: [{ url: `${SITE_URL}/og`, width: 1200, height: 630, alt: META.og.title }],
   },
   twitter: {
@@ -66,17 +63,19 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main className="min-h-screen bg-background text-foreground">
-      <JsonLd />
+      <JsonLd schemas={[organizationSchema, serviceSchema, faqSchema(FAQ)]} />
       <Nav />
       <Hero />
-      <ToolsBar />
-      <PainSection />
-      <ServicesSection />
-      {SHOW_REALISATIONS && <RealisationsSection />}
+      <Journee />
+      <Briques />
+      <Realisation />
+      <Partout />
       <ProcessSection />
-      <FounderSection />
+      {SHOW_TARIFS && <Tarifs />}
+      <Securite />
       <FaqSection />
-      <CtaFinal />
+      <FounderSection />
+      <Audit />
       <Footer />
       <StickyCtaBar />
       <BackToTop />

@@ -4,26 +4,26 @@ import "./globals.css";
 import { ContactModalProvider } from "@/lib/contact-modal-context";
 import { ModalContainer } from "@/components/ModalContainer";
 import { Analytics } from "@vercel/analytics/next";
+import { META } from "@/lib/data";
 
 // Self-hosted (latin, variable) — next/font/google breaks builds when Google Fonts returns extensionless URLs
 const inter = localFont({
   src: "./fonts/inter-latin.woff2",
   weight: "100 900",
-  variable: "--font-sans",
+  variable: "--font-inter",
   display: "swap",
 });
 
 const spaceGrotesk = localFont({
   src: "./fonts/space-grotesk-latin.woff2",
   weight: "300 700",
-  variable: "--font-display",
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Adrien Vidal — Automatisation IA & Agents sur-mesure",
-  description:
-    "Développeur senior (Chanel, Darty, Fnac) spécialisé en automatisation IA et agents sur-mesure pour les PME qui veulent scaler sans recruter.",
+  title: META.title,
+  description: META.description,
   authors: [{ name: "Adrien Vidal" }],
   icons: {
     icon: "/favicon-viloris.webp",

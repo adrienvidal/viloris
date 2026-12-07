@@ -1,8 +1,20 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { META } from "@/lib/data";
 
-export const runtime = "edge";
+const T = META.image;
+const COLORS = {
+  background: "#1b232d",
+  foreground: "#f6f3ef",
+  primary: "#60a7d6",
+  muted: "#9ba6b2",
+};
 
-export function GET() {
+export async function GET() {
+  const photo = await readFile(join(process.cwd(), "app/og/adrien.jpg"));
+  const photoSrc = `data:image/jpeg;base64,${photo.toString("base64")}`;
+
   return new ImageResponse(
     <div
       style={{
@@ -12,95 +24,67 @@ export function GET() {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "64px",
-        backgroundColor: "#060709",
+        backgroundColor: COLORS.background,
         fontFamily: "system-ui, sans-serif",
       }}
     >
-      {/* Top: domain badge */}
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "10px",
-        }}
-      >
+      {/* Top: domain */}
+      <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
         <div
           style={{
             width: "8px",
             height: "8px",
             borderRadius: "50%",
-            backgroundColor: "#60a7d6",
+            backgroundColor: COLORS.primary,
           }}
         />
         <span
           style={{
-            color: "#60a7d6",
+            color: COLORS.primary,
             fontSize: "18px",
-            letterSpacing: "0.2em",
+            fontWeight: 600,
+            letterSpacing: "0.1em",
             textTransform: "uppercase",
           }}
         >
-          viloris.io
+          {T.domain}
         </span>
       </div>
 
       {/* Middle: headline */}
-      <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
         <div
           style={{
-            color: "#f6f9fb",
-            fontSize: "64px",
+            display: "flex",
+            flexDirection: "column",
+            color: COLORS.foreground,
+            fontSize: "72px",
             fontWeight: 700,
             lineHeight: 1.05,
-            maxWidth: "900px",
           }}
         >
-          Automatisation IA &<br />
-          <span style={{ color: "#60a7d6" }}>Agents sur-mesure</span>
+          <span>{T.headline}</span>
+          <span style={{ color: COLORS.primary }}>{T.headline_accent}</span>
         </div>
-        <div style={{ color: "#999fa4", fontSize: "24px", maxWidth: "700px", lineHeight: 1.4 }}>
-          Pour les PME qui veulent scaler sans recruter.
-        </div>
+        <div style={{ color: COLORS.muted, fontSize: "28px", lineHeight: 1.4 }}>{T.sub}</div>
       </div>
 
-      {/* Bottom: author + avatar */}
+      {/* Bottom: founder */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
-          <div
-            style={{
-              width: "64px",
-              height: "64px",
-              borderRadius: "16px",
-              backgroundColor: "#60a7d6",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: "22px",
-              fontWeight: 700,
-              color: "#fcfcfc",
-            }}
-          >
-            AV
-          </div>
+          <img
+            src={photoSrc}
+            alt=""
+            width={72}
+            height={72}
+            style={{ borderRadius: "16px", objectFit: "cover" }}
+          />
           <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-            <span style={{ color: "#f6f9fb", fontSize: "20px", fontWeight: 600 }}>
-              Adrien Vidal
+            <span style={{ color: COLORS.foreground, fontSize: "22px", fontWeight: 600 }}>
+              {T.name}
             </span>
-            <span style={{ color: "#999fa4", fontSize: "16px" }}>
-              Développeur IA & Automatisation · WEBNROLLS
-            </span>
+            <span style={{ color: COLORS.muted, fontSize: "18px" }}>{T.role}</span>
           </div>
-        </div>
-        <div
-          style={{
-            border: "1px solid #1d1f23",
-            borderRadius: "12px",
-            padding: "12px 20px",
-            color: "#999fa4",
-            fontSize: "16px",
-          }}
-        >
-          Audit gratuit 30 min
         </div>
       </div>
     </div>,

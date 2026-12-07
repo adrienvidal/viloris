@@ -17,7 +17,7 @@ export function BackToTop() {
           transition={{ duration: 0.2 }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Retour en haut"
-          className="fixed bottom-20 right-4 z-40 md:bottom-8 md:right-6 grid h-10 w-10 place-items-center rounded-full border border-border bg-surface/80 backdrop-blur-sm text-muted-foreground shadow-lg transition hover:bg-surface hover:text-foreground cursor-pointer"
+          className="fixed bottom-8 right-6 z-40 hidden md:grid h-10 w-10 place-items-center rounded-full border border-border bg-surface/80 backdrop-blur-sm text-muted-foreground shadow-lg transition hover:bg-surface hover:text-foreground cursor-pointer"
         >
           <ChevronUp className="h-5 w-5" />
         </motion.button>

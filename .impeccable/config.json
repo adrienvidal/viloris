@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "components/Briques.tsx"
+        ],
+        "createdAt": "2026-12-06T23:14:14.487Z",
+        "reason": "Claude triage: the 2px accent sits on the panel's square top edge (rounded-t-none), only the bottom corners are rounded; existing tab-panel design from commit d980386"
+      }
+    ]
+  }
+}
