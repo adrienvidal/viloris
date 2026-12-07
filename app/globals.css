@@ -227,3 +227,62 @@
     box-shadow: 0 0 18px rgba(96, 167, 214, 0.18);
   }
 }
+
+/* Zoomed capture: grows from 96 % and fades in, fades out on close (native dialog). */
+.zoom-dialog {
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 0.15s cubic-bezier(0.23, 1, 0.32, 1),
+    transform 0.15s cubic-bezier(0.23, 1, 0.32, 1),
+    overlay 0.15s allow-discrete,
+    display 0.15s allow-discrete;
+}
+.zoom-dialog[open] {
+  opacity: 1;
+  transform: scale(1);
+  transition-duration: 0.2s;
+}
+@starting-style {
+  .zoom-dialog[open] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+.zoom-dialog::backdrop {
+  background: rgb(0 0 0 / 0);
+  transition:
+    background 0.2s cubic-bezier(0.23, 1, 0.32, 1),
+    overlay 0.2s allow-discrete,
+    display 0.2s allow-discrete;
+}
+.zoom-dialog[open]::backdrop {
+  background: rgb(0 0 0 / 0.8);
+}
+@starting-style {
+  .zoom-dialog[open]::backdrop {
+    background: rgb(0 0 0 / 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zoom-dialog,
+  .zoom-dialog[open] {
+    transform: none;
+  }
+}
+
+/* TVA grid (cabinets page): cells fade in column by column from the first paint. */
+@keyframes tva-cell-in {
+  from {
+    opacity: 0;
+  }
+}
+.tva-cell {
+  animation: tva-cell-in 0.25s cubic-bezier(0.23, 1, 0.32, 1) both;
+  animation-delay: calc(0.15s + var(--col, 0) * 0.06s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tva-cell {
+    animation: none;
+  }
+}
