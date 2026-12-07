@@ -67,11 +67,18 @@ export function CrmScreen({ screen: s }: { screen: Screen }) {
 
             <div className="grid gap-2.5">
               {/* The year's progress fills from left to right, once. */}
-              <div className="h-2.5 overflow-hidden rounded-full">
+              {/* The trigger sits on the frame: a fully clipped bar never counts as visible. */}
+              <motion.div
+                initial="hidden"
+                whileInView="show"
+                viewport={ONCE}
+                className="h-2.5 overflow-hidden rounded-full"
+              >
                 <motion.div
-                  initial={{ clipPath: "inset(0 100% 0 0)" }}
-                  whileInView={{ clipPath: "inset(0 0% 0 0)" }}
-                  viewport={ONCE}
+                  variants={{
+                    hidden: { clipPath: "inset(0 100% 0 0)" },
+                    show: { clipPath: "inset(0 0% 0 0)" },
+                  }}
                   transition={{ duration: 0.5, ease: EASE_OUT, delay: 0.15 }}
                   className="flex h-full gap-0.5"
                 >
@@ -83,7 +90,7 @@ export function CrmScreen({ screen: s }: { screen: Screen }) {
                     />
                   ))}
                 </motion.div>
-              </div>
+              </motion.div>
               <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-[13px] text-muted-foreground">
                 {s.progress.map((p) => (
                   <span key={p.label}>
