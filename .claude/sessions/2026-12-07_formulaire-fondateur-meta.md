@@ -1,9 +1,9 @@
-# 2026-12-07 : formulaire, fondateur, metas, puis haut de page et couleurs du site
+# 2026-12-07 : formulaire, fondateur, metas, haut de page, couleurs et animations
 
 ## Reprise
 
 ```
-✅ Fait      Formulaire, metas (PR #59), photo du haut de page, fond ardoise, outil clair (PR #61)
+✅ Fait      Formulaire, metas, photo du haut, fond ardoise, outil clair, animations (PR #59 à #63)
 ⛔ Bloqué    Accord photo de Clément Serre, sa citation et le logo du cabinet (Adrien)
 🎯 Priorité  Adrien relit dev sur ordinateur et téléphone, puis accord pour la mise en prod
 ```
@@ -44,6 +44,19 @@
 - Notifications du haut plus claires que leur carte pour qu'elles ressortent.
 - Maquette : https://claude.ai/artifact/92Rvm98UED6gP6op1EyBwj (publique, réglée par Adrien).
 - PR #61 fusionnée dans `dev` avec l'accord d'Adrien.
+
+## Réalisé, suite (animations, PR #63)
+
+- Passe animation sur l'accueil (skill find-animation-opportunities, retenue d'abord) : sept
+  animations jouées une fois. Changement de brique (repère qui glisse, fondu enchaîné, hauteur
+  souple), conversation dans l'exemple, accordéon sur téléphone, cartes de la journée qui se
+  remplissent ligne par ligne, chiffres du bilan qui comptent, barre du CRM Serre qui se remplit,
+  cartes « À valider » du téléphone l'une après l'autre.
+- Saccades signalées par Adrien : mesurées sans image perdue (dev et prod). Causes réelles : cadre
+  des briques qui sautait de hauteur, apparitions déclenchées trop tard. Corrigées.
+- Bug repéré par Adrien : barre du CRM invisible (une barre entièrement masquée n'est jamais vue
+  comme visible). Déclencheur déplacé sur son cadre.
+- PR #63 fusionnée dans `dev` avec l'accord d'Adrien.
 
 ## Reste à faire
 
