@@ -64,9 +64,9 @@ export function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_80%_10%,rgba(120,194,230,.26),transparent_65%),linear-gradient(180deg,#18222d,transparent)] [mask-image:linear-gradient(to_bottom,black_70%,transparent)]"
       />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-5 md:px-8 lg:grid-cols-2 lg:gap-20">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-5 md:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
         <div>
-          <h1 className="mb-6 min-h-[2.1em] font-display text-[min(7.6vw,2.25rem)] sm:text-[clamp(2.25rem,3.6vw,3.2rem)] font-medium leading-[1.04] tracking-[-0.03em]">
+          <h1 className="mb-6 min-h-[2.1em] font-display text-[min(7.6vw,2.25rem)] sm:text-[clamp(2.25rem,4vw,3.6rem)] font-semibold leading-[1.04] tracking-[-0.035em]">
             <span className="block">{HERO.headline}</span>
             <TitleEnd step={step} />
           </h1>
