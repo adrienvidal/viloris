@@ -1,9 +1,9 @@
-# 2026-12-07 : formulaire, fondateur, metas, haut de page, couleurs et animations
+# 2026-12-07 : formulaire, metas, haut de page, couleurs, animations et fiche Serre
 
 ## Reprise
 
 ```
-✅ Fait      Formulaire, metas, photo du haut, ardoise, outil clair, animations accueil et cabinets (PR #59 à #65)
+✅ Fait      Formulaire, metas, photo du haut, ardoise, outil clair, animations, fiche Serre (PR #59 à #67)
 ⛔ Bloqué    Accord photo de Clément Serre, sa citation et le logo du cabinet (Adrien)
 🎯 Priorité  Adrien relit dev sur ordinateur et téléphone, puis accord pour la mise en prod
 ```
@@ -63,12 +63,29 @@
   retiré (il clignotait 25 → 0 → 25), grille qui restait vide sur réseau lent corrigée.
 - PR #65 fusionnée dans `dev` avec l'accord d'Adrien.
 
+## Réalisé, suite (section Serre de la page cabinets, PR #67)
+
+- Adrien doutait de « Déjà en service au Cabinet Serre » : trois petites captures illisibles, au
+  look de tableur, qui desservaient le CRM. Pistes comparées (une capture en grand, citation de
+  Serre, retrait), puis maquette : https://claude.ai/artifact/9zfUrMsnbac77Maky8C9nn
+- Retenu : la fiche dossier redessinée en illustration aux couleurs de l'outil (bandeau, prochaines
+  échéances, journal des échanges, historique), même contenu que le vrai CRM, données fictives
+  propres, trois repères expliqués à côté. Annoncée « Écran d'illustration ».
+- Les trois vraies captures restent derrière « Voir les vraies captures ↗ » (fenêtre, « Suivante »).
+- PR #67 fusionnée dans `dev` avec l'accord d'Adrien.
+- Hygiène : « formulaire de contact aligné sur les briques » refermé dans la session du 06/12
+  (fait le 07/12, PR #59) ; sa décision sur la page cabinets annotée (remplacée le 07/12).
+- Archivage : rien à archiver, la racine garde les trois sessions les plus récentes.
+
 ## Reste à faire
 
 - [ ] Adrien : relire `dev` sur ordinateur et téléphone, puis accord pour la mise en prod
   (`gh pr create --base main --head dev`).
 - [ ] Adrien : garder ou retirer la case « Un autre besoin », ajoutée sans validation explicite.
 - [ ] Option : éclaircir les cartes « À valider » du téléphone comme les notifications du haut.
+- [ ] Adrien : la citation de Clément Serre, une fois son accord obtenu, s'affiche au-dessus de la
+  fiche (`CABINET.serre.quote`) et portera la preuve.
+- [ ] Idée, pas lancée : la fiche illustrée peut guider une refonte de l'interface du CRM Serre.
 - [ ] Plus tard : remplacer la photo de banque d'images par une vraie photo de client.
 - [ ] Adrien : supprimer ou garder les images de l'avatar (`public/avatar/`, `public/avatar-salut.webp`),
   plus utilisées nulle part.
@@ -80,6 +97,11 @@
 - Accord photo, citation et logo Serre : Adrien.
 
 ## Décisions
+
+- Animations (07/12) : jouées une fois, courtes, là où elles montrent l'outil au travail ; rien ne
+  fait sauter la page. Une saccade se filme image par image avant d'être corrigée.
+- Page cabinets (07/12) : la section Serre montre une fiche redessinée, annoncée comme
+  illustration ; les vraies captures restent accessibles derrière un lien.
 
 - Couleurs (07/12) : fond ardoise, écrans de l'outil bleu-gris clair, jamais de blanc pur sur
   sombre (« contraste violent »). Tout crème et alternance écartés.

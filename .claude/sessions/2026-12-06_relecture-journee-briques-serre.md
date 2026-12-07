@@ -86,7 +86,7 @@
 - [ ] Adrien : garder ou retirer la petite ligne « UNE JOURNÉE AVEC VOTRE OUTIL ».
 - [ ] Prix par brique (`BRIQUES_SECTION.price`) : retrait proposé, pas encore décidé.
 - [ ] Tarifs : section masquée ; paliers 800 € et 6 000 € encore à confirmer avant de la remettre.
-- [ ] Formulaire de contact : services dépassés (« Site Web Haute Performance », « Agents IA &
+- [x] (fait le 07/12, PR #59) Formulaire de contact : services dépassés (« Site Web Haute Performance », « Agents IA &
   Automatisations ») à aligner sur les six briques.
 - [ ] Plus tard : refonte de la page cabinets (idée notée, pas lancée ; ses écrans CRM sont faits).
 - [ ] Adrien : la page cabinets affiche encore un prix (« Dès 3 500 € HT » et un bloc tarif),
@@ -124,4 +124,4 @@
 - 07/12 : la réalisation montre un écran d'illustration, jamais présenté comme une capture ;
   il ne reprend que des fonctions réelles du CRM.
 - 07/12 : page cabinets = illustration en haut pour séduire, vraies captures plus bas comme
-  preuve, lisibles en grand au clic.
+  preuve, lisibles en grand au clic. Remplacé le 07/12 : fiche redessinée, vraies captures derrière un lien.
