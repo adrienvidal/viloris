@@ -3,7 +3,7 @@
 ## Reprise
 
 ```
-✅ Fait      Relecture de dev finie, haut de page animé, site en bleu nuit, écran CRM (PR #41 à #55)
+✅ Fait      Relecture de dev finie, haut de page animé, bleu nuit, écrans CRM (PR #41 à #57)
 ⛔ Bloqué    Accord photo de Clément Serre, sa citation et le logo du cabinet (Adrien)
 🎯 Priorité  Adrien relit dev sur ordinateur et téléphone, puis accord pour la mise en prod
 ```
@@ -63,6 +63,12 @@
 - **Réalisation Serre** (PR #54, #55) : les captures claires sont remplacées par un écran
   d'illustration du CRM aux couleurs du site, tiré de ses vraies fonctions, annoncé comme tel.
   Photo de Clément Serre ajoutée.
+- **Page cabinets, écrans du CRM** (PR #57) : en haut, la capture blanche devient une
+  illustration de la grille des échéances TVA (sept dossiers, juillet à décembre, statuts en
+  couleur). Plus bas, les trois vraies captures restent, dans des fenêtres sombres, recadrées,
+  agrandies au clic. Fenêtre d'application commune à l'accueil et aux cabinets
+  (`components/AppWindow.tsx`). Sur téléphone, deux mois affichés ; noms un peu coupés à 320 px.
+- Nettoyage : journaux du navigateur de test de la session retirés de `.playwright-mcp/`.
 - Maquettes de la soirée sur une seule toile : https://claude.ai/artifact/M82TPzvMrieucGNXaRXY2N
 - Outil de design : un faux positif ignoré pour `components/Briques.tsx` (`.impeccable/config.json`).
 - Archivage : rien à archiver, la racine ne garde que les trois sessions les plus récentes.
@@ -82,7 +88,11 @@
 - [ ] Tarifs : section masquée ; paliers 800 € et 6 000 € encore à confirmer avant de la remettre.
 - [ ] Formulaire de contact : services dépassés (« Site Web Haute Performance », « Agents IA &
   Automatisations ») à aligner sur les six briques.
-- [ ] Plus tard : refonte de la page cabinets (idée notée, pas lancée).
+- [ ] Plus tard : refonte de la page cabinets (idée notée, pas lancée ; ses écrans CRM sont faits).
+- [ ] Adrien : la page cabinets affiche encore un prix (« Dès 3 500 € HT » et un bloc tarif),
+  alors que les tarifs sont masqués sur l'accueil. À garder ou masquer.
+- [ ] Adrien : supprimer ou garder les anciens fichiers de `.playwright-mcp/` (fin novembre :
+  journaux, dossiers `da`, captures `revue-*`), ignorés par git.
 - [ ] Lot 3, l'assistant Viloris, toujours en attente (cadrage dans la session du 29/11) ; il
   attend aussi l'accès IA (clé Anthropic ou AWS Bedrock à Francfort). Lot 4 : politique de
   confidentialité à mettre à jour pour l'assistant.
@@ -113,3 +123,5 @@
 - 07/12 : site sombre en bleu nuit avec clair-obscur ; pas de mode clair, pas d'orange.
 - 07/12 : la réalisation montre un écran d'illustration, jamais présenté comme une capture ;
   il ne reprend que des fonctions réelles du CRM.
+- 07/12 : page cabinets = illustration en haut pour séduire, vraies captures plus bas comme
+  preuve, lisibles en grand au clic.
