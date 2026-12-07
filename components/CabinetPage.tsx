@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import { TvaGridScreen } from "@/components/TvaGridScreen";
+import { ShotGallery } from "@/components/ShotGallery";
 import Link from "next/link";
 import { ArrowRight, Check, Plus } from "lucide-react";
 import { CABINET, CTA_LABEL } from "@/lib/data";
@@ -57,20 +58,7 @@ export function CabinetPage() {
               ))}
             </ul>
           </div>
-          <figure className="m-0">
-            <Image
-              src={CABINET.hero_image.src}
-              alt={CABINET.hero_image.alt}
-              width={1440}
-              height={900}
-              priority
-              sizes="(max-width: 1024px) 100vw, 640px"
-              className="h-auto w-full rounded-[10px] border border-border shadow-[0_40px_80px_-30px_rgba(0,0,0,.9)]"
-            />
-            <figcaption className="mt-2.5 text-sm text-muted-foreground">
-              {CABINET.hero_image.caption}
-            </figcaption>
-          </figure>
+          <TvaGridScreen />
         </div>
       </section>
 
@@ -81,23 +69,8 @@ export function CabinetPage() {
             accent={serre.title_accent}
             intro={serre.quote ? `« ${serre.quote} »` : undefined}
           />
-          <div className="grid gap-6 md:grid-cols-3">
-            {serre.shots.map((s) => (
-              <figure key={s.src} className="m-0">
-                <Image
-                  src={s.src}
-                  alt={s.alt}
-                  width={1440}
-                  height={900}
-                  sizes="(max-width: 768px) 100vw, 400px"
-                  className="h-auto w-full rounded-[10px] border border-border"
-                />
-                <figcaption className="mt-2.5 text-sm text-muted-foreground">
-                  {s.caption}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          <p className="-mt-4 mb-6 text-sm text-muted-foreground md:text-right">{serre.note}</p>
+          <ShotGallery shots={serre.shots} zoom={serre.zoom} close={serre.close} />
         </div>
       </section>
 

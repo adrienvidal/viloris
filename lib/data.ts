@@ -723,16 +723,62 @@ export const CABINET = {
   description:
     "Dossiers, échéances fiscales, pièces, lettres de mission et relances au même endroit. Construit avec un vrai cabinet, adapté au vôtre, et vos évolutions en ligne en 2 à 3 jours.",
   reassure: ["Dès 3 500 € HT", "Prêt à l'emploi, adapté à vous", "Vos logiciels restent en place"],
-  hero_image: {
-    src: "/realisations/serre-matrice-tva.png",
-    alt: "Matrice des échéances TVA de l'année, dossier par dossier (données fictives)",
-    caption: "Les échéances TVA de l'année, dossier par dossier. Capture réelle, données fictives.",
+  // Illustration of the CRM's TVA deadline grid, statuses taken from the real capture.
+  // Cell codes: VA validated, TE filed, PR prepared, TODO to do, "" no deadline that month.
+  hero_screen: {
+    window: "Serre Expertise · Échéances TVA",
+    title: "Échéances · TVA",
+    meta: "10 dossiers assujettis",
+    tabs: ["TVA", "IS", "CVAE", "CFE"],
+    months: ["JUIL", "AOÛT", "SEP", "OCT", "NOV", "DÉC"],
+    rows: [
+      {
+        company: "Carrosserie Martineau",
+        cells: ["VA", "TE", "PR", "TODO", "TODO", "TODO"],
+      },
+      {
+        company: "Électricité du Centre",
+        cells: ["VA", "TODO", "PR", "VA", "TODO", "TODO"],
+      },
+      {
+        company: "Fleuriste des Alpes",
+        cells: ["VA", "TE", "TODO", "VA", "TODO", "TODO"],
+      },
+      {
+        company: "Immobilier Bois & Co",
+        cells: ["PR", "TE", "VA", "TODO", "TODO", "TODO"],
+      },
+      {
+        company: "Optique Bois & Co",
+        cells: ["VA", "VA", "PR", "TODO", "TODO", "TODO"],
+      },
+      {
+        company: "Pharmacie de la Vallée",
+        cells: ["VA", "VA", "VA", "TODO", "TODO", "TODO"],
+      },
+      {
+        company: "Immobilier Atlantique",
+        cells: ["", "", "VA", "", "", "TODO"],
+      },
+    ],
+    totals: [
+      { n: 25, label: "à traiter", tone: "todo" },
+      { n: 9, label: "préparées", tone: "prepared" },
+      { n: 14, label: "télédéclarées", tone: "filed" },
+      { n: 36, label: "validées", tone: "validated" },
+    ],
+    caption: "Écran d'illustration, d'après l'outil du cabinet · données fictives",
+    label:
+      "Grille des échéances TVA de juillet à décembre pour sept dossiers, avec le statut de chaque déclaration.",
   },
   serre: {
     title: "Déjà en service",
     title_accent: "au Cabinet Serre.",
     // Citation à recueillir auprès de Clément Serre : affichée quand elle est renseignée
     quote: "",
+    note: "Captures réelles, données fictives · cliquez pour agrandir",
+    zoom: "Agrandir",
+    close: "Fermer",
     shots: [
       {
         src: "/realisations/serre-dossiers.png",
