@@ -1,6 +1,8 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { REALISATION } from "@/lib/data";
+import { EASE_OUT, ONCE } from "@/lib/motion";
 import { AppWindow } from "@/components/AppWindow";
 
 type Screen = (typeof REALISATION.clients)[number]["screen"];
@@ -64,15 +66,31 @@ export function CrmScreen({ screen: s }: { screen: Screen }) {
             </div>
 
             <div className="grid gap-2.5">
-              <div className="flex h-2.5 gap-0.5 overflow-hidden rounded-full">
-                {s.progress.map((p) => (
-                  <span
-                    key={p.label}
-                    className={TONES[p.tone].bar}
-                    style={{ flexGrow: p.n / total }}
-                  />
-                ))}
-              </div>
+              {/* The year's progress fills from left to right, once. */}
+              {/* The trigger sits on the frame: a fully clipped bar never counts as visible. */}
+              <motion.div
+                initial="hidden"
+                whileInView="show"
+                viewport={ONCE}
+                className="h-2.5 overflow-hidden rounded-full"
+              >
+                <motion.div
+                  variants={{
+                    hidden: { clipPath: "inset(0 100% 0 0)" },
+                    show: { clipPath: "inset(0 0% 0 0)" },
+                  }}
+                  transition={{ duration: 0.5, ease: EASE_OUT, delay: 0.15 }}
+                  className="flex h-full gap-0.5"
+                >
+                  {s.progress.map((p) => (
+                    <span
+                      key={p.label}
+                      className={TONES[p.tone].bar}
+                      style={{ flexGrow: p.n / total }}
+                    />
+                  ))}
+                </motion.div>
+              </motion.div>
               <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-[13px] text-muted-foreground">
                 {s.progress.map((p) => (
                   <span key={p.label}>

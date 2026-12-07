@@ -4,6 +4,45 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Check, Image as ImageIcon } from "lucide-react";
 import { JOURNEE, type JourneeMoment } from "@/lib/data";
+import { EASE_OUT, ONCE } from "@/lib/motion";
+import { CountUp } from "@/components/CountUp";
+
+/* Each moment: the quote lands, then the tool's card, then its result line, like a task done. */
+const QUOTE = {
+  hidden: { opacity: 0, y: 8 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE_OUT } },
+};
+const CARD = {
+  hidden: { opacity: 0, y: 8 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.45,
+      ease: EASE_OUT,
+      delay: 0.08,
+      delayChildren: 0.3,
+      staggerChildren: 0.12,
+    },
+  },
+};
+/* Inside a card: lines fade in one after the other, the result line last. Opacity only, so the card never resizes. */
+const ITEM = {
+  hidden: { opacity: 0 },
+  show: { opacity: 1, transition: { duration: 0.3, ease: EASE_OUT } },
+};
+const CHECK = {
+  hidden: { opacity: 0, scale: 0.6 },
+  show: { opacity: 1, scale: 1, transition: { duration: 0.25, ease: EASE_OUT, delay: 0.1 } },
+};
+/* The call recording plays: bars light up from left to right. */
+const BAR = {
+  hidden: { opacity: 0.35 },
+  show: (i: number) => ({
+    opacity: i < PLAYED ? 1 : 0.35,
+    transition: { duration: 0.15, delay: i * 0.035 },
+  }),
+};
 
 /* Fake call waveform: bar heights in px, the last ones dimmed (not yet played) */
 const WAVE = [8, 16, 22, 12, 20, 10, 24, 14, 18, 9, 16, 11, 7, 13];
@@ -16,54 +55,71 @@ function CardBody({ m }: { m: JourneeMoment }) {
   if (m.mail)
     return (
       <>
-        <p className="font-mono text-xs leading-relaxed text-muted-foreground">
+        <motion.p
+          variants={ITEM}
+          className="font-mono text-xs leading-relaxed text-muted-foreground"
+        >
           À : {m.mail.to}
           <br />
           Objet : {m.mail.subject}
-        </p>
-        <p>{m.mail.body}</p>
+        </motion.p>
+        <motion.p variants={ITEM}>{m.mail.body}</motion.p>
       </>
     );
   if (m.call)
     return (
       <>
-        <div className="flex h-6 items-center gap-[3px]" aria-hidden="true">
+        <motion.div variants={ITEM} className="flex h-6 items-center gap-[3px]" aria-hidden="true">
           {WAVE.map((h, i) => (
-            <span
+            <motion.span
               key={i}
-              className={`w-[3px] rounded-sm ${i < PLAYED ? "bg-primary" : "bg-primary/35"}`}
+              custom={i}
+              variants={BAR}
+              className="w-[3px] rounded-sm bg-primary"
               style={{ height: h }}
             />
           ))}
           <span className="ml-3 font-mono text-xs text-muted-foreground">{m.call.duration}</span>
-        </div>
-        <p>
+        </motion.div>
+        <motion.p variants={ITEM}>
           <b className="font-semibold text-foreground">{m.call.caller}</b> {m.call.body}
-        </p>
+        </motion.p>
       </>
     );
   if (m.invoice)
     return (
       <>
-        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <motion.div
+          variants={ITEM}
+          className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1"
+        >
           <span className="whitespace-nowrap text-foreground">{m.invoice.ref}</span>
           <span className="font-mono text-lg whitespace-nowrap text-foreground sm:text-xl">
             {m.invoice.amount}
           </span>
-        </div>
-        <span className="w-fit rounded border border-tool-danger/40 px-2 py-0.5 font-mono text-[11px] tracking-[0.08em] text-tool-danger uppercase">
+        </motion.div>
+        <motion.span
+          variants={ITEM}
+          className="w-fit rounded border border-tool-danger/40 px-2 py-0.5 font-mono text-[11px] tracking-[0.08em] text-tool-danger uppercase"
+        >
           {m.invoice.late}
-        </span>
-        <p>{m.invoice.body}</p>
+        </motion.span>
+        <motion.p variants={ITEM}>{m.invoice.body}</motion.p>
       </>
     );
   if (m.dossier)
     return (
       <>
-        <p className="text-foreground">{m.dossier.title}</p>
+        <motion.p variants={ITEM} className="text-foreground">
+          {m.dossier.title}
+        </motion.p>
         <ul>
           {m.dossier.steps.map((s) => (
-            <li key={s.label} className={`${row} ${s.done ? "" : "text-muted-foreground"}`}>
+            <motion.li
+              key={s.label}
+              variants={ITEM}
+              className={`${row} ${s.done ? "" : "text-muted-foreground"}`}
+            >
               <span className="flex items-center gap-2">
                 <span
                   aria-hidden="true"
@@ -71,13 +127,17 @@ function CardBody({ m }: { m: JourneeMoment }) {
                     s.done ? "bg-tool-ok/15 text-tool-ok" : "border border-tool-line"
                   }`}
                 >
-                  {s.done && <Check className="h-2.5 w-2.5" strokeWidth={3} />}
+                  {s.done && (
+                    <motion.span variants={CHECK} className="grid place-items-center">
+                      <Check className="h-2.5 w-2.5" strokeWidth={3} />
+                    </motion.span>
+                  )}
                 </span>
                 <span className="sr-only">{s.done ? "Fait : " : "À venir : "}</span>
                 {s.label}
               </span>
               <span className={side}>{s.when}</span>
-            </li>
+            </motion.li>
           ))}
         </ul>
       </>
@@ -85,31 +145,36 @@ function CardBody({ m }: { m: JourneeMoment }) {
   if (m.prospects)
     return (
       <>
-        <p className="text-foreground">{m.prospects.found}</p>
+        <motion.p variants={ITEM} className="text-foreground">
+          {m.prospects.found}
+        </motion.p>
         <ul>
           {m.prospects.rows.map((r) => (
-            <li key={r.label} className={row}>
+            <motion.li key={r.label} variants={ITEM} className={row}>
               <span>{r.label}</span>
               <span className={side}>{r.status}</span>
-            </li>
+            </motion.li>
           ))}
         </ul>
-        <p className="font-mono text-xs text-muted-foreground">{m.prospects.more}</p>
+        <motion.p variants={ITEM} className="font-mono text-xs text-muted-foreground">
+          {m.prospects.more}
+        </motion.p>
       </>
     );
   if (m.article)
     return (
       <div className="flex items-center gap-4">
-        <span
+        <motion.span
+          variants={ITEM}
           aria-hidden="true"
           className="grid h-16 w-16 shrink-0 place-items-center rounded-lg border border-border bg-surface-elevated text-muted-foreground"
         >
           <ImageIcon className="h-5 w-5" strokeWidth={1.6} />
-        </span>
-        <div>
+        </motion.span>
+        <motion.div variants={ITEM}>
           <p className="font-display text-[17px] leading-snug text-foreground">{m.article.title}</p>
           <p className="mt-1.5 font-mono text-xs text-muted-foreground">{m.article.meta}</p>
-        </div>
+        </motion.div>
       </div>
     );
   return null;
@@ -119,7 +184,10 @@ function CardBody({ m }: { m: JourneeMoment }) {
 function MomentCard({ m }: { m: JourneeMoment }) {
   const { foot } = m;
   return (
-    <div className="tool-light min-w-0 overflow-hidden rounded-xl border border-border bg-card shadow-[0_18px_40px_-20px_rgba(0,0,0,.8)]">
+    <motion.div
+      variants={CARD}
+      className="tool-light min-w-0 overflow-hidden rounded-xl border border-border bg-card shadow-[0_18px_40px_-20px_rgba(0,0,0,.8)]"
+    >
       <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3 font-mono text-[10.5px] tracking-[0.08em] text-muted-foreground uppercase sm:px-[18px]">
         <span className="flex min-w-0 items-center gap-2 text-primary">
           <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
@@ -130,7 +198,10 @@ function MomentCard({ m }: { m: JourneeMoment }) {
       <div className="grid gap-2.5 px-4 py-4 text-[14px] leading-relaxed text-tool-ink-soft sm:px-[18px]">
         <CardBody m={m} />
       </div>
-      <div className="flex min-h-11 items-center justify-between gap-3 border-t border-border px-4 py-2 text-[12.5px] text-muted-foreground sm:px-[18px]">
+      <motion.div
+        variants={ITEM}
+        className="flex min-h-11 items-center justify-between gap-3 border-t border-border px-4 py-2 text-[12.5px] text-muted-foreground sm:px-[18px]"
+      >
         <span className={foot.tone === "ok" ? "text-tool-ok" : "text-primary"}>
           <span aria-hidden="true">{foot.tone === "ok" ? "✓ " : "● "}</span>
           {foot.left}
@@ -149,8 +220,8 @@ function MomentCard({ m }: { m: JourneeMoment }) {
           ) : (
             <span className="hidden font-mono text-xs sm:inline">{foot.right}</span>
           ))}
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }
 
@@ -178,10 +249,9 @@ export function Journee() {
           {JOURNEE.moments.map((m, i) => (
             <motion.li
               key={m.time}
-              initial={reduce ? false : { opacity: 0.25, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "0px 0px -20% 0px" }}
-              transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
+              initial={reduce ? false : "hidden"}
+              whileInView="show"
+              viewport={ONCE}
               className={`relative grid items-start gap-5 pl-6 md:pl-11 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14 ${
                 i >= 3 && !all ? "hidden md:grid" : ""
               }`}
@@ -190,14 +260,14 @@ export function Journee() {
                 aria-hidden="true"
                 className="absolute top-1 -left-[6px] h-[11px] w-[11px] rounded-full border-2 border-primary bg-background"
               />
-              <div className="min-w-0">
+              <motion.div variants={QUOTE} className="min-w-0">
                 <span className="font-mono text-xs tracking-[0.08em] text-primary md:text-[13px]">
                   {m.time}
                 </span>
                 <blockquote className="mt-2 max-w-[540px] font-display text-[clamp(1.5rem,2.6vw,2.125rem)] leading-[1.18] tracking-[-0.01em] text-balance md:mt-3">
                   « {m.quote} »
                 </blockquote>
-              </div>
+              </motion.div>
               <MomentCard m={m} />
             </motion.li>
           ))}
@@ -231,7 +301,7 @@ export function Journee() {
                 <dd
                   className={`font-display text-[34px] leading-none font-medium tabular-nums md:text-[44px] ${i === list.length - 1 ? "text-primary" : ""}`}
                 >
-                  {c.n}
+                  <CountUp value={c.n} />
                 </dd>
               </div>
             ))}
