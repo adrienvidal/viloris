@@ -89,7 +89,8 @@ export function Hero() {
           <Reassure className="mt-7 hidden lg:flex" />
         </div>
 
-        {/* Desktop: the card overlaps a photo of a manager reading her phone. */}
+        {/* The card overlaps a photo of a manager reading her phone: photo on the right,
+            card over its lower part. */}
         <div className="relative lg:h-[560px]">
           <Image
             src={HERO.photo.src}
@@ -97,10 +98,10 @@ export function Hero() {
             width={HERO.photo.width}
             height={HERO.photo.height}
             priority
-            sizes="420px"
-            className="absolute top-0 right-0 hidden h-[540px] w-[74%] rounded-[20px] object-cover lg:block"
+            sizes="(min-width: 640px) 440px, 82vw"
+            className="relative ml-auto block h-[320px] w-[82%] rounded-[20px] object-cover object-[50%_35%] sm:h-[420px] sm:w-[58%] lg:absolute lg:top-0 lg:right-0 lg:h-[540px] lg:w-[74%] lg:object-center"
           />
-          <div className="relative lg:absolute lg:bottom-0 lg:left-0 lg:w-[80%]">
+          <div className="relative -mt-[130px] w-[92%] sm:-mt-[170px] sm:w-[78%] lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:w-[80%]">
             <HeroNotifications step={step} setStep={setStep} />
           </div>
           <Reassure className="mt-6 flex lg:hidden" />
