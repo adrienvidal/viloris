@@ -423,7 +423,8 @@ export const REALISATION = {
       role: "Expert-comptable, Cabinet Serre",
       company: "Cabinet Serre",
       sector: "Expertise comptable",
-      photo: "/realisations/clement-serre.jpg",
+      // Photo waiting for Clément Serre's consent: file kept in assets/pending-consent/.
+      photo: "",
       logo: "",
       bricks: "Suivi des dossiers",
       detail: "Dossiers, échéances TVA, lettres de mission, historique",
