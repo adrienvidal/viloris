@@ -246,6 +246,8 @@ export const BRIQUES_SECTION = {
     name: "Votre besoin",
     short: "on le construit",
     text: "Il n'est pas dans la liste ? C'est souvent par là qu'on commence.",
+    // Service checked in the contact form when this row opens it.
+    service: "Un autre besoin",
   },
 };
 
@@ -916,15 +918,15 @@ export const CABINET = {
 
 export const CONTACT_FORM = {
   title: "Réservez votre audit gratuit",
-  subtitle: "Décrivez votre situation. Je reviens sous 24h.",
+  subtitle: "30 minutes pour repérer ce qui vous prend du temps. Je reviens vers vous sous 24 h.",
   fields: {
     name: { label: "Prénom & Nom", placeholder: "Jean Dupont" },
-    email: { label: "Email professionnel", placeholder: "jean@entreprise.com" },
+    email: { label: "Email", placeholder: "jean@entreprise.com" },
     company: { label: "Entreprise", placeholder: "Votre société (optionnel)" },
-    services: { label: "Service(s) qui vous intéressent" },
+    services: { label: "Ce qui vous prend du temps" },
     message: {
       label: "Votre situation en quelques mots",
-      placeholder: "Ex : je perds 2h par jour à qualifier mes leads manuellement…",
+      placeholder: "Ex : on passe nos fins de journée à relancer les factures impayées…",
     },
   },
   services: [
@@ -934,6 +936,7 @@ export const CONTACT_FORM = {
     "Suivi des dossiers",
     "Prospection",
     "Site web",
+    "Un autre besoin",
     "Je ne sais pas encore",
   ],
   cta: "Envoyer ma demande",
