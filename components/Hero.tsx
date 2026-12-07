@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { CTA_LABEL, HERO } from "@/lib/data";
 import { useContactModal } from "@/lib/contact-modal-context";
@@ -88,8 +89,20 @@ export function Hero() {
           <Reassure className="mt-7 hidden lg:flex" />
         </div>
 
-        <div>
-          <HeroNotifications step={step} setStep={setStep} />
+        {/* Desktop: the card overlaps a photo of a manager reading her phone. */}
+        <div className="relative lg:h-[560px]">
+          <Image
+            src={HERO.photo.src}
+            alt=""
+            width={HERO.photo.width}
+            height={HERO.photo.height}
+            priority
+            sizes="420px"
+            className="absolute top-0 right-0 hidden h-[540px] w-[74%] rounded-[20px] object-cover lg:block"
+          />
+          <div className="relative lg:absolute lg:bottom-0 lg:left-0 lg:w-[80%]">
+            <HeroNotifications step={step} setStep={setStep} />
+          </div>
           <Reassure className="mt-6 flex lg:hidden" />
         </div>
       </div>
