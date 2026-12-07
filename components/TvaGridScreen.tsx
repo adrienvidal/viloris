@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { CABINET } from "@/lib/data";
 import { AppWindow } from "@/components/AppWindow";
 import { TONES } from "@/components/CrmScreen";
@@ -13,6 +14,10 @@ const CELL: Record<string, { code: string; tone: string }> = {
 
 // On phones only the first two months show, so the grid stays readable.
 const hideOnPhone = (i: number) => (i >= 2 ? "hidden sm:flex" : "flex");
+
+/* The year fills in month by month, July to December, then the totals count up. */
+/* The year fills in month by month, July to December. Plain CSS, so it starts with the
+   first paint and never waits for the page's JavaScript (see .tva-cell in globals.css). */
 
 /* Illustration of the cabinet CRM's TVA deadline grid, in the site's colours. */
 export function TvaGridScreen() {
@@ -62,7 +67,8 @@ export function TvaGridScreen() {
                   return (
                     <span
                       key={s.months[i]}
-                      className={`${hideOnPhone(i)} h-[26px] items-center justify-center rounded-[7px] text-[11px] font-semibold tracking-[.04em] ${
+                      style={{ "--col": i } as CSSProperties}
+                      className={`tva-cell ${hideOnPhone(i)} h-[26px] items-center justify-center rounded-[7px] text-[11px] font-semibold tracking-[.04em] ${
                         cell ? TONES[cell.tone].chip : ""
                       }`}
                     >

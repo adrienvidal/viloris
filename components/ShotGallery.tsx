@@ -60,9 +60,8 @@ export function ShotGallery({
 
       <dialog
         ref={dialog}
-        onClose={() => setOpen(null)}
         onClick={() => dialog.current?.close()}
-        className="m-auto max-h-[92vh] w-[min(1200px,94vw)] overflow-visible bg-transparent p-0 backdrop:bg-black/80"
+        className="zoom-dialog m-auto max-h-[92vh] w-[min(1200px,94vw)] overflow-visible bg-transparent p-0"
       >
         {open && (
           <figure className="m-0">

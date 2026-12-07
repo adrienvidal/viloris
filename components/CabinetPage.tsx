@@ -2,10 +2,67 @@
 
 import { TvaGridScreen } from "@/components/TvaGridScreen";
 import { ShotGallery } from "@/components/ShotGallery";
+import { useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Check, Plus } from "lucide-react";
 import { CABINET, CTA_LABEL } from "@/lib/data";
 import { useContactModal } from "@/lib/contact-modal-context";
+import { EASE_OUT, ONCE } from "@/lib/motion";
+
+/* A day at the cabinet: the pain lands, then what the CRM did about it. */
+const QUOTE = {
+  hidden: { opacity: 0, y: 8 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: EASE_OUT } },
+};
+const ANSWER = {
+  hidden: { opacity: 0 },
+  show: { opacity: 1, transition: { duration: 0.35, ease: EASE_OUT, delay: 0.15 } },
+};
+
+/* Same behaviour as the home FAQ: one answer open at a time, height and fade. */
+function CabinetFaq({ items }: { items: readonly { q: string; a: string }[] }) {
+  const [open, setOpen] = useState<number | null>(null);
+  return (
+    <div className="border-b border-border">
+      {items.map((x, i) => {
+        const isOpen = open === i;
+        return (
+          <div key={x.q} className="border-t border-border">
+            <button
+              type="button"
+              onClick={() => setOpen(isOpen ? null : i)}
+              aria-expanded={isOpen}
+              aria-controls={`cab-faq-${i}`}
+              className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 py-4 text-left font-display text-lg font-medium"
+            >
+              {x.q}
+              <Plus
+                aria-hidden="true"
+                className={`h-5 w-5 shrink-0 text-primary transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}
+              />
+            </button>
+            <AnimatePresence initial={false}>
+              {isOpen && (
+                <motion.div
+                  id={`cab-faq-${i}`}
+                  role="region"
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.25, ease: EASE_OUT }}
+                  className="overflow-hidden"
+                >
+                  <p className="max-w-[62ch] pb-5 text-muted-foreground">{x.a}</p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 function SectionHead({ title, accent, intro }: { title: string; accent: string; intro?: string }) {
   return (
@@ -32,6 +89,7 @@ function AuditButton() {
 }
 
 export function CabinetPage() {
+  const reduce = useReducedMotion();
   const { serre, fonctions, prix, faq, audit } = CABINET;
 
   return (
@@ -83,16 +141,23 @@ export function CabinetPage() {
           />
           <ol className="border-b border-border">
             {CABINET.journee.moments.map((m) => (
-              <li
+              <motion.li
                 key={m.time}
+                initial={reduce ? false : "hidden"}
+                whileInView="show"
+                viewport={ONCE}
                 className="grid items-baseline gap-2 border-t border-border py-5 md:grid-cols-[90px_1.2fr_1fr] md:gap-7"
               >
                 <span className="font-display text-[15px] tabular-nums text-muted-foreground">
                   {m.time}
                 </span>
-                <q className="font-display text-[22px] leading-tight">{m.quote}</q>
-                <p className="text-[15px] text-muted-foreground">{m.what}</p>
-              </li>
+                <motion.q variants={QUOTE} className="font-display text-[22px] leading-tight">
+                  {m.quote}
+                </motion.q>
+                <motion.p variants={ANSWER} className="text-[15px] text-muted-foreground">
+                  {m.what}
+                </motion.p>
+              </motion.li>
             ))}
           </ol>
         </div>
@@ -153,20 +218,7 @@ export function CabinetPage() {
           <h2 className="section-title">
             {faq.title} <span className="text-primary">{faq.title_accent}</span>
           </h2>
-          <div className="border-b border-border">
-            {faq.items.map((x) => (
-              <details key={x.q} className="group border-t border-border">
-                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-display text-lg font-medium [&::-webkit-details-marker]:hidden">
-                  {x.q}
-                  <Plus
-                    aria-hidden="true"
-                    className="h-5 w-5 shrink-0 text-primary transition-transform group-open:rotate-45"
-                  />
-                </summary>
-                <p className="max-w-[62ch] pb-5 text-muted-foreground">{x.a}</p>
-              </details>
-            ))}
-          </div>
+          <CabinetFaq items={faq.items} />
         </div>
       </section>
 
