@@ -107,11 +107,13 @@ export const HERO_FEED = {
       text: "Des entreprises qui ressemblent à vos meilleurs clients, un mail prêt pour chacune.",
     },
   ],
+  // Last notification of the day, shaped like the others.
   summary: {
+    title: "Bilan du soir",
     time: "19 h 30",
-    before: "Tout est fait, sauf",
-    strong: "2 décisions pour vous",
-    recap: "9 mails · 3 appels · 4 relances · 27 prospects",
+    n: "2",
+    label: "décisions pour vous",
+    text: "Tout le reste est fait : 9 mails, 3 appels, 4 relances, 27 prospects.",
   },
   sample: "Données d'exemple",
 };

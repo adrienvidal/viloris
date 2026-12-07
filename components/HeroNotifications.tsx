@@ -67,7 +67,7 @@ export function HeroNotifications({
       <div
         ref={ref}
         role="img"
-        aria-label={`${HERO_FEED.label} : ${summary.recap}. ${summary.time}, ${summary.before} ${summary.strong}.`}
+        aria-label={`${HERO_FEED.label} : ${summary.title}, ${summary.time}. ${summary.n} ${summary.label}. ${summary.text}`}
         className="flex h-[320px] flex-col gap-3.5 overflow-hidden rounded-3xl border border-border bg-surface shadow-[0_30px_60px_rgba(0,0,0,.45)] bg-[radial-gradient(80%_70%_at_100%_0%,rgba(96,167,214,.16),transparent_60%)] p-4 sm:p-6"
       >
         <div aria-hidden="true" className="flex items-center justify-between text-[13px]">
@@ -89,13 +89,26 @@ export function HeroNotifications({
                 initial={enter}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={MOVE}
-                className="hero-glow flex flex-col gap-1 rounded-[14px] border border-primary/55 bg-primary/12 px-4 py-3"
+                className="hero-glow rounded-[14px] border border-primary/55 bg-primary/12 px-4 py-3"
               >
-                <span className="text-sm">
-                  <b className="font-display font-medium text-primary">{summary.time}</b> ·{" "}
-                  {summary.before} <b className="font-semibold">{summary.strong}</b>.
-                </span>
-                <span className="text-xs text-muted-foreground">{summary.recap}</span>
+                <div className="flex items-center justify-between gap-3 text-[11px] text-muted-foreground">
+                  <span className="flex items-center gap-2 tracking-[.06em] uppercase">
+                    <span className="size-1.5 rounded-full bg-primary" />
+                    {summary.title}
+                  </span>
+                  <span>{summary.time}</span>
+                </div>
+                <div className="mt-1 flex items-baseline gap-1.5">
+                  <span className="font-display text-xl leading-none font-medium text-primary tabular-nums">
+                    {summary.n}
+                  </span>
+                  <span className="font-display text-base font-medium sm:text-[17px]">
+                    {summary.label}
+                  </span>
+                </div>
+                <p className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">
+                  {summary.text}
+                </p>
               </motion.div>
             )}
             {cards.map((x, i) => {
