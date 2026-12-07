@@ -3,9 +3,9 @@
 ## Reprise
 
 ```
-✅ Fait      Formulaire, metas, photo du haut, ardoise, outil clair, animations, fiche Serre (PR #59 à #67)
+✅ Fait      Nouveau site en ligne (PR #71), photo du haut sur téléphone, SEO et GEO technique
 ⛔ Bloqué    Accord photo de Clément Serre, sa citation et le logo du cabinet (Adrien)
-🎯 Priorité  Adrien relit dev sur ordinateur et téléphone, puis accord pour la mise en prod
+🎯 Priorité  Adrien teste le formulaire en ligne, puis lot 3 SEO : Google Business Profile, LinkedIn
 ```
 
 ## Réalisé
@@ -77,10 +77,30 @@
   (fait le 07/12, PR #59) ; sa décision sur la page cabinets annotée (remplacée le 07/12).
 - Archivage : rien à archiver, la racine garde les trois sessions les plus récentes.
 
+## Réalisé, suite (photo mobile, SEO / GEO, mise en prod, PR #69 à #71)
+
+- **Photo du haut sur téléphone et tablette** : maquette de trois versions sur captures réelles
+  (https://claude.ai/artifact/BPRaqw8rGTfWeSrqKbdMU3), Adrien a choisi la piste 1 : photo à
+  droite, carte posée sur son bas, comme sur ordinateur. Tablette resserrée pour garder le visage.
+  PR #69 fusionnée.
+- **Veille SEO / GEO** : Viloris absent des recherches, site en ligne encore l'ancien. Concurrents
+  qui remontent avec des pages de guides et des prix : Tensoria, Kolonell, Nexco (CRM cabinets).
+  Skills les plus installés (`seo-audit`, `ai-seo`) déjà présents, rien de mieux à installer.
+- **Lot 1 SEO / GEO technique** (spec, repasse et plan dans
+  `docs/superpowers/plans/2026-12-07-lot1-seo-geo-technique.md`) : données structurées Viloris
+  (entreprise, service, six briques, dès 3 500 € HT) à la place de l'ancien « WEBNROLLS,
+  Développeur IA », données structurées de la page cabinets (sans prix), `/llms.txt` construit
+  depuis `lib/data.ts`. PR #70 fusionnée.
+- Lots 2 à 4 du plan SEO / GEO reportés dans `reste-a-faire.md`.
+- **Mise en prod** (PR #71, accord d'Adrien) : www.viloris.io affiche le nouveau site ;
+  `/llms.txt`, `/cabinets-comptables` et l'image de partage répondent.
+- Levé : « relire `dev` puis accord pour la mise en prod » est fait.
+
 ## Reste à faire
 
-- [ ] Adrien : relire `dev` sur ordinateur et téléphone, puis accord pour la mise en prod
-  (`gh pr create --base main --head dev`).
+- [ ] Adrien : envoyer un message test par le formulaire en ligne (variables Gmail de production
+  non vérifiées depuis ici, la CLI Vercel n'est pas installée).
+- [ ] Adrien : déclarer le site dans Google Search Console et y envoyer le plan du site.
 - [ ] Adrien : garder ou retirer la case « Un autre besoin », ajoutée sans validation explicite.
 - [ ] Option : éclaircir les cartes « À valider » du téléphone comme les notifications du haut.
 - [ ] Adrien : la citation de Clément Serre, une fois son accord obtenu, s'affiche au-dessus de la
@@ -97,6 +117,10 @@
 - Accord photo, citation et logo Serre : Adrien.
 
 ## Décisions
+
+- Photo du haut (07/12) : affichée aussi sur téléphone et tablette, carte posée sur son bas.
+- `/llms.txt` (07/12) : reprend les textes validés ; phrase de prix validée par Adrien
+  (« À partir de 3 500 € HT, prix donné par écrit après l'audit gratuit de 30 minutes. »).
 
 - Animations (07/12) : jouées une fois, courtes, là où elles montrent l'outil au travail ; rien ne
   fait sauter la page. Une saccade se filme image par image avant d'être corrigée.
