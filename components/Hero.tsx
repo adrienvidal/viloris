@@ -13,7 +13,7 @@ function TitleEnd({ step }: { step: number }) {
   const current = Math.min(step, HERO.rotating.length) - 1;
   // All endings share one grid cell, so the title keeps the height of the longest one.
   return (
-    <span className="grid text-primary">
+    <span className="grid text-primary-ink">
       {HERO.rotating.map((end, i) => (
         <span
           key={end}
@@ -62,10 +62,10 @@ export function Hero() {
     <section id="top" className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-20">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_80%_10%,rgba(120,194,230,.26),transparent_65%),linear-gradient(180deg,#18222d,transparent)] [mask-image:linear-gradient(to_bottom,black_70%,transparent)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_75%_at_78%_40%,rgba(96,167,214,.2),transparent_70%),linear-gradient(180deg,var(--cream),var(--cream-deep))]"
       />
       <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-5 md:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
-        <div>
+        <div className="surface-light text-foreground">
           <h1 className="mb-6 min-h-[2.1em] font-display text-[min(7.6vw,2.25rem)] sm:text-[clamp(2.25rem,4vw,3.6rem)] font-semibold leading-[1.04] tracking-[-0.035em]">
             <span className="block">{HERO.headline}</span>
             <TitleEnd step={step} />
@@ -103,7 +103,7 @@ export function Hero() {
           <div className="relative lg:absolute lg:bottom-0 lg:left-0 lg:w-[80%]">
             <HeroNotifications step={step} setStep={setStep} />
           </div>
-          <Reassure className="mt-6 flex lg:hidden" />
+          <Reassure className="surface-light mt-6 flex lg:hidden" />
         </div>
       </div>
     </section>

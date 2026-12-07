@@ -34,6 +34,8 @@
   --color-surface: var(--surface);
   --color-surface-elevated: var(--surface-elevated);
   --color-warm: var(--warm);
+  --color-ink: var(--ink);
+  --color-primary-ink: var(--primary-ink);
 }
 
 :root {
@@ -64,6 +66,11 @@
   --input: #232b35;
   --ring: #60a7d6;
   --warm: #f0904f;
+  /* Cream hero: light ground, dark ink, deeper blue for large text. */
+  --cream: #f6f3ef;
+  --cream-deep: #eee8df;
+  --ink: #13202c;
+  --primary-ink: #2a74a8;
 }
 
 @layer base {
@@ -147,6 +154,13 @@
     background-image: radial-gradient(oklch(1 0 0 / 0.04) 1px, transparent 1px);
     background-size: 3px 3px;
   }
+  /* Light zone on the cream hero: dark text tokens. Cards inside keep the dark ones. */
+  .surface-light {
+    --foreground: var(--ink);
+    --muted-foreground: #46535f;
+    --border: #c9c1b6;
+  }
+
   .cta-btn {
     background: var(--color-primary);
     color: var(--color-primary-foreground);

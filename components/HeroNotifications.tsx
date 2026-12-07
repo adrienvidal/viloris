@@ -151,7 +151,7 @@ export function HeroNotifications({
           </AnimatePresence>
         </div>
       </div>
-      <div className="flex justify-end text-xs text-muted-foreground">
+      <div className="surface-light flex justify-end text-xs text-muted-foreground">
         <span>{HERO_FEED.sample}</span>
       </div>
     </div>
