@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { ArrowRight, Check, Minus, Plus } from "lucide-react";
 import { BRIQUES, BRIQUES_SECTION as S } from "@/lib/data";
@@ -19,16 +19,27 @@ const KEY_STEP: Record<string, number> = {
 const label = "font-mono text-[10.5px] tracking-[0.12em] text-muted-foreground uppercase";
 const chip = "inline-flex items-center gap-2 rounded-md border border-border text-[#e4ded7]";
 
-/* One block of the panel: rises in after the previous one. The client's message comes
-   first, the tool's answer a beat later, like a conversation. */
-function Step({ k, delay, children }: { k: number; delay?: number; children: ReactNode }) {
+/* Follows the height of its content smoothly, so the page below never jumps. */
+function AutoHeight({ children }: { children: ReactNode }) {
+  const inner = useRef<HTMLDivElement>(null);
+  const [h, setH] = useState<number | "auto">("auto");
+  useEffect(() => {
+    const el = inner.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setH(el.offsetHeight));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   return (
     <motion.div
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.22, ease: EASE_OUT, delay: delay ?? k * 0.04 }}
+      animate={{ height: h }}
+      initial={false}
+      transition={{ duration: 0.25, ease: EASE_OUT }}
+      className="overflow-hidden"
     >
-      {children}
+      <div ref={inner} className="relative">
+        {children}
+      </div>
     </motion.div>
   );
 }
@@ -36,64 +47,58 @@ function Step({ k, delay, children }: { k: number; delay?: number; children: Rea
 function Panel({ b }: { b: Brique }) {
   return (
     <>
-      <Step k={0}>
-        <div className="flex items-center justify-between gap-3">
-          <span className="font-mono text-[11px] tracking-[0.1em] text-primary uppercase">
-            <span aria-hidden="true">● </span>
-            {S.card_prefix} · {b.name}
+      <div className="flex items-center justify-between gap-3">
+        <span className="font-mono text-[11px] tracking-[0.1em] text-primary uppercase">
+          <span aria-hidden="true">● </span>
+          {S.card_prefix} · {b.name}
+        </span>
+        {S.price && (
+          <span className="font-mono text-xs whitespace-nowrap text-muted-foreground">
+            dès {S.price} € HT / mois
           </span>
-          {S.price && (
-            <span className="font-mono text-xs whitespace-nowrap text-muted-foreground">
-              dès {S.price} € HT / mois
-            </span>
-          )}
-        </div>
-        <h3 className="mt-4 font-display text-[clamp(1.375rem,2.2vw,1.875rem)] leading-[1.18] text-balance">
-          {b.promise}
-        </h3>
-      </Step>
-      <Step k={1}>
-        <p className="mt-3.5 text-[15px] leading-relaxed text-muted-foreground">{b.description}</p>
-      </Step>
+        )}
+      </div>
+      <h3 className="mt-4 font-display text-[clamp(1.375rem,2.2vw,1.875rem)] leading-[1.18] text-balance">
+        {b.promise}
+      </h3>
+      <p className="mt-3.5 text-[15px] leading-relaxed text-muted-foreground">{b.description}</p>
 
-      <Step k={2}>
-        <p className={`mt-6 ${label}`}>{S.labels.missions}</p>
-        <ul className="mt-2.5 flex flex-wrap gap-2">
-          {b.missions.map((m) => (
-            <li key={m} className={`${chip} px-3 py-1.5 text-[13px]`}>
-              <Check aria-hidden="true" className="h-3 w-3 text-[#9fd6bb]" strokeWidth={3} />
-              {m}
-            </li>
-          ))}
-        </ul>
-      </Step>
+      <p className={`mt-6 ${label}`}>{S.labels.missions}</p>
+      <ul className="mt-2.5 flex flex-wrap gap-2">
+        {b.missions.map((m) => (
+          <li key={m} className={`${chip} px-3 py-1.5 text-[13px]`}>
+            <Check aria-hidden="true" className="h-3 w-3 text-[#9fd6bb]" strokeWidth={3} />
+            {m}
+          </li>
+        ))}
+      </ul>
 
-      <Step k={3}>
-        <p className={`mt-6 ${label}`}>{S.labels.example}</p>
-        <div className="tool-light mt-2.5 rounded-lg border border-border bg-tool px-4 py-3.5">
-          <p className="font-mono text-[10.5px] tracking-[0.08em] text-primary uppercase">
-            {b.example.from}
-          </p>
-          <p className="mt-1.5 text-[14.5px] leading-normal">{b.example.ask}</p>
-        </div>
-      </Step>
-      <Step k={4} delay={0.42}>
+      <p className={`mt-6 ${label}`}>{S.labels.example}</p>
+      <div className="tool-light mt-2.5 rounded-lg border border-border bg-tool px-4 py-3.5">
+        <p className="font-mono text-[10.5px] tracking-[0.08em] text-primary uppercase">
+          {b.example.from}
+        </p>
+        <p className="mt-1.5 text-[14.5px] leading-normal">{b.example.ask}</p>
+      </div>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.25, ease: EASE_OUT, delay: 0.3 }}
+      >
         <p className="tool-light mt-2 rounded-lg border border-border bg-tool px-4 py-3.5 text-[14.5px] leading-relaxed text-tool-ink-soft">
           {b.example.done}{" "}
           <strong className="font-semibold text-foreground">{b.example.decide}</strong>
         </p>
-      </Step>
+      </motion.div>
 
-      <Step k={5} delay={0.5}>
-        <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-border pt-4">
-          <span className={`mr-2 ${label}`}>{S.labels.tools}</span>
-          {b.tools.map((t) => (
-            <span key={t} className={`${chip} px-2.5 py-1 text-[12.5px]`}>
-              {t}
-            </span>
-          ))}
-        </div>
-      </Step>
+      <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-border pt-4">
+        <span className={`mr-2 ${label}`}>{S.labels.tools}</span>
+        {b.tools.map((t) => (
+          <span key={t} className={`${chip} px-2.5 py-1 text-[12.5px]`}>
+            {t}
+          </span>
+        ))}
+      </div>
     </>
   );
 }
@@ -237,14 +242,23 @@ export function Briques() {
               aria-labelledby={`brique-${i}`}
               className={`hidden min-w-0 px-[30px] pt-7 pb-6 lg:block ${panelBox}`}
             >
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={i}
-                  exit={{ opacity: 0, transition: { duration: 0.12, ease: EASE_OUT } }}
-                >
-                  <Panel b={BRIQUES[i]} />
-                </motion.div>
-              </AnimatePresence>
+              {/* Old and new content cross-fade while the box eases to its new height. */}
+              <AutoHeight>
+                <AnimatePresence mode="popLayout" initial={false}>
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0 }}
+                    animate={{
+                      opacity: 1,
+                      transition: { duration: 0.2, ease: EASE_OUT, delay: 0.05 },
+                    }}
+                    exit={{ opacity: 0, transition: { duration: 0.1, ease: EASE_OUT } }}
+                    className="w-full"
+                  >
+                    <Panel b={BRIQUES[i]} />
+                  </motion.div>
+                </AnimatePresence>
+              </AutoHeight>
             </div>
           </div>
         </div>
