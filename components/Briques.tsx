@@ -76,7 +76,7 @@ const panelBox =
 export function Briques() {
   const [i, setI] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const { openModal } = useContactModal();
+  const { openModalWith } = useContactModal();
 
   const onKey = (e: KeyboardEvent) => {
     const delta = KEY_STEP[e.key] ?? 0;
@@ -169,7 +169,7 @@ export function Briques() {
             </div>
             <button
               type="button"
-              onClick={openModal}
+              onClick={() => openModalWith(S.own.service)}
               className="group flex min-h-16 w-full cursor-pointer items-center gap-4 border-b border-dashed border-[#384350] px-1 text-left lg:px-4"
             >
               <Plus aria-hidden="true" className="h-4 w-4 shrink-0 text-primary" />

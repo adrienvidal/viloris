@@ -7,12 +7,22 @@ export const CALENDLY_URL = "https://calendly.com/contact-viloris/30min";
 export const CONTACT_EMAIL = "contact@viloris.io";
 
 export const META = {
-  title: "Viloris · Des outils sur-mesure pour les PME",
+  title: "Viloris · Un outil sur-mesure pour votre PME",
   description:
-    "Des outils sur-mesure qui relancent vos clients, suivent vos échéances et rangent vos mails, branchés sur vos logiciels. Audit gratuit de 30 minutes.",
+    "Un outil sur-mesure qui répond à vos clients, prend vos appels, relance vos factures et suit vos dossiers. Branché sur vos logiciels. Audit gratuit de 30 min.",
+  siteName: "Viloris",
   og: {
-    title: "Viloris · Des outils sur-mesure pour les PME",
-    description: "Des outils sur-mesure, branchés sur vos logiciels. Audit gratuit de 30 minutes.",
+    title: "Viloris · Un outil sur-mesure pour votre PME",
+    description: "Branché sur vos logiciels. Audit gratuit de 30 minutes.",
+  },
+  // Text of the share image served by app/og/route.tsx.
+  image: {
+    domain: "viloris.io",
+    headline: "Un outil sur-mesure",
+    headline_accent: "pour votre PME.",
+    sub: "Branché sur vos logiciels. Audit gratuit de 30 minutes.",
+    name: "Adrien Vidal",
+    role: "fondateur de Viloris",
   },
 };
 
@@ -246,6 +256,8 @@ export const BRIQUES_SECTION = {
     name: "Votre besoin",
     short: "on le construit",
     text: "Il n'est pas dans la liste ? C'est souvent par là qu'on commence.",
+    // Service checked in the contact form when this row opens it.
+    service: "Un autre besoin",
   },
 };
 
@@ -695,7 +707,7 @@ export const FOUNDER_SECTION = {
   title: "Qui est",
   title_accent: "derrière.",
   quote:
-    "Pendant douze ans, j'ai construit des interfaces pour Chanel, Fnac Darty ou Prisma Media. Aujourd'hui, ma propre entreprise tourne sur un outil que j'ai construit : dossiers clients, tâches, comptabilité, banque. C'est moi qui mène chaque audit : vous parlez à celui qui construira le vôtre.",
+    "Je construis des outils depuis douze ans, pour Chanel, Fnac Darty ou Prisma Media. Ma propre entreprise tourne sur le mien : dossiers, tâches, comptabilité, banque. Un seul interlocuteur : celui qui fait l'audit construit aussi votre outil.",
   signature: "Adrien Vidal · fondateur de Viloris",
 };
 export const AUDIT = {
@@ -715,7 +727,7 @@ export const CABINET = {
   meta: {
     title: "CRM pour cabinets comptables · Viloris",
     description:
-      "Dossiers, échéances fiscales, pièces, lettres de mission et relances au même endroit. Un CRM prêt à l'emploi, adapté à votre cabinet, dès 3 500 € HT.",
+      "Dossiers, échéances fiscales, pièces, lettres de mission et relances au même endroit. Un CRM prêt à l'emploi, adapté à votre cabinet.",
   },
   kicker: "Pour les cabinets d'expertise comptable",
   title: "Le CRM qui ne laisse passer",
@@ -916,21 +928,25 @@ export const CABINET = {
 
 export const CONTACT_FORM = {
   title: "Réservez votre audit gratuit",
-  subtitle: "Décrivez votre situation. Je reviens sous 24h.",
+  subtitle: "30 minutes pour repérer ce qui vous prend du temps. Je reviens vers vous sous 24 h.",
   fields: {
     name: { label: "Prénom & Nom", placeholder: "Jean Dupont" },
-    email: { label: "Email professionnel", placeholder: "jean@entreprise.com" },
+    email: { label: "Email", placeholder: "jean@entreprise.com" },
     company: { label: "Entreprise", placeholder: "Votre société (optionnel)" },
-    services: { label: "Service(s) qui vous intéressent" },
+    services: { label: "Ce qui vous prend du temps" },
     message: {
       label: "Votre situation en quelques mots",
-      placeholder: "Ex : je perds 2h par jour à qualifier mes leads manuellement…",
+      placeholder: "Ex : on passe nos fins de journée à relancer les factures impayées…",
     },
   },
   services: [
-    "Agents IA & Automatisations",
-    "Site Web Haute Performance",
-    "Maintenance & Évolution",
+    "Réponses aux clients",
+    "Téléphone",
+    "Relances",
+    "Suivi des dossiers",
+    "Prospection",
+    "Site web",
+    "Un autre besoin",
     "Je ne sais pas encore",
   ],
   cta: "Envoyer ma demande",

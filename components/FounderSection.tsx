@@ -7,20 +7,13 @@ export function FounderSection() {
   return (
     <section className="border-t border-border py-24 md:py-28">
       <div className="mx-auto grid max-w-7xl items-start gap-14 px-5 md:px-8 md:grid-cols-[240px_1fr]">
-        <div className="relative w-[240px]">
+        <div className="w-[240px]">
           <Image
             src="/adrien-profil.webp"
             alt="Adrien Vidal à son bureau"
             width={240}
             height={300}
             className="h-[300px] w-[240px] rounded-[14px] object-cover"
-          />
-          <Image
-            src="/avatar/salut.png"
-            alt=""
-            width={100}
-            height={150}
-            className="absolute -right-11 -bottom-3.5 h-[150px] w-auto drop-shadow-[0_12px_18px_rgba(0,0,0,.55)]"
           />
         </div>
         <div>

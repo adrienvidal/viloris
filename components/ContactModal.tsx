@@ -26,7 +26,7 @@ const PANEL = {
 };
 
 export function ContactModal() {
-  const { isOpen, closeModal } = useContactModal();
+  const { isOpen, preset, closeModal } = useContactModal();
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -41,6 +41,8 @@ export function ContactModal() {
 
   useEffect(() => {
     if (isOpen) {
+      // Keep a draft left with Escape: add the preset to the services already checked.
+      if (preset) setSelectedServices((prev) => (prev.includes(preset) ? prev : [...prev, preset]));
       openerRef.current = document.activeElement as HTMLElement | null;
       const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
       document.body.style.overflow = "hidden";
@@ -58,7 +60,7 @@ export function ContactModal() {
       document.body.style.overflow = "";
       document.body.style.paddingRight = "";
     };
-  }, [isOpen]);
+  }, [isOpen, preset]);
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
