@@ -14,10 +14,8 @@ Items ouverts repris des sessions archivées. Cocher puis retirer un item quand 
   montre un jour. Repris du 2026-11-25.
 - [ ] Adrien : les deux chiffres réels du haut de page, si le haut de page en affiche un jour.
   Repris du 2026-11-28.
-- [ ] Plan SEO / GEO du 2026-12-07 (le lot 1 technique est fait ce jour-là, voir
+- [ ] Plan SEO / GEO du 2026-12-07 (lot 1 technique et mise en prod faits le 07/12, voir
   `docs/superpowers/plans/2026-12-07-lot1-seo-geo-technique.md`) :
-  - Lot 2 : mettre en prod. Le site en ligne est encore l'ancien (« Agents sur-mesure »), donc ni
-    Google ni les IA ne voient la nouvelle offre.
   - Lot 3 (Adrien, en continu) : fiche Google Business Profile, posts LinkedIn de cas concrets
     (Serre) avec lien, inscription dans quelques annuaires d'agences (La Fabrique du Net…).
   - Lot 4 (à cadrer avec Adrien, texte par texte) : une page par brique (relance des factures,
