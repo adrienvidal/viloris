@@ -1,9 +1,9 @@
-# 2026-12-07 : formulaire de contact, texte du fondateur, metas et image de partage
+# 2026-12-07 : formulaire, fondateur, metas, puis haut de page et couleurs du site
 
 ## Reprise
 
 ```
-✅ Fait      Formulaire aligné sur les briques, texte fondateur, metas et image de partage (PR #59)
+✅ Fait      Formulaire, metas (PR #59), photo du haut de page, fond ardoise, outil clair (PR #61)
 ⛔ Bloqué    Accord photo de Clément Serre, sa citation et le logo du cabinet (Adrien)
 🎯 Priorité  Adrien relit dev sur ordinateur et téléphone, puis accord pour la mise en prod
 ```
@@ -29,11 +29,29 @@
   accessibilité corrigées le 29/11, points ouverts repris dans le backlog ou la session du 06/12).
 - Backlog : « retirer `runtime = "edge"` de `app/og/route.tsx` » fait ; il reste Next 16.
 
+## Réalisé, suite (haut de page et couleurs, PR #61)
+
+- **Haut de page** : maquette de trois pistes de fond, puis photo cadrée à droite façon vtensor.
+  Adrien a choisi la piste 3c : une dirigeante qui lit une notification sur son téléphone
+  (Unsplash, Vitaly Gariev, licence libre). Photo sur ordinateur seulement.
+- **Bilan du soir** : même forme que les autres notifications (« Bilan du soir · 2 décisions
+  pour vous »), cadre bleu gardé.
+- **Titre** : 58 px au lieu de 51, plus gras, colonne de texte élargie ; deux lignes de 320 à 2 560 px.
+- **Couleurs** : six versions de la page comparées sur captures réelles (actuelle, tout crème,
+  alternance, outil blanc, deux dosages), puis repasse utilisateur. Retenu : fond ardoise et tous
+  les écrans de l'outil en bleu-gris clair (carte du haut, journée type, bilan, téléphone, CRM et
+  grille TVA Serre, exemples des briques). Couleurs de l'outil centralisées (`--tool-*`, `.tool-light`).
+- Notifications du haut plus claires que leur carte pour qu'elles ressortent.
+- Maquette : https://claude.ai/artifact/92Rvm98UED6gP6op1EyBwj (publique, réglée par Adrien).
+- PR #61 fusionnée dans `dev` avec l'accord d'Adrien.
+
 ## Reste à faire
 
 - [ ] Adrien : relire `dev` sur ordinateur et téléphone, puis accord pour la mise en prod
   (`gh pr create --base main --head dev`).
 - [ ] Adrien : garder ou retirer la case « Un autre besoin », ajoutée sans validation explicite.
+- [ ] Option : éclaircir les cartes « À valider » du téléphone comme les notifications du haut.
+- [ ] Plus tard : remplacer la photo de banque d'images par une vraie photo de client.
 - [ ] Adrien : supprimer ou garder les images de l'avatar (`public/avatar/`, `public/avatar-salut.webp`),
   plus utilisées nulle part.
 - [ ] Les autres points ouverts du 06/12 restent valables (accord Serre, lettres de mission, prix
@@ -44,6 +62,10 @@
 - Accord photo, citation et logo Serre : Adrien.
 
 ## Décisions
+
+- Couleurs (07/12) : fond ardoise, écrans de l'outil bleu-gris clair, jamais de blanc pur sur
+  sombre (« contraste violent »). Tout crème et alternance écartés.
+- Haut de page : photo cadrée à droite, carte de l'outil posée dessus, pas de photo sur téléphone.
 
 - Texte fondateur : version B.
 - Les metas et l'image de partage lisent leurs textes dans `META` (`lib/data.ts`).
