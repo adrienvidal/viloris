@@ -7,12 +7,12 @@ export function WindowBar({ children, size = "md" }: { children?: ReactNode; siz
   const dot = size === "sm" ? "size-2" : "size-2.5";
   return (
     <div
-      className={`flex items-center gap-2 border-b border-[#2a333f] bg-[#202833] shadow-[inset_0_1px_0_rgba(255,255,255,.08)] ${
+      className={`flex items-center gap-2 border-b border-tool-line bg-tool-raised shadow-[inset_0_1px_0_rgba(255,255,255,.5)] ${
         size === "sm" ? "px-3 py-2" : "px-3.5 py-2.5"
       }`}
     >
       {[0, 1, 2].map((d) => (
-        <span key={d} className={`${dot} rounded-full bg-[#3a4552]`} />
+        <span key={d} className={`${dot} rounded-full bg-tool-line`} />
       ))}
       {children}
     </div>
@@ -29,7 +29,7 @@ export function AppWindow({ title, children }: { title: string; children: ReactN
       />
       <div
         aria-hidden="true"
-        className="overflow-hidden rounded-[14px] border border-[#3a4552] bg-[#1a212a] shadow-[0_30px_70px_-25px_rgba(20,60,100,.7)]"
+        className="tool-light overflow-hidden rounded-[14px] border border-tool-line bg-tool shadow-[0_30px_70px_-25px_rgba(20,60,100,.7)]"
       >
         <WindowBar>
           <span className="ml-2.5 text-xs text-muted-foreground">{title}</span>

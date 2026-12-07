@@ -5,7 +5,7 @@ import { META } from "@/lib/data";
 
 const T = META.image;
 const COLORS = {
-  background: "#0f1318",
+  background: "#1b232d",
   foreground: "#f6f3ef",
   primary: "#60a7d6",
   muted: "#9ba6b2",

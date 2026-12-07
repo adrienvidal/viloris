@@ -61,6 +61,12 @@ export const HERO = {
       : { label: "Dès 3 500 € HT" },
     { label: "Vos logiciels restent en place" },
   ],
+  // Desktop only: photo behind the notification card (Unsplash, Vitaly Gariev).
+  photo: {
+    src: "/hero/dirigeante-notification.jpg",
+    width: 800,
+    height: 1081,
+  },
 };
 
 // Hero animation: the Journee day in four notifications, same figures as the evening summary.
@@ -81,7 +87,7 @@ export const HERO_FEED = {
     },
     {
       brique: "Téléphone",
-      dot: "bg-[#c8b6ff]",
+      dot: "bg-tool-violet",
       n: "3",
       label: "appels pris",
       text: "Pendant vos rendez-vous. Résumé envoyé sur votre téléphone, rappels notés.",
@@ -101,11 +107,13 @@ export const HERO_FEED = {
       text: "Des entreprises qui ressemblent à vos meilleurs clients, un mail prêt pour chacune.",
     },
   ],
+  // Last notification of the day, shaped like the others.
   summary: {
+    title: "Bilan du soir",
     time: "19 h 30",
-    before: "Tout est fait, sauf",
-    strong: "2 décisions pour vous",
-    recap: "9 mails · 3 appels · 4 relances · 27 prospects",
+    n: "2",
+    label: "décisions pour vous",
+    text: "Tout le reste est fait : 9 mails, 3 appels, 4 relances, 27 prospects.",
   },
   sample: "Données d'exemple",
 };

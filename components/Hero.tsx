@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { CTA_LABEL, HERO } from "@/lib/data";
 import { useContactModal } from "@/lib/contact-modal-context";
@@ -61,11 +62,11 @@ export function Hero() {
     <section id="top" className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-20">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_80%_10%,rgba(120,194,230,.26),transparent_65%),linear-gradient(180deg,#18222d,transparent)] [mask-image:linear-gradient(to_bottom,black_70%,transparent)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_75%_at_78%_40%,rgba(110,180,230,.4),transparent_70%),linear-gradient(180deg,#263d52,var(--background))]"
       />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-5 md:px-8 lg:grid-cols-2 lg:gap-20">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-5 md:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
         <div>
-          <h1 className="mb-6 min-h-[2.1em] font-display text-[min(7.6vw,2.25rem)] sm:text-[clamp(2.25rem,3.6vw,3.2rem)] font-medium leading-[1.04] tracking-[-0.03em]">
+          <h1 className="mb-6 min-h-[2.1em] font-display text-[min(7.6vw,2.25rem)] sm:text-[clamp(2.25rem,4vw,3.6rem)] font-semibold leading-[1.04] tracking-[-0.035em]">
             <span className="block">{HERO.headline}</span>
             <TitleEnd step={step} />
           </h1>
@@ -88,8 +89,20 @@ export function Hero() {
           <Reassure className="mt-7 hidden lg:flex" />
         </div>
 
-        <div>
-          <HeroNotifications step={step} setStep={setStep} />
+        {/* Desktop: the card overlaps a photo of a manager reading her phone. */}
+        <div className="relative lg:h-[560px]">
+          <Image
+            src={HERO.photo.src}
+            alt=""
+            width={HERO.photo.width}
+            height={HERO.photo.height}
+            priority
+            sizes="420px"
+            className="absolute top-0 right-0 hidden h-[540px] w-[74%] rounded-[20px] object-cover lg:block"
+          />
+          <div className="relative lg:absolute lg:bottom-0 lg:left-0 lg:w-[80%]">
+            <HeroNotifications step={step} setStep={setStep} />
+          </div>
           <Reassure className="mt-6 flex lg:hidden" />
         </div>
       </div>

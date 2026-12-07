@@ -35,7 +35,7 @@ export function Partout() {
           >
             <div
               aria-hidden="true"
-              className="grid gap-3 rounded-[30px] bg-[#16191d] px-3.5 pb-4 pt-[18px]"
+              className="tool-light grid gap-3 rounded-[30px] bg-tool px-3.5 pb-4 pt-[18px]"
             >
               <div className="flex items-center justify-between">
                 <span className="text-[13px] font-medium">{phone.app}</span>
@@ -50,7 +50,7 @@ export function Partout() {
               {phone.pending.map((x) => (
                 <div
                   key={x.brique}
-                  className="grid gap-2.5 rounded-xl border border-[#303a46] bg-[#1f2731] p-3"
+                  className="grid gap-2.5 rounded-xl border border-tool-line bg-tool-raised p-3"
                 >
                   <span
                     className={`flex items-center gap-1.5 text-[10.5px] uppercase tracking-[.06em] ${x.tone}`}
@@ -60,7 +60,7 @@ export function Partout() {
                   </span>
                   <span className="text-[13px] leading-snug">{x.text}</span>
                   <div className="flex gap-2 text-xs">
-                    <span className="rounded-lg border border-[#3a4048] px-3 py-[7px]">
+                    <span className="rounded-lg border border-tool-line px-3 py-[7px]">
                       {x.secondary}
                     </span>
                     <span className="rounded-lg bg-primary px-3 py-[7px] font-semibold text-primary-foreground">
@@ -76,7 +76,7 @@ export function Partout() {
                 {phone.today.map((t) => (
                   <li
                     key={t.label}
-                    className="flex items-center gap-2 border-b border-[#262b31] py-2 last:border-b-0"
+                    className="flex items-center gap-2 border-b border-tool-line py-2 last:border-b-0"
                   >
                     <span className={`size-1.5 shrink-0 rounded-full ${t.dot}`} />
                     <span className="flex-1">{t.label}</span>
