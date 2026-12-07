@@ -4,7 +4,8 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
-import { META, SHOW_TARIFS, SITE_URL } from "@/lib/data";
+import { FAQ, META, SHOW_TARIFS, SITE_URL } from "@/lib/data";
+import { faqSchema, organizationSchema, serviceSchema } from "@/lib/schema";
 
 // Below-fold sections — lazy-loaded to reduce initial JS bundle
 const Journee = dynamic(() => import("@/components/Journee").then((m) => ({ default: m.Journee })));
@@ -62,7 +63,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main className="min-h-screen bg-background text-foreground">
-      <JsonLd />
+      <JsonLd schemas={[organizationSchema, serviceSchema, faqSchema(FAQ)]} />
       <Nav />
       <Hero />
       <Journee />
