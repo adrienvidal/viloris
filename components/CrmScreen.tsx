@@ -12,7 +12,11 @@ export const TONES: Record<string, { bar: string; text: string; chip: string }> 
     text: "text-foreground",
     chip: "bg-muted-foreground/12 text-muted-foreground",
   },
-  prepared: { bar: "bg-[#c8b6ff]", text: "text-[#c8b6ff]", chip: "bg-[#c8b6ff]/14 text-[#c8b6ff]" },
+  prepared: {
+    bar: "bg-[#c8b6ff]",
+    text: "text-tool-violet",
+    chip: "bg-tool-violet/12 text-tool-violet",
+  },
   filed: { bar: "bg-primary", text: "text-primary", chip: "bg-primary/14 text-primary" },
   validated: {
     bar: "bg-[var(--accent-mint)]",
@@ -29,7 +33,7 @@ export function CrmScreen({ screen: s }: { screen: Screen }) {
     <figure className="m-0">
       <AppWindow title={s.window}>
         <div className="flex">
-          <nav className="hidden w-[170px] shrink-0 whitespace-nowrap flex-col gap-0.5 border-r border-[#2a333f] bg-[#161c24] px-2.5 py-4 text-[13px] text-muted-foreground md:flex">
+          <nav className="hidden w-[170px] shrink-0 whitespace-nowrap flex-col gap-0.5 border-r border-tool-line bg-tool-raised px-2.5 py-4 text-[13px] text-muted-foreground md:flex">
             {s.nav.map((item, i) => (
               <span
                 key={item}
@@ -50,7 +54,7 @@ export function CrmScreen({ screen: s }: { screen: Screen }) {
                     className={`rounded-full px-2.5 py-0.5 ${
                       i === 0
                         ? "bg-primary font-semibold text-primary-foreground"
-                        : "border border-[#303a46] text-muted-foreground"
+                        : "border border-tool-line text-muted-foreground"
                     }`}
                   >
                     {t}
@@ -78,7 +82,7 @@ export function CrmScreen({ screen: s }: { screen: Screen }) {
               </div>
             </div>
 
-            <div className="border-t border-[#2a333f] pt-3">
+            <div className="border-t border-tool-line pt-3">
               <div className="mb-1.5 flex justify-between gap-3 text-xs text-muted-foreground">
                 <span>{s.list_title}</span>
                 <span className="hidden sm:inline">{s.list_meta}</span>
@@ -88,7 +92,7 @@ export function CrmScreen({ screen: s }: { screen: Screen }) {
                   <li
                     key={r.company}
                     className={`grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-2.5 text-sm sm:grid-cols-[minmax(0,1fr)_auto_auto] ${
-                      i < s.rows.length - 1 ? "border-b border-[#252e38]" : ""
+                      i < s.rows.length - 1 ? "border-b border-tool-line" : ""
                     }`}
                   >
                     <span className="col-span-2 min-w-0 sm:col-span-1">
@@ -112,7 +116,7 @@ export function CrmScreen({ screen: s }: { screen: Screen }) {
               </ul>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-[#3a4552] bg-[#202833] px-3.5 py-3 text-[13px]">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-tool-line bg-tool-raised px-3.5 py-3 text-[13px]">
               <span>
                 <b className="font-semibold">{s.letters.label}</b>{" "}
                 <span className="text-muted-foreground">· {s.letters.detail}</span>

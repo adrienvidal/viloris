@@ -47,13 +47,13 @@ function Panel({ b }: { b: Brique }) {
       </ul>
 
       <p className={`mt-6 ${label}`}>{S.labels.example}</p>
-      <div className="mt-2.5 rounded-lg border border-[#3d5f75] bg-primary/[.08] px-4 py-3.5">
+      <div className="tool-light mt-2.5 rounded-lg border border-border bg-tool px-4 py-3.5">
         <p className="font-mono text-[10.5px] tracking-[0.08em] text-primary uppercase">
           {b.example.from}
         </p>
         <p className="mt-1.5 text-[14.5px] leading-normal">{b.example.ask}</p>
       </div>
-      <p className="mt-2 rounded-lg border border-border px-4 py-3.5 text-[14.5px] leading-relaxed text-[#e4ded7]">
+      <p className="tool-light mt-2 rounded-lg border border-border bg-tool px-4 py-3.5 text-[14.5px] leading-relaxed text-tool-ink-soft">
         {b.example.done}{" "}
         <strong className="font-semibold text-foreground">{b.example.decide}</strong>
       </p>

@@ -35,7 +35,7 @@ export function TvaGridScreen() {
                   className={`rounded-full px-2.5 py-0.5 ${
                     i === 0
                       ? "bg-primary font-semibold text-primary-foreground"
-                      : "border border-[#3a4552] text-muted-foreground"
+                      : "border border-tool-line text-muted-foreground"
                   }`}
                 >
                   {t}
@@ -74,7 +74,7 @@ export function TvaGridScreen() {
             ))}
           </div>
 
-          <div className="flex flex-wrap gap-x-[18px] gap-y-1.5 border-t border-[#2a333f] pt-3 text-xs text-muted-foreground">
+          <div className="flex flex-wrap gap-x-[18px] gap-y-1.5 border-t border-tool-line pt-3 text-xs text-muted-foreground">
             {s.totals.map((t) => (
               <span key={t.label}>
                 <b className={TONES[t.tone].text}>{t.n}</b> {t.label}

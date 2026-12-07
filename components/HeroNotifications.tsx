@@ -68,7 +68,7 @@ export function HeroNotifications({
         ref={ref}
         role="img"
         aria-label={`${HERO_FEED.label} : ${summary.title}, ${summary.time}. ${summary.n} ${summary.label}. ${summary.text}`}
-        className="flex h-[320px] flex-col gap-3.5 overflow-hidden rounded-3xl border border-border bg-surface shadow-[0_30px_60px_rgba(0,0,0,.45)] bg-[radial-gradient(80%_70%_at_100%_0%,rgba(96,167,214,.16),transparent_60%)] p-4 sm:p-6"
+        className="tool-light flex h-[320px] flex-col gap-3.5 overflow-hidden rounded-3xl border border-border bg-surface shadow-[0_30px_60px_rgba(0,0,0,.45)] bg-[radial-gradient(80%_70%_at_100%_0%,rgba(96,167,214,.16),transparent_60%)] p-4 sm:p-6"
       >
         <div aria-hidden="true" className="flex items-center justify-between text-[13px]">
           <span className="flex items-center gap-2 font-medium">
@@ -125,7 +125,7 @@ export function HeroNotifications({
                   }}
                   exit={exit}
                   transition={MOVE}
-                  className="origin-top rounded-[14px] border border-[#303a46] bg-[#1f2731]/95 px-4 py-3 shadow-[0_14px_32px_rgba(0,0,0,.4)]"
+                  className="origin-top rounded-[14px] border border-tool-line bg-tool-raised/95 px-4 py-3 shadow-[0_10px_24px_rgba(20,34,48,.12)]"
                 >
                   <div className="flex items-center justify-between gap-3 text-[11px] text-muted-foreground">
                     <span className="flex items-center gap-2 tracking-[.06em] uppercase">
@@ -151,7 +151,7 @@ export function HeroNotifications({
           </AnimatePresence>
         </div>
       </div>
-      <div className="surface-light flex justify-end text-xs text-muted-foreground">
+      <div className="flex justify-end text-xs text-muted-foreground">
         <span>{HERO_FEED.sample}</span>
       </div>
     </div>

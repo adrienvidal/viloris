@@ -9,8 +9,7 @@ import { JOURNEE, type JourneeMoment } from "@/lib/data";
 const WAVE = [8, 16, 22, 12, 20, 10, 24, 14, 18, 9, 16, 11, 7, 13];
 const PLAYED = 10;
 
-const row =
-  "flex items-baseline justify-between gap-3 border-b border-[#221f1b] py-2 last:border-b-0";
+const row = "flex items-baseline justify-between gap-3 border-b border-border py-2 last:border-b-0";
 const side = "font-mono text-xs whitespace-nowrap text-muted-foreground";
 
 function CardBody({ m }: { m: JourneeMoment }) {
@@ -52,7 +51,7 @@ function CardBody({ m }: { m: JourneeMoment }) {
             {m.invoice.amount}
           </span>
         </div>
-        <span className="w-fit rounded border border-[#7a3236] px-2 py-0.5 font-mono text-[11px] tracking-[0.08em] text-[#f0787e] uppercase">
+        <span className="w-fit rounded border border-tool-danger/40 px-2 py-0.5 font-mono text-[11px] tracking-[0.08em] text-tool-danger uppercase">
           {m.invoice.late}
         </span>
         <p>{m.invoice.body}</p>
@@ -69,7 +68,7 @@ function CardBody({ m }: { m: JourneeMoment }) {
                 <span
                   aria-hidden="true"
                   className={`grid h-4 w-4 shrink-0 place-items-center rounded-full ${
-                    s.done ? "bg-[#7fc3a2]/15 text-[#9fd6bb]" : "border border-[#384350]"
+                    s.done ? "bg-tool-ok/15 text-tool-ok" : "border border-tool-line"
                   }`}
                 >
                   {s.done && <Check className="h-2.5 w-2.5" strokeWidth={3} />}
@@ -120,7 +119,7 @@ function CardBody({ m }: { m: JourneeMoment }) {
 function MomentCard({ m }: { m: JourneeMoment }) {
   const { foot } = m;
   return (
-    <div className="min-w-0 overflow-hidden rounded-xl border border-border bg-card shadow-[0_18px_40px_-20px_rgba(0,0,0,.8)]">
+    <div className="tool-light min-w-0 overflow-hidden rounded-xl border border-border bg-card shadow-[0_18px_40px_-20px_rgba(0,0,0,.8)]">
       <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3 font-mono text-[10.5px] tracking-[0.08em] text-muted-foreground uppercase sm:px-[18px]">
         <span className="flex min-w-0 items-center gap-2 text-primary">
           <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
@@ -128,11 +127,11 @@ function MomentCard({ m }: { m: JourneeMoment }) {
         </span>
         <span className="hidden shrink-0 normal-case sm:inline">{m.card.meta}</span>
       </div>
-      <div className="grid gap-2.5 px-4 py-4 text-[14px] leading-relaxed text-[#e4ded7] sm:px-[18px]">
+      <div className="grid gap-2.5 px-4 py-4 text-[14px] leading-relaxed text-tool-ink-soft sm:px-[18px]">
         <CardBody m={m} />
       </div>
       <div className="flex min-h-11 items-center justify-between gap-3 border-t border-border px-4 py-2 text-[12.5px] text-muted-foreground sm:px-[18px]">
-        <span className={foot.tone === "ok" ? "text-[#9fd6bb]" : "text-primary"}>
+        <span className={foot.tone === "ok" ? "text-tool-ok" : "text-primary"}>
           <span aria-hidden="true">{foot.tone === "ok" ? "✓ " : "● "}</span>
           {foot.left}
         </span>
@@ -142,7 +141,7 @@ function MomentCard({ m }: { m: JourneeMoment }) {
               className={`shrink-0 rounded-lg px-4 py-1.5 text-[13px] font-semibold ${
                 foot.action === "primary"
                   ? "bg-primary text-primary-foreground"
-                  : "border border-[#384350] text-foreground"
+                  : "border border-tool-line text-foreground"
               }`}
             >
               {foot.right}
@@ -213,7 +212,7 @@ export function Journee() {
           </button>
         )}
 
-        <div className="mt-10 grid items-end gap-6 rounded-2xl border border-border bg-surface bg-[radial-gradient(70%_90%_at_0%_0%,rgba(96,167,214,.14),transparent_60%)] p-6 sm:p-8 md:mt-20 md:ml-11 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-12 md:p-12">
+        <div className="tool-light mt-10 grid items-end gap-6 rounded-2xl border border-border bg-surface bg-[radial-gradient(70%_90%_at_0%_0%,rgba(96,167,214,.14),transparent_60%)] p-6 sm:p-8 md:mt-20 md:ml-11 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-12 md:p-12">
           <div>
             <span className="font-mono text-xs tracking-[0.06em] text-primary md:text-[13px]">
               {JOURNEE.evening.time}
@@ -226,7 +225,7 @@ export function Journee() {
             {JOURNEE.evening.counts.map((c, i, list) => (
               <div
                 key={c.label}
-                className="flex flex-col-reverse justify-end border-t border-[#384350] pt-3"
+                className="flex flex-col-reverse justify-end border-t border-tool-line pt-3"
               >
                 <dt className="mt-2 text-[13px] text-muted-foreground">{c.label}</dt>
                 <dd
