@@ -3,9 +3,9 @@
 ## Reprise
 
 ```
-✅ Fait      Nouveau site en ligne (PR #71), photo du haut sur téléphone, SEO et GEO technique
+✅ Fait      Nouveau site en ligne, SEO et GEO technique, photo Serre retirée, titre réalisation
 ⛔ Bloqué    Accord photo de Clément Serre, sa citation et le logo du cabinet (Adrien)
-🎯 Priorité  Adrien teste le formulaire en ligne, puis lot 3 SEO : Google Business Profile, LinkedIn
+🎯 Priorité  Adrien teste le formulaire en ligne et tranche le prix de la page cabinets
 ```
 
 ## Réalisé
@@ -96,6 +96,15 @@
   `/llms.txt`, `/cabinets-comptables` et l'image de partage répondent.
 - Levé : « relire `dev` puis accord pour la mise en prod » est fait.
 
+## Réalisé, suite (oubli de la mise en prod et titre, PR #73 à #76)
+
+- **Oubli corrigé** : la photo de Clément Serre est partie en ligne avec la mise en prod, alors
+  que son accord était attendu avant. Photo masquée (champ vidé), fichier sorti du dossier public
+  vers `assets/pending-consent/` ; l'adresse directe renvoie 404. PR #73 et #74 (prod).
+- **Titre de la section réalisation** (accueil) : « Le Cabinet Serre travaille déjà avec le
+  sien. » devient « Déjà en place dans un cabinet comptable. ». PR #75 et #76 (prod), vérifié en
+  ligne.
+
 ## Reste à faire
 
 - [ ] Adrien : envoyer un message test par le formulaire en ligne (variables Gmail de production
@@ -103,6 +112,12 @@
 - [ ] Adrien : déclarer le site dans Google Search Console et y envoyer le plan du site.
 - [ ] Adrien : garder ou retirer la case « Un autre besoin », ajoutée sans validation explicite.
 - [ ] Option : éclaircir les cartes « À valider » du téléphone comme les notifications du haut.
+- [ ] Accord de Clément Serre obtenu : remettre sa photo (`assets/pending-consent/` vers
+  `public/realisations/`, champ `photo` dans `lib/data.ts`).
+- [ ] Adrien : garder ou masquer le prix de la page cabinets (« Dès 3 500 € HT » et bloc tarif),
+  maintenant en ligne alors que l'accueil masque les tarifs.
+- [ ] Option, à valider : l'intro de la section réalisation répète « cabinet » juste après le
+  nouveau titre.
 - [ ] Adrien : la citation de Clément Serre, une fois son accord obtenu, s'affiche au-dessus de la
   fiche (`CABINET.serre.quote`) et portera la preuve.
 - [ ] Idée, pas lancée : la fiche illustrée peut guider une refonte de l'interface du CRM Serre.
@@ -118,6 +133,9 @@
 
 ## Décisions
 
+- Titres Serre (07/12) : accueil « Déjà en place dans un cabinet comptable. » ; la page
+  cabinets garde « Déjà en service au Cabinet Serre. » (« chez un confrère » proposé, refusé).
+- Avant toute mise en prod, relire les blockers du type « avant la mise en prod » des sessions.
 - Photo du haut (07/12) : affichée aussi sur téléphone et tablette, carte posée sur son bas.
 - `/llms.txt` (07/12) : reprend les textes validés ; phrase de prix validée par Adrien
   (« À partir de 3 500 € HT, prix donné par écrit après l'audit gratuit de 30 minutes. »).
