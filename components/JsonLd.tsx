@@ -1,49 +1,14 @@
-import { FAQ, SITE_URL } from "@/lib/data";
-
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQ.map((item) => ({
-    "@type": "Question",
-    name: item.q,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: item.a,
-    },
-  })),
-};
-
-const personSchema = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Adrien Vidal",
-  jobTitle: "Développeur IA & Automatisation",
-  url: SITE_URL,
-  worksFor: {
-    "@type": "LocalBusiness",
-    name: "WEBNROLLS EURL",
-    url: SITE_URL,
-    priceRange: "€€",
-    areaServed: "FR",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Paris",
-      addressCountry: "FR",
-    },
-  },
-};
-
-export function JsonLd() {
+// One <script type="application/ld+json"> per schema (built in lib/schema.ts).
+export function JsonLd({ schemas }: { schemas: object[] }) {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
-      />
+      {schemas.map((schema, i) => (
+        <script
+          key={i}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
+        />
+      ))}
     </>
   );
 }

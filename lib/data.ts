@@ -1057,3 +1057,28 @@ export const FOOTER = {
     linkHref: SITE_URL,
   },
 };
+
+// Who runs the site, for search engines and AI assistants (structured data and /llms.txt).
+export const ORG = {
+  name: "Viloris",
+  legalName: "WEBNROLLS EURL",
+  siret: "92989529000013",
+  email: CONTACT_EMAIL,
+  address: { street: FOOTER.address.street, postalCode: "75020", city: "Paris", country: "FR" },
+  founder: { name: "Adrien Vidal", jobTitle: "Fondateur", linkedin: FOOTER.contact[0].href },
+  // Same starting price as the hero reassurance line.
+  priceFrom: 3500,
+};
+
+// Section headings of /llms.txt; every other line is taken from the texts above.
+export const LLMS = {
+  offer: "Ce que fait Viloris",
+  bricks: "Les six briques",
+  method: "Comment ça se passe",
+  pricing: "Prix",
+  pricingLine: (price: string) =>
+    `À partir de ${price} € HT, prix donné par écrit après l'audit gratuit de 30 minutes.`,
+  pages: "Pages",
+  faq: "Questions fréquentes",
+  contact: "Contact",
+};

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Nav } from "@/components/Nav";
 import { CabinetPage } from "@/components/CabinetPage";
 import { Footer } from "@/components/Footer";
+import { JsonLd } from "@/components/JsonLd";
 import { CABINET, META, SITE_URL } from "@/lib/data";
+import { cabinetServiceSchema, faqSchema, organizationSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: CABINET.meta.title,
@@ -22,6 +24,7 @@ export const metadata: Metadata = {
 export default function CabinetsComptables() {
   return (
     <main className="min-h-screen bg-background text-foreground">
+      <JsonLd schemas={[organizationSchema, cabinetServiceSchema, faqSchema(CABINET.faq.items)]} />
       <Nav />
       <CabinetPage />
       <Footer />
