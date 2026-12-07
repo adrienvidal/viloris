@@ -7,12 +7,22 @@ export const CALENDLY_URL = "https://calendly.com/contact-viloris/30min";
 export const CONTACT_EMAIL = "contact@viloris.io";
 
 export const META = {
-  title: "Viloris · Des outils sur-mesure pour les PME",
+  title: "Viloris · Un outil sur-mesure pour votre PME",
   description:
-    "Des outils sur-mesure qui relancent vos clients, suivent vos échéances et rangent vos mails, branchés sur vos logiciels. Audit gratuit de 30 minutes.",
+    "Un outil sur-mesure qui répond à vos clients, prend vos appels, relance vos factures et suit vos dossiers. Branché sur vos logiciels. Audit gratuit de 30 min.",
+  siteName: "Viloris",
   og: {
-    title: "Viloris · Des outils sur-mesure pour les PME",
-    description: "Des outils sur-mesure, branchés sur vos logiciels. Audit gratuit de 30 minutes.",
+    title: "Viloris · Un outil sur-mesure pour votre PME",
+    description: "Branché sur vos logiciels. Audit gratuit de 30 minutes.",
+  },
+  // Text of the share image served by app/og/route.tsx.
+  image: {
+    domain: "viloris.io",
+    headline: "Un outil sur-mesure",
+    headline_accent: "pour votre PME.",
+    sub: "Branché sur vos logiciels. Audit gratuit de 30 minutes.",
+    name: "Adrien Vidal",
+    role: "fondateur de Viloris",
   },
 };
 
@@ -717,7 +727,7 @@ export const CABINET = {
   meta: {
     title: "CRM pour cabinets comptables · Viloris",
     description:
-      "Dossiers, échéances fiscales, pièces, lettres de mission et relances au même endroit. Un CRM prêt à l'emploi, adapté à votre cabinet, dès 3 500 € HT.",
+      "Dossiers, échéances fiscales, pièces, lettres de mission et relances au même endroit. Un CRM prêt à l'emploi, adapté à votre cabinet.",
   },
   kicker: "Pour les cabinets d'expertise comptable",
   title: "Le CRM qui ne laisse passer",

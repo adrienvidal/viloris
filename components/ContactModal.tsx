@@ -41,7 +41,8 @@ export function ContactModal() {
 
   useEffect(() => {
     if (isOpen) {
-      if (preset) setSelectedServices([preset]);
+      // Keep a draft left with Escape: add the preset to the services already checked.
+      if (preset) setSelectedServices((prev) => (prev.includes(preset) ? prev : [...prev, preset]));
       openerRef.current = document.activeElement as HTMLElement | null;
       const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
       document.body.style.overflow = "hidden";
