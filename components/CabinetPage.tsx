@@ -2,6 +2,7 @@
 
 import { TvaGridScreen } from "@/components/TvaGridScreen";
 import { ShotGallery } from "@/components/ShotGallery";
+import { FicheScreen } from "@/components/FicheScreen";
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -127,8 +128,38 @@ export function CabinetPage() {
             accent={serre.title_accent}
             intro={serre.quote ? `« ${serre.quote} »` : undefined}
           />
-          <p className="-mt-4 mb-6 text-sm text-muted-foreground md:text-right">{serre.note}</p>
-          <ShotGallery shots={serre.shots} zoom={serre.zoom} close={serre.close} />
+          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_290px] lg:gap-12">
+            <figure className="m-0 min-w-0">
+              <FicheScreen />
+              <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-[13px] text-muted-foreground">
+                {serre.note}
+                <ShotGallery
+                  shots={serre.shots}
+                  label={serre.shots_link}
+                  close={serre.close}
+                  next={serre.next}
+                />
+              </figcaption>
+            </figure>
+            <ol className="grid gap-6">
+              {serre.notes.map((x, n) => (
+                <li key={x.title} className="grid grid-cols-[26px_1fr] gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="grid size-[26px] place-items-center rounded-full bg-primary text-[13px] font-semibold text-primary-foreground"
+                  >
+                    {n + 1}
+                  </span>
+                  <div>
+                    <b className="font-display text-[17px] font-medium">{x.title}</b>
+                    <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted-foreground">
+                      {x.text}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 

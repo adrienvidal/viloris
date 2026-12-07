@@ -42,6 +42,7 @@
   --color-tool-ok: var(--tool-ok);
   --color-tool-violet: var(--tool-violet);
   --color-tool-danger: var(--tool-danger);
+  --color-tool-warn: var(--tool-warn);
 }
 
 :root {
@@ -85,6 +86,7 @@
   --tool-ok: #2c8152;
   --tool-violet: #5f45b8;
   --tool-danger: #b4383f;
+  --tool-warn: #9a5a0a;
 }
 
 @layer base {

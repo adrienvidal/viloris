@@ -796,9 +796,62 @@ export const CABINET = {
     title_accent: "au Cabinet Serre.",
     // Citation à recueillir auprès de Clément Serre : affichée quand elle est renseignée
     quote: "",
-    note: "Captures réelles, données fictives · cliquez pour agrandir",
-    zoom: "Agrandir",
+    note: "Écran d'illustration, d'après l'outil du cabinet · données fictives",
+    shots_link: "Voir les vraies captures",
     close: "Fermer",
+    next: "Suivante",
+    // Illustration of the CRM's client file: same blocks as the real one, cleaner look.
+    fiche: {
+      window: "Serre Expertise · Fiche dossier",
+      label:
+        "Illustration de la fiche d'un dossier client : bandeau du dossier, prochaines échéances, journal des échanges et historique.",
+      client: "Carrosserie Martineau",
+      meta: "SA · SIREN 971 728 979",
+      status: "Mission en cours",
+      tiles: [
+        { label: "Clôture", value: "30/06" },
+        { label: "Régime TVA", value: "Réel mensuel" },
+        { label: "Honoraires", value: "6 800 €" },
+        { label: "Lettre de mission", value: "✓ Signée", ok: true },
+        { label: "Réviseur", value: "CLM" },
+      ],
+      dues_title: "Prochaines échéances",
+      dues_meta: "3 à venir",
+      dues: [
+        { label: "Acompte 4 · IS", date: "limite 15/12", left: "dans 21 jours", soon: true },
+        { label: "Solde CFE 2026", date: "limite 15/12", left: "dans 21 jours", soon: true },
+        { label: "TVA novembre", date: "limite 17/12", left: "dans 23 jours", soon: false },
+      ],
+      log_title: "Journal des échanges",
+      log_meta: "12 échanges",
+      log: [
+        {
+          who: "MLT",
+          kind: "Appel · 02/12",
+          text: "Le client envoie le relevé bancaire de novembre d'ici vendredi.",
+        },
+        {
+          who: "CLM",
+          kind: "Mail · 28/11",
+          text: "Question sur la déductibilité du véhicule : répondu, pièce classée.",
+        },
+      ],
+      history: ["14/11 · Lettre de mission signée", "06/11 · Régime TVA mis à jour"],
+    },
+    notes: [
+      {
+        title: "Le dossier en un coup d'œil",
+        text: "Clôture, régime TVA, honoraires, lettre de mission : tout en haut de la fiche.",
+      },
+      {
+        title: "Ses prochaines échéances",
+        text: "IS, CFE, TVA : la date limite et le temps qu'il reste, sans ouvrir le calendrier.",
+      },
+      {
+        title: "La vie du dossier",
+        text: "Chaque appel, chaque mail et chaque modification, consignés sur la fiche.",
+      },
+    ],
     shots: [
       {
         src: "/realisations/serre-dossiers.png",
