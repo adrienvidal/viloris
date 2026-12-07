@@ -61,7 +61,7 @@ export const HERO = {
       : { label: "Dès 3 500 € HT" },
     { label: "Vos logiciels restent en place" },
   ],
-  // Desktop only: photo behind the notification card (Unsplash, Vitaly Gariev).
+  // Photo behind the notification card (Unsplash, Vitaly Gariev).
   photo: {
     src: "/hero/dirigeante-notification.jpg",
     width: 800,
