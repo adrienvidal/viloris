@@ -407,8 +407,8 @@ export const BRIQUES: {
 ];
 
 export const REALISATION = {
-  title: "Le Cabinet Serre travaille déjà",
-  title_accent: "avec le sien.",
+  title: "Déjà en place",
+  title_accent: "dans un cabinet comptable.",
   intro:
     "Un cabinet d'expertise comptable travaille chaque jour avec son outil. Nous construisons le même niveau de détail pour votre métier.",
   bricks_label: "Brique en place",
