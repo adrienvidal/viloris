@@ -695,7 +695,7 @@ export const FOUNDER_SECTION = {
   title: "Qui est",
   title_accent: "derrière.",
   quote:
-    "Pendant douze ans, j'ai construit des interfaces pour Chanel, Fnac Darty ou Prisma Media. Aujourd'hui, ma propre entreprise tourne sur un outil que j'ai construit : dossiers clients, tâches, comptabilité, banque. C'est moi qui mène chaque audit : vous parlez à celui qui construira le vôtre.",
+    "Je construis des outils depuis douze ans, pour Chanel, Fnac Darty ou Prisma Media. Ma propre entreprise tourne sur le mien : dossiers, tâches, comptabilité, banque. Un seul interlocuteur : celui qui fait l'audit construit aussi votre outil.",
   signature: "Adrien Vidal · fondateur de Viloris",
 };
 export const AUDIT = {
@@ -928,9 +928,12 @@ export const CONTACT_FORM = {
     },
   },
   services: [
-    "Agents IA & Automatisations",
-    "Site Web Haute Performance",
-    "Maintenance & Évolution",
+    "Réponses aux clients",
+    "Téléphone",
+    "Relances",
+    "Suivi des dossiers",
+    "Prospection",
+    "Site web",
     "Je ne sais pas encore",
   ],
   cta: "Envoyer ma demande",
