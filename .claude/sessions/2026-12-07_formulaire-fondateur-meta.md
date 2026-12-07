@@ -3,7 +3,7 @@
 ## Reprise
 
 ```
-✅ Fait      Formulaire, metas, photo du haut, fond ardoise, outil clair, animations (PR #59 à #63)
+✅ Fait      Formulaire, metas, photo du haut, ardoise, outil clair, animations accueil et cabinets (PR #59 à #65)
 ⛔ Bloqué    Accord photo de Clément Serre, sa citation et le logo du cabinet (Adrien)
 🎯 Priorité  Adrien relit dev sur ordinateur et téléphone, puis accord pour la mise en prod
 ```
@@ -57,6 +57,11 @@
 - Bug repéré par Adrien : barre du CRM invisible (une barre entièrement masquée n'est jamais vue
   comme visible). Déclencheur déplacé sur son cadre.
 - PR #63 fusionnée dans `dev` avec l'accord d'Adrien.
+- Page cabinets (PR #65) : grille TVA qui se remplit mois par mois (animation CSS, visible même
+  sans JavaScript), journée au cabinet (citation puis réponse), captures agrandies en fondu, FAQ
+  qui s'ouvre en douceur (une réponse à la fois, comme l'accueil). Repasses : comptage des totaux
+  retiré (il clignotait 25 → 0 → 25), grille qui restait vide sur réseau lent corrigée.
+- PR #65 fusionnée dans `dev` avec l'accord d'Adrien.
 
 ## Reste à faire
 
