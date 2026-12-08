@@ -55,7 +55,7 @@ export const HERO = {
     "Viloris construit l'outil de votre PME : clients, dossiers, factures et échanges au même endroit. Il répond, relance et prospecte pour vous. Vous n'avez plus qu'à valider.",
   secondary: { label: "Voir une journée type ↓", href: "#journee" },
   reassure: [
-    { label: "Évolutions en 2 à 3 jours", href: "#methode" },
+    { label: "Ce qui vous manque, ajouté en 2 à 3 jours", href: "#methode" },
     SHOW_TARIFS
       ? { label: "Dès 3 500 € HT, voir les tarifs", href: "#tarifs" }
       : { label: "Dès 3 500 € HT" },
