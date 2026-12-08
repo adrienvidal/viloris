@@ -147,7 +147,7 @@
 
 - Couleurs (07/12) : fond ardoise, écrans de l'outil bleu-gris clair, jamais de blanc pur sur
   sombre (« contraste violent »). Tout crème et alternance écartés.
-- Haut de page : photo cadrée à droite, carte de l'outil posée dessus, pas de photo sur téléphone.
+- Haut de page : photo cadrée à droite, carte de l'outil posée dessus. (« Pas de photo sur téléphone » remplacé le 07/12 : photo aussi sur téléphone ; le 08/12 : photo en bandeau sur téléphone.)
 
 - Texte fondateur : version B.
 - Les metas et l'image de partage lisent leurs textes dans `META` (`lib/data.ts`).
