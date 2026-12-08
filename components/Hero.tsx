@@ -12,8 +12,9 @@ import { HeroNotifications } from "@/components/HeroNotifications";
 function TitleEnd({ step }: { step: number }) {
   const current = Math.min(step, HERO.rotating.length) - 1;
   // All endings share one grid cell, so the title keeps the height of the longest one.
+  // Lighter than the primary blue, which reads too faint on the hero background.
   return (
-    <span className="grid text-primary">
+    <span className="grid text-[#8ec8ee]">
       {HERO.rotating.map((end, i) => (
         <span
           key={end}
@@ -65,7 +66,7 @@ export function Hero() {
     <section id="top" className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-20">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_75%_at_78%_40%,rgba(110,180,230,.4),transparent_70%),linear-gradient(180deg,#263d52,var(--background))]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_40%_at_65%_80%,rgba(110,180,230,.4),transparent_70%),linear-gradient(180deg,#263d52,var(--background))] lg:bg-[radial-gradient(55%_75%_at_78%_40%,rgba(110,180,230,.4),transparent_70%),linear-gradient(180deg,#263d52,var(--background))]"
       />
       <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-5 md:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
         <div>
