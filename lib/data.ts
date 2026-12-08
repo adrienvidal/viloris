@@ -52,7 +52,7 @@ export const HERO = {
     "trouve vos clients.",
   ],
   description:
-    "Pour votre PME, Viloris construit un outil qui répond aux clients, prend les appels, relance les factures et trouve des prospects. Vous n'avez plus qu'à valider.",
+    "Viloris construit l'outil de votre PME : clients, dossiers, factures et échanges au même endroit. Il répond, relance et prospecte pour vous. Vous n'avez plus qu'à valider.",
   secondary: { label: "Voir une journée type ↓", href: "#journee" },
   reassure: [
     { label: "Évolutions en 2 à 3 jours", href: "#methode" },
