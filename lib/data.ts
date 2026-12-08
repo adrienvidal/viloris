@@ -1048,7 +1048,7 @@ export const FOOTER = {
   ressources: [{ label: "Questions", href: "#questions" }],
   legal: [
     { label: "Mentions légales", href: "/mentions-legales" },
-    { label: "Condition générale d'utilisation", href: "/cgu" },
+    { label: "Conditions générales d'utilisation", href: "/cgu" },
     { label: "Politique de confidentialité", href: "/confidentialite" },
     { label: "Politique de cookies (UE)", href: "/cookies" },
   ],

@@ -25,7 +25,7 @@ export function Audit() {
               {AUDIT.alt}{" "}
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="text-primary underline-offset-4 hover:underline"
+                className="tap-area text-primary underline-offset-4 hover:underline"
               >
                 {CONTACT_EMAIL}
               </a>

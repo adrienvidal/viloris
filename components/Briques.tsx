@@ -16,7 +16,7 @@ const KEY_STEP: Record<string, number> = {
   ArrowLeft: -1,
 };
 
-const label = "font-mono text-[10.5px] tracking-[0.12em] text-muted-foreground uppercase";
+const label = "font-mono text-[11.5px] tracking-[0.12em] text-muted-foreground uppercase";
 const chip = "inline-flex items-center gap-2 rounded-md border border-border text-[#e4ded7]";
 
 /* Follows the height of its content smoothly, so the page below never jumps. */
@@ -75,7 +75,7 @@ function Panel({ b }: { b: Brique }) {
 
       <p className={`mt-6 ${label}`}>{S.labels.example}</p>
       <div className="tool-light mt-2.5 rounded-lg border border-border bg-tool px-4 py-3.5">
-        <p className="font-mono text-[10.5px] tracking-[0.08em] text-primary uppercase">
+        <p className="font-mono text-[11.5px] tracking-[0.08em] text-primary uppercase">
           {b.example.from}
         </p>
         <p className="mt-1.5 text-[14.5px] leading-normal">{b.example.ask}</p>

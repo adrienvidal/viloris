@@ -7,7 +7,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { REALISATION as R } from "@/lib/data";
 import { CrmScreen } from "@/components/CrmScreen";
 
-const label = "font-mono text-[10.5px] tracking-[0.12em] text-muted-foreground uppercase";
+const label = "font-mono text-[11.5px] tracking-[0.12em] text-muted-foreground uppercase";
 const arrow =
   "grid h-11 w-11 cursor-pointer place-items-center rounded-lg border border-border text-muted-foreground transition-colors hover:text-foreground";
 

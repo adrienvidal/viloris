@@ -43,7 +43,7 @@ export function FicheScreen() {
                   i === 4 ? "hidden sm:grid" : ""
                 }`}
               >
-                <span className="text-[10.5px] tracking-[0.06em] text-muted-foreground uppercase">
+                <span className="text-[11.5px] tracking-[0.06em] text-muted-foreground uppercase">
                   {t.label}
                 </span>
                 <span
@@ -96,7 +96,7 @@ export function FicheScreen() {
                     key={l.kind}
                     className="grid grid-cols-[28px_1fr] gap-2.5 border-t border-[#dfe6ec] py-2 first:border-t-0"
                   >
-                    <span className="grid size-7 place-items-center rounded-full bg-primary text-[10.5px] font-semibold text-primary-foreground">
+                    <span className="grid size-7 place-items-center rounded-full bg-primary text-[11.5px] font-semibold text-primary-foreground">
                       {l.who}
                     </span>
                     <span>

@@ -82,14 +82,20 @@
   --tool-ink: #152230;
   --tool-ink-soft: #2b3946;
   --tool-muted: #43505e;
-  --tool-primary: #2a6f9f;
-  --tool-ok: #2c8152;
+  --tool-primary: #215c85;
+  --tool-ok: #226a42;
   --tool-violet: #5f45b8;
   --tool-danger: #b4383f;
   --tool-warn: #9a5a0a;
 }
 
 @layer base {
+  /* No single word left alone on the last line of a paragraph. */
+  p,
+  li,
+  blockquote {
+    text-wrap: pretty;
+  }
   * {
     border-color: var(--color-border);
   }
@@ -165,6 +171,15 @@
   }
   .text-balance {
     text-wrap: balance;
+  }
+  /* Widens the tap area of a small inline link to about 44px, without moving the layout. */
+  .tap-area {
+    position: relative;
+  }
+  .tap-area::after {
+    content: "";
+    position: absolute;
+    inset: -12px -4px;
   }
   .grain {
     background-image: radial-gradient(oklch(1 0 0 / 0.04) 1px, transparent 1px);
