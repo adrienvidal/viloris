@@ -90,7 +90,8 @@ export function Hero() {
         </div>
 
         {/* The card overlaps a photo of a manager reading her phone: photo on the right,
-            card over its lower part. */}
+            card over its lower part. On phones the photo becomes a full-width band and the
+            card spans the full width, so its text has room to be read. */}
         <div className="relative lg:h-[560px]">
           <Image
             src={HERO.photo.src}
@@ -98,10 +99,10 @@ export function Hero() {
             width={HERO.photo.width}
             height={HERO.photo.height}
             priority
-            sizes="(min-width: 640px) 440px, 82vw"
-            className="relative ml-auto block h-[320px] w-[82%] rounded-[20px] object-cover object-[50%_35%] sm:h-[420px] sm:w-[58%] lg:absolute lg:top-0 lg:right-0 lg:h-[540px] lg:w-[74%] lg:object-center"
+            sizes="(min-width: 640px) 440px, 100vw"
+            className="relative ml-auto block h-[210px] w-full rounded-[20px] object-cover object-[50%_30%] sm:h-[420px] sm:w-[58%] sm:object-[50%_35%] lg:absolute lg:top-0 lg:right-0 lg:h-[540px] lg:w-[74%] lg:object-center"
           />
-          <div className="relative -mt-[130px] w-[92%] sm:-mt-[170px] sm:w-[78%] lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:w-[80%]">
+          <div className="relative -mt-14 w-full sm:-mt-[170px] sm:w-[78%] lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:w-[80%]">
             <HeroNotifications step={step} setStep={setStep} />
           </div>
           <Reassure className="mt-6 flex lg:hidden" />

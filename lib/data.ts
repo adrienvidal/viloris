@@ -52,10 +52,10 @@ export const HERO = {
     "trouve vos clients.",
   ],
   description:
-    "Pendant que vous êtes en rendez-vous, sur un dossier ou au téléphone. Chaque outil est construit pour votre entreprise, se branche sur vos logiciels et vous montre ce qui attend votre décision.",
+    "Viloris construit l'outil de votre PME : clients, dossiers, factures et échanges au même endroit. Il répond, relance et prospecte pour vous. Vous n'avez plus qu'à valider.",
   secondary: { label: "Voir une journée type ↓", href: "#journee" },
   reassure: [
-    { label: "Évolutions en 2 à 3 jours", href: "#methode" },
+    { label: "Ce qui vous manque, ajouté en 2 à 3 jours", href: "#methode" },
     SHOW_TARIFS
       ? { label: "Dès 3 500 € HT, voir les tarifs", href: "#tarifs" }
       : { label: "Dès 3 500 € HT" },
@@ -72,7 +72,7 @@ export const HERO = {
 // Hero animation: the Journee day in four notifications, same figures as the evening summary.
 export const HERO_FEED = {
   label: "Exemple de journée dans votre outil",
-  app: "Votre outil",
+  app: "Votre outil sur-mesure",
   initial: "J",
   when: "aujourd'hui",
   now: "à l'instant",
