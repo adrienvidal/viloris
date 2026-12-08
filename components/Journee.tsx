@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useRef, useState } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { Check, Image as ImageIcon } from "lucide-react";
 import { JOURNEE, type JourneeMoment } from "@/lib/data";
 import { EASE_OUT, ONCE } from "@/lib/motion";
@@ -291,23 +291,45 @@ export function Journee() {
               {JOURNEE.evening.text}
             </h3>
           </div>
-          <dl className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4">
-            {JOURNEE.evening.counts.map((c, i, list) => (
-              <div
-                key={c.label}
-                className="flex flex-col-reverse justify-end border-t border-tool-line pt-3"
-              >
-                <dt className="mt-2 text-[13px] text-muted-foreground">{c.label}</dt>
-                <dd
-                  className={`font-display text-[34px] leading-none font-medium tabular-nums md:text-[44px] ${i === list.length - 1 ? "text-primary" : ""}`}
-                >
-                  <CountUp value={c.n} />
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <EveningCounts />
         </div>
       </div>
     </section>
+  );
+}
+
+const COUNT_S = 0.8; // each figure counts for this long
+const STEP_S = 0.2; // gap between two columns
+
+/* Evening summary figures: they start once the card reaches mid-screen, so the eye is on them,
+   then count one column after another while the line above each one fills. */
+function EveningCounts() {
+  const ref = useRef<HTMLDListElement>(null);
+  const run = useInView(ref, { once: true, margin: "0px 0px -35% 0px" });
+  const reduce = useReducedMotion();
+
+  return (
+    <dl ref={ref} className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4">
+      {JOURNEE.evening.counts.map((c, i, list) => (
+        <div key={c.label} className="relative flex flex-col-reverse justify-end pt-3">
+          <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-tool-line" />
+          <motion.span
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-px origin-left bg-primary"
+            initial={false}
+            animate={{ scaleX: reduce || run ? 1 : 0 }}
+            transition={
+              reduce ? { duration: 0 } : { duration: COUNT_S, delay: i * STEP_S, ease: EASE_OUT }
+            }
+          />
+          <dt className="mt-2 text-[13px] text-muted-foreground">{c.label}</dt>
+          <dd
+            className={`font-display text-[34px] leading-none font-medium tabular-nums md:text-[44px] ${i === list.length - 1 ? "text-primary" : ""}`}
+          >
+            <CountUp value={c.n} run={run} delay={i * STEP_S} duration={COUNT_S} />
+          </dd>
+        </div>
+      ))}
+    </dl>
   );
 }

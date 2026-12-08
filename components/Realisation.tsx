@@ -4,8 +4,30 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { MotionConfig, motion } from "framer-motion";
+import { EASE_OUT, ONCE } from "@/lib/motion";
+import { CountUp } from "@/components/CountUp";
 import { REALISATION as R } from "@/lib/data";
 import { CrmScreen } from "@/components/CrmScreen";
+
+/* Results reveal once: each figure fades up after the previous one, then the note. */
+const RESULTS = { hidden: {}, show: { transition: { staggerChildren: 0.12 } } };
+const RESULT = {
+  hidden: { opacity: 0, y: 8 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE_OUT } },
+};
+
+/* "3 h" counts its number up and keeps its unit; a figure without a number stays as is. */
+function Figure({ value }: { value: string }) {
+  const m = value.match(/^(\d+)(.*)$/);
+  if (!m) return <>{value}</>;
+  return (
+    <>
+      <CountUp value={m[1]} />
+      {m[2]}
+    </>
+  );
+}
 
 const label = "font-mono text-[11.5px] tracking-[0.12em] text-muted-foreground uppercase";
 const arrow =
@@ -47,6 +69,36 @@ export function Realisation() {
                 <p className="mt-0.5 text-sm text-muted-foreground">{c.role}</p>
               </div>
             </div>
+            {c.results.length > 0 && (
+              <div className="border-t border-border pt-5">
+                {/* Side by side on phones to save height, stacked in the narrow desktop column. */}
+                {/* Visitors who ask for less motion get the fade without the rise. */}
+                <MotionConfig reducedMotion="user">
+                  <motion.div
+                    initial="hidden"
+                    whileInView="show"
+                    viewport={ONCE}
+                    variants={RESULTS}
+                  >
+                    <ul className="grid grid-cols-2 gap-x-5 gap-y-5 lg:grid-cols-1">
+                      {c.results.map((r) => (
+                        <motion.li key={r.label} variants={RESULT}>
+                          <p>
+                            <span className="block font-display text-5xl leading-none font-medium tracking-[-0.03em] text-primary tabular-nums">
+                              <Figure value={r.n} />
+                            </span>{" "}
+                            <span className="mt-2 block text-[15px] leading-snug">{r.label}</span>
+                          </p>
+                        </motion.li>
+                      ))}
+                    </ul>
+                    <motion.p variants={RESULT} className="mt-4 text-sm text-muted-foreground">
+                      {c.results_note}
+                    </motion.p>
+                  </motion.div>
+                </MotionConfig>
+              </div>
+            )}
             {c.logo && (
               <div className="border-t border-border pt-5">
                 <Image
