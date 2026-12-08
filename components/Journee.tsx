@@ -188,7 +188,7 @@ function MomentCard({ m }: { m: JourneeMoment }) {
       variants={CARD}
       className="tool-light min-w-0 overflow-hidden rounded-xl border border-border bg-card shadow-[0_18px_40px_-20px_rgba(0,0,0,.8)]"
     >
-      <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3 font-mono text-[10.5px] tracking-[0.08em] text-muted-foreground uppercase sm:px-[18px]">
+      <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3 font-mono text-[11.5px] tracking-[0.08em] text-muted-foreground uppercase sm:px-[18px]">
         <span className="flex min-w-0 items-center gap-2 text-primary">
           <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
           {JOURNEE.card_prefix} · {m.card.brique}

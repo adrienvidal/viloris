@@ -42,7 +42,10 @@ function Reassure({ className }: { className: string }) {
         <li key={r.label} className="flex items-center gap-2">
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary" />
           {r.href ? (
-            <a href={r.href} className="underline-offset-4 hover:text-foreground hover:underline">
+            <a
+              href={r.href}
+              className="tap-area underline-offset-4 hover:text-foreground hover:underline"
+            >
               {r.label}
             </a>
           ) : (
@@ -81,7 +84,7 @@ export function Hero() {
             </button>
             <a
               href={HERO.secondary.href}
-              className="border-b border-border pb-1 text-[15px] font-medium transition-colors hover:border-foreground"
+              className="tap-area border-b border-border pb-1 text-[15px] font-medium transition-colors hover:border-foreground"
             >
               {HERO.secondary.label}
             </a>
