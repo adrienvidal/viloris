@@ -72,7 +72,7 @@ export const HERO = {
 // Hero animation: the Journee day in four notifications, same figures as the evening summary.
 export const HERO_FEED = {
   label: "Exemple de journée dans votre outil",
-  app: "Votre outil",
+  app: "Votre outil sur-mesure",
   initial: "J",
   when: "aujourd'hui",
   now: "à l'instant",

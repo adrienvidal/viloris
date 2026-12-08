@@ -92,14 +92,17 @@ export function HeroNotifications({
         aria-label={`${HERO_FEED.label} : ${summary.title}, ${summary.time}. ${summary.n} ${summary.label}. ${summary.text}`}
         className="tool-light flex h-[232px] flex-col gap-3.5 overflow-hidden rounded-3xl border border-border bg-surface shadow-[0_30px_60px_rgba(0,0,0,.45)] bg-[radial-gradient(80%_70%_at_100%_0%,rgba(96,167,214,.16),transparent_60%)] p-4 sm:h-[320px] sm:p-6"
       >
-        <div aria-hidden="true" className="flex items-center justify-between text-[13px]">
+        <div
+          aria-hidden="true"
+          className="flex items-center justify-between gap-3 text-[13px] whitespace-nowrap"
+        >
           <span className="flex items-center gap-2 font-medium">
             <span className="grid size-6 place-items-center rounded-full bg-primary text-[11px] font-semibold text-primary-foreground">
               {HERO_FEED.initial}
             </span>
             {HERO_FEED.app}
           </span>
-          <span className="text-muted-foreground">{HERO_FEED.when}</span>
+          <span className="text-muted-foreground max-[359px]:hidden">{HERO_FEED.when}</span>
         </div>
 
         <div aria-hidden="true" className="relative flex flex-col gap-2.5">
