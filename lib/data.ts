@@ -52,10 +52,10 @@ export const HERO = {
     "trouve vos clients.",
   ],
   description:
-    "Pendant que vous êtes en rendez-vous, sur un dossier ou au téléphone. Chaque outil est construit pour votre entreprise, se branche sur vos logiciels et vous montre ce qui attend votre décision.",
+    "Viloris construit l'outil de votre PME : clients, dossiers, factures et échanges au même endroit. Il répond, relance et prospecte pour vous. Vous n'avez plus qu'à valider.",
   secondary: { label: "Voir une journée type ↓", href: "#journee" },
   reassure: [
-    { label: "Évolutions en 2 à 3 jours", href: "#methode" },
+    { label: "Ce qui vous manque, ajouté en 2 à 3 jours", href: "#methode" },
     SHOW_TARIFS
       ? { label: "Dès 3 500 € HT, voir les tarifs", href: "#tarifs" }
       : { label: "Dès 3 500 € HT" },
@@ -72,7 +72,7 @@ export const HERO = {
 // Hero animation: the Journee day in four notifications, same figures as the evening summary.
 export const HERO_FEED = {
   label: "Exemple de journée dans votre outil",
-  app: "Votre outil",
+  app: "Votre outil sur-mesure",
   initial: "J",
   when: "aujourd'hui",
   now: "à l'instant",
@@ -428,6 +428,12 @@ export const REALISATION = {
       logo: "",
       bricks: "Suivi des dossiers",
       detail: "Dossiers, échéances TVA, lettres de mission, historique",
+      // Measured results, validated by Adrien (08/12). Empty list: the block stays hidden.
+      results: [
+        { n: "3 h", label: "gagnées chaque semaine sur le suivi des dossiers" },
+        { n: "0", label: "échéance TVA manquée" },
+      ],
+      results_note: "Depuis la mise en place de l'outil",
       quote: "",
       link: { label: "Voir le CRM pour cabinets comptables →", href: "/cabinets-comptables" },
       // Illustration screen built from the cabinet's real CRM features (fictitious data).
@@ -1048,7 +1054,7 @@ export const FOOTER = {
   ressources: [{ label: "Questions", href: "#questions" }],
   legal: [
     { label: "Mentions légales", href: "/mentions-legales" },
-    { label: "Condition générale d'utilisation", href: "/cgu" },
+    { label: "Conditions générales d'utilisation", href: "/cgu" },
     { label: "Politique de confidentialité", href: "/confidentialite" },
     { label: "Politique de cookies (UE)", href: "/cookies" },
   ],

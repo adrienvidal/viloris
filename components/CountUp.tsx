@@ -4,10 +4,22 @@ import { useEffect, useRef } from "react";
 import { animate, useInView, useReducedMotion } from "framer-motion";
 import { EASE_OUT, ONCE } from "@/lib/motion";
 
-/* Counts from 0 to the value once, when it scrolls into view. Server HTML and screen readers get the final value. */
-export function CountUp({ value }: { value: string }) {
+/* Counts from 0 to the value once, when it scrolls into view, or when `run` turns true if the
+   parent decides. Server HTML and screen readers get the final value. */
+export function CountUp({
+  value,
+  run,
+  delay = 0,
+  duration = 0.6,
+}: {
+  value: string;
+  run?: boolean;
+  delay?: number;
+  duration?: number;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, ONCE);
+  const seen = useInView(ref, ONCE);
+  const inView = run ?? seen;
   const reduce = useReducedMotion();
   const n = Number(value);
   const skip = reduce || !Number.isFinite(n);
@@ -19,14 +31,15 @@ export function CountUp({ value }: { value: string }) {
   useEffect(() => {
     if (skip || !inView) return;
     const controls = animate(0, n, {
-      duration: 0.6,
+      duration,
+      delay,
       ease: EASE_OUT,
       onUpdate: (v) => {
         if (ref.current) ref.current.textContent = String(Math.round(v));
       },
     });
     return () => controls.stop();
-  }, [skip, inView, n]);
+  }, [skip, inView, n, duration, delay]);
 
   return (
     <>

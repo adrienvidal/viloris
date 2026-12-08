@@ -12,8 +12,9 @@ import { HeroNotifications } from "@/components/HeroNotifications";
 function TitleEnd({ step }: { step: number }) {
   const current = Math.min(step, HERO.rotating.length) - 1;
   // All endings share one grid cell, so the title keeps the height of the longest one.
+  // Lighter than the primary blue, which reads too faint on the hero background.
   return (
-    <span className="grid text-primary">
+    <span className="grid text-[#8ec8ee]">
       {HERO.rotating.map((end, i) => (
         <span
           key={end}
@@ -42,7 +43,10 @@ function Reassure({ className }: { className: string }) {
         <li key={r.label} className="flex items-center gap-2">
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary" />
           {r.href ? (
-            <a href={r.href} className="underline-offset-4 hover:text-foreground hover:underline">
+            <a
+              href={r.href}
+              className="tap-area underline-offset-4 hover:text-foreground hover:underline"
+            >
               {r.label}
             </a>
           ) : (
@@ -62,7 +66,7 @@ export function Hero() {
     <section id="top" className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-20">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_75%_at_78%_40%,rgba(110,180,230,.4),transparent_70%),linear-gradient(180deg,#263d52,var(--background))]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_40%_at_65%_80%,rgba(110,180,230,.4),transparent_70%),linear-gradient(180deg,#263d52,var(--background))] lg:bg-[radial-gradient(55%_75%_at_78%_40%,rgba(110,180,230,.4),transparent_70%),linear-gradient(180deg,#263d52,var(--background))]"
       />
       <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-5 md:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
         <div>
@@ -81,7 +85,7 @@ export function Hero() {
             </button>
             <a
               href={HERO.secondary.href}
-              className="border-b border-border pb-1 text-[15px] font-medium transition-colors hover:border-foreground"
+              className="tap-area border-b border-border pb-1 text-[15px] font-medium transition-colors hover:border-foreground"
             >
               {HERO.secondary.label}
             </a>
@@ -90,7 +94,8 @@ export function Hero() {
         </div>
 
         {/* The card overlaps a photo of a manager reading her phone: photo on the right,
-            card over its lower part. */}
+            card over its lower part. On phones the photo becomes a full-width band and the
+            card spans the full width, so its text has room to be read. */}
         <div className="relative lg:h-[560px]">
           <Image
             src={HERO.photo.src}
@@ -98,10 +103,10 @@ export function Hero() {
             width={HERO.photo.width}
             height={HERO.photo.height}
             priority
-            sizes="(min-width: 640px) 440px, 82vw"
-            className="relative ml-auto block h-[320px] w-[82%] rounded-[20px] object-cover object-[50%_35%] sm:h-[420px] sm:w-[58%] lg:absolute lg:top-0 lg:right-0 lg:h-[540px] lg:w-[74%] lg:object-center"
+            sizes="(min-width: 640px) 440px, 100vw"
+            className="relative ml-auto block h-[210px] w-full rounded-[20px] object-cover object-[50%_30%] sm:h-[420px] sm:w-[58%] sm:object-[50%_35%] lg:absolute lg:top-0 lg:right-0 lg:h-[540px] lg:w-[74%] lg:object-center"
           />
-          <div className="relative -mt-[130px] w-[92%] sm:-mt-[170px] sm:w-[78%] lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:w-[80%]">
+          <div className="relative -mt-14 w-full sm:-mt-[170px] sm:w-[78%] lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:w-[80%]">
             <HeroNotifications step={step} setStep={setStep} />
           </div>
           <Reassure className="mt-6 flex lg:hidden" />

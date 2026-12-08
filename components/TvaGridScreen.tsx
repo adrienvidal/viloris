@@ -54,7 +54,7 @@ export function TvaGridScreen() {
             {s.months.map((m, i) => (
               <span
                 key={m}
-                className={`${hideOnPhone(i)} justify-center text-[10.5px] tracking-[.08em] text-muted-foreground`}
+                className={`${hideOnPhone(i)} justify-center text-[11.5px] tracking-[.08em] text-muted-foreground`}
               >
                 {m}
               </span>

@@ -29,7 +29,7 @@ export function Nav() {
             <a
               key={l.href}
               href={l.href}
-              className={`transition-colors hover:text-foreground ${"highlight" in l ? "text-primary" : ""}`}
+              className={`tap-area transition-colors hover:text-foreground ${"highlight" in l ? "text-primary" : ""}`}
             >
               {l.label}
             </a>
@@ -55,13 +55,13 @@ export function Nav() {
 
       {open && (
         <div className="lg:hidden border-t border-border/40 bg-background px-5 py-6 animate-fade-in">
-          <div className="flex flex-col gap-5 text-base">
+          <div className="flex flex-col gap-1 text-base">
             {NAV_LINKS.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className={`hover:text-foreground ${"highlight" in l ? "text-primary" : "text-muted-foreground"}`}
+                className={`inline-flex min-h-11 items-center hover:text-foreground ${"highlight" in l ? "text-primary" : "text-muted-foreground"}`}
               >
                 {l.label}
               </a>

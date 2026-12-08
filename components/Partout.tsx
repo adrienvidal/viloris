@@ -60,7 +60,7 @@ export function Partout() {
                     className="grid gap-2.5 rounded-xl border border-tool-line bg-tool-raised p-3"
                   >
                     <span
-                      className={`flex items-center gap-1.5 text-[10.5px] uppercase tracking-[.06em] ${x.tone}`}
+                      className={`flex items-center gap-1.5 text-[11.5px] uppercase tracking-[.06em] ${x.tone}`}
                     >
                       <span className={`size-1.5 rounded-full ${x.dot}`} />
                       {x.brique}
