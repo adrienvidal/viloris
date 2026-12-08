@@ -428,6 +428,12 @@ export const REALISATION = {
       logo: "",
       bricks: "Suivi des dossiers",
       detail: "Dossiers, échéances TVA, lettres de mission, historique",
+      // Measured results, validated by Adrien (08/12). Empty list: the block stays hidden.
+      results: [
+        { n: "3 h", label: "gagnées chaque semaine sur le suivi des dossiers" },
+        { n: "0", label: "échéance TVA manquée" },
+      ],
+      results_note: "Depuis la mise en place de l'outil",
       quote: "",
       link: { label: "Voir le CRM pour cabinets comptables →", href: "/cabinets-comptables" },
       // Illustration screen built from the cabinet's real CRM features (fictitious data).

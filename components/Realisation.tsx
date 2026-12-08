@@ -47,6 +47,24 @@ export function Realisation() {
                 <p className="mt-0.5 text-sm text-muted-foreground">{c.role}</p>
               </div>
             </div>
+            {c.results.length > 0 && (
+              <div className="border-t border-border pt-5">
+                {/* Side by side on phones to save height, stacked in the narrow desktop column. */}
+                <ul className="grid grid-cols-2 gap-x-5 gap-y-5 lg:grid-cols-1">
+                  {c.results.map((r) => (
+                    <li key={r.label}>
+                      <p>
+                        <span className="block font-display text-5xl leading-none font-medium tracking-[-0.03em] text-primary tabular-nums">
+                          {r.n}
+                        </span>{" "}
+                        <span className="mt-2 block text-[15px] leading-snug">{r.label}</span>
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-sm text-muted-foreground">{c.results_note}</p>
+              </div>
+            )}
             {c.logo && (
               <div className="border-t border-border pt-5">
                 <Image

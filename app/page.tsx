@@ -67,8 +67,8 @@ export default function Home() {
       <Nav />
       <Hero />
       <Journee />
-      <Briques />
       <Realisation />
+      <Briques />
       <Partout />
       <ProcessSection />
       {SHOW_TARIFS && <Tarifs />}
