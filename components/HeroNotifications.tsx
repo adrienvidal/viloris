@@ -6,7 +6,8 @@ import { HERO_FEED } from "@/lib/data";
 
 const NOTIFS = HERO_FEED.notifications;
 const LAST_STEP = NOTIFS.length + 1; // the summary card comes after the notifications
-const STEP_MS = 2200; // time each notification stays on top
+const FIRST_MS = 900; // first change soon after the card shows, before the visitor scrolls on
+const STEP_MS = 1800; // time each notification stays on top
 const SUMMARY_MS = 4500; // time the summary stays before the day starts again
 const VISIBLE = 2; // cards shown at once, summary included
 const VISIBLE_PHONE = 1; // one card at a time on phones, so its text can stay large
@@ -35,6 +36,7 @@ export function HeroNotifications({
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const [inView, setInView] = useState(false);
+  const started = useRef(false);
   const [phone, setPhone] = useState(false);
 
   useEffect(() => {
@@ -49,7 +51,7 @@ export function HeroNotifications({
     const el = ref.current;
     if (!el) return;
     const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
-      threshold: 0.7,
+      threshold: 0.25, // on phones the card sits at the bottom of the first screen
     });
     io.observe(el);
     return () => io.disconnect();
@@ -61,10 +63,11 @@ export function HeroNotifications({
       return;
     }
     if (!inView) return;
-    const id = setTimeout(
-      () => setStep(step >= LAST_STEP ? 1 : step + 1),
-      step >= LAST_STEP ? SUMMARY_MS : STEP_MS,
-    );
+    const delay = !started.current ? FIRST_MS : step >= LAST_STEP ? SUMMARY_MS : STEP_MS;
+    const id = setTimeout(() => {
+      started.current = true;
+      setStep(step >= LAST_STEP ? 1 : step + 1);
+    }, delay);
     return () => clearTimeout(id);
   }, [step, inView, reduce, setStep]);
 
