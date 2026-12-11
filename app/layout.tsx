@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { ContactModalProvider } from "@/lib/contact-modal-context";
 import { ModalContainer } from "@/components/ModalContainer";
-import { Analytics } from "@vercel/analytics/next";
+import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { META } from "@/lib/data";
 
 // Self-hosted (latin, variable) — next/font/google breaks builds when Google Fonts returns extensionless URLs
@@ -43,7 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
           <ModalContainer />
         </ContactModalProvider>
-        <Analytics />
+        <SiteAnalytics />
       </body>
     </html>
   );
