@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { track } from "@vercel/analytics";
 import { X, ArrowRight, Shield, CheckCircle2, Loader2, CalendarDays } from "lucide-react";
 import { CALENDLY_URL, CONTACT_EMAIL, CONTACT_FORM } from "@/lib/data";
 import { useContactModal } from "@/lib/contact-modal-context";
@@ -41,6 +42,7 @@ export function ContactModal() {
 
   useEffect(() => {
     if (isOpen) {
+      track("contact_form_open", { page: window.location.pathname, preset: preset ?? null });
       // Keep a draft left with Escape: add the preset to the services already checked.
       if (preset) setSelectedServices((prev) => (prev.includes(preset) ? prev : [...prev, preset]));
       openerRef.current = document.activeElement as HTMLElement | null;
@@ -118,6 +120,9 @@ export function ContactModal() {
       });
 
       setStatus(res.ok ? "success" : "error");
+      track(res.ok ? "contact_form_sent" : "contact_form_error", {
+        page: window.location.pathname,
+      });
     } catch {
       setStatus("error");
     }
@@ -187,7 +192,10 @@ export function ContactModal() {
                     href={CALENDLY_URL}
                     target="_blank"
                     rel="noreferrer"
-                    onClick={handleClose}
+                    onClick={() => {
+                      track("calendly_click");
+                      handleClose();
+                    }}
                     className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition hover:opacity-90"
                   >
                     <CalendarDays className="h-4 w-4" />
